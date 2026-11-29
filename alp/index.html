@@ -46,6 +46,7 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 body { background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
@@ -615,13 +616,15 @@ footer > span { justify-self: end; }
   .price li { padding: 18px 22px; font-size: 15.5px; }
   .faq summary { font-size: 21px; padding: 20px 0; }
   .faq details p { padding-right: 0; }
-  .closing { margin-top: 110px; padding: 120px 18px 90px; }
+  .closing { margin-top: 110px; padding: 120px 18px 56px; }
   .closing .art { background-position: 58% 30%; }
   .start-grid h2 { font-size: 12vw; }
   form { padding: 20px; grid-template-columns: 1fr; }
-  footer { grid-template-columns: 1fr; justify-items: start; padding: 26px 18px 34px; }
-  footer nav { flex-wrap: wrap; gap: 12px 18px; }
-  footer > span { justify-self: start; }
+  footer { grid-template-columns: 1fr auto; grid-template-areas: "nav nav" "wm cp"; gap: 22px 16px; padding: 26px 18px 34px; }
+  footer nav { grid-area: nav; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  footer nav a { font-size: 14px; padding: 7px 0; }
+  footer .wm { grid-area: wm; }
+  footer > span { grid-area: cp; justify-self: end; }
 }
 
 /* scroll reveal */
