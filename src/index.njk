@@ -1,0 +1,62 @@
+---
+layout: base.njk
+share: home
+---
+{% from 'icons.njk' import icon %}
+<section class="studio">
+  <div class="intro">
+    <h1>Code <em>Beyond</em> Logic<span>.</span></h1>
+    <p>I’m Yalçın, CTO at Emlakjet and Endeksa. I write about the AI systems we build, the numbers we get wrong, and how we find out.</p>
+  </div>
+  <div class="machine">
+    <a class="desk-poster" href="/alp/"><img src="/assets/workstation.webp" width="1073" height="774" srcset="/assets/desk-720.webp 720w, /assets/workstation.webp 1073w" sizes="(max-width:720px) 94vw, 53vw" fetchpriority="high" alt="Open Alp on the Doksanbir 91 computer"></a>
+    <canvas tabindex="-1" role="link" aria-label="Open Alp" aria-describedby="desk-guide"></canvas>
+    <div class="disk"><button value="-1" aria-label="Previous story">{{ icon('left',16) }}</button><a class="screen-link" href="/alp/" aria-live="polite">Alp</a><button value="1" aria-label="Next story">{{ icon('right',16) }}</button></div>
+    <span class="skip" id="desk-guide">Drag to rotate. Use the arrow keys to choose a story. Enter opens the current page.</span>
+  </div>
+</section>
+<script type="module">
+const desk = document.querySelector('.machine canvas')
+if(desk.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})) import('/motion/desk.js')
+</script>
+<section class="featured">
+  <h2>Selected writing</h2>
+  <div>
+    {% for pick in picks %}
+      {% set p = collections.writing | postFor(pick.slug) %}
+      <a href="{{ p.url }}">
+        {% set art = models[p.page.fileSlug] %}
+        {% if art %}<img src="/assets/thumbs/{{ art[0] }}.webp" alt="" width="280" height="200">{% endif %}
+        <div><h3>{{ p.data.title }}</h3><p>{{ pick.text }}</p></div>
+
+      </a>
+    {% endfor %}
+  </div>
+</section>
+<section class="latest">
+  <div class="heading"><h2>Recent essays</h2><a href="/archive.html">Archive {{ icon('right',16) }}</a></div>
+  <div class="reader-summary" data-readers="/" hidden></div>
+    {% set shown = 0 %}
+  {% for p in collections.writing %}
+    {% set selected = false %}
+    {% for pick in picks %}{% if pick.slug == p.page.fileSlug %}{% set selected = true %}{% endif %}{% endfor %}
+    {% if not selected and shown < 6 %}{% include 'row.njk' %}{% set shown = shown + 1 %}{% endif %}
+  {% endfor %}
+</section>
+
+<section class="thoughts" id="thoughts" aria-labelledby="thoughts-title">
+  <h2 id="thoughts-title">Thoughts</h2>
+  <div>
+    <h3>Debugging</h3>
+    <p>Debugging is like being the detective in a crime movie where you are also the murderer.</p>
+
+    <h3>Software Engineer <em>noun</em></h3>
+    <ol>
+      <li>a person who solves problems you can’t.</li>
+      <li>a person with magical powers.</li>
+      <li>someone who does precision guesswork based on unreliable data provided by those of questionable knowledge.</li>
+      <li>Amazing person who applies the principles of software engineering in a magical way.</li>
+    </ol>
+    <p><em>see also: wizard, magician</em></p>
+  </div>
+</section>

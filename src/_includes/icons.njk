@@ -1,0 +1,9 @@
+{% macro icon(name, size=18) %}
+<svg aria-hidden="true" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+{% if name == 'external' %}<path d="M5 19 19 5M6 5h13v13"/>
+{% elif name == 'right' %}<path d="M3 12h18m-7-7 7 7-7 7"/>
+{% elif name == 'left' %}<path d="M21 12H3m7-7-7 7 7 7"/>
+{% elif name == 'rss' %}<circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>
+{% elif name == 'search' %}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+{% endif %}</svg>
+{% endmacro %}

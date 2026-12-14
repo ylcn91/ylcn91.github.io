@@ -1,0 +1,221 @@
+{
+  "roles": [
+    {
+      "org": "Emlakjet & Endeksa",
+      "role": "Chief Technology Officer",
+      "period": "Jan 2026 – Present",
+      "note": "I lead engineering at both companies. At Emlakjet, we’ve brought agents into code review, testing, production monitoring and team chat.",
+      "projects": [
+        "At Emlakjet I worked on natural language search, SEO content for listings and a tool that writes listing descriptions from photos, property details and nearby places."
+      ]
+    },
+    {
+      "org": "Emlakjet · iLab Holding",
+      "role": "Head of Software Development",
+      "period": "Sep 2023 – Dec 2025",
+      "note": "I led more than 40 engineers across four teams working on the mobile app and web platform.",
+      "tools": "Java, Spring Boot, Go, NoSQL, Kafka, React and Google Cloud"
+    },
+    {
+      "org": "Huawei",
+      "role": "Engineering management",
+      "period": "Aug 2022 – Sep 2023",
+      "note": "I led 85 engineers building data platforms, payment systems and e-commerce services.",
+      "projects": [
+        "I built a high-availability pipeline for transactional data using Kafka, Hadoop, Spark and NiFi."
+      ],
+      "tools": "Java, Spring Boot and React"
+    },
+    {
+      "org": "MLPCARE Healthcare Group",
+      "role": "Head of Software Development",
+      "period": "Apr 2020 – Aug 2022",
+      "note": "I worked on staffing, HR, payroll, finance and telehealth systems for more than 30 hospitals.",
+      "projects": [
+        "I built a mobile workforce planner in React and a nurse scheduling application using .NET Core and SQL Server.",
+        "I also worked on an HR platform with Spring Boot and Oracle, and a warehouse management system with Spring Boot and Kafka."
+      ],
+      "tools": "Java, Spring Boot, React, Kafka and the Apache data stack"
+    }
+  ],
+  "projects": [
+    {
+      "name": "OpenClaw",
+      "url": "https://github.com/openclaw/openclaw",
+      "summary": "Agent sessions, memory and recovery",
+      "notes": [
+        "As a core contributor, I’ve had more than 25 pull requests merged. I fixed races between concurrent sessions and stopped isolated heartbeat runs from leaving child processes behind.",
+        "I improved memory recall under timeouts, split batches to respect embedding limits and preserved in-flight CLI turns during plugin reloads.",
+        "Other work covered Responses continuation under Zero Data Retention, MCP lifecycle handling, permission scopes and SQLite migration imports."
+      ]
+    },
+    {
+      "name": "PR-Agent",
+      "url": "https://github.com/The-PR-Agent/pr-agent",
+      "summary": "Model routing and review of large diffs",
+      "notes": [
+        "I contributed nine merged pull requests to Qodo’s review agent. I routed smaller reviews to cheaper models and added an option to split large diffs and combine the results.",
+        "I added CI artifact context to the CLI, a public register_git_provider API, pagination for Gitea files and commits, and stricter Gerrit webhook authentication."
+      ]
+    },
+    {
+      "name": "Java Design Patterns",
+      "url": "https://github.com/iluwatar/java-design-patterns",
+      "summary": "Resilience patterns for distributed services",
+      "notes": [
+        "I implemented load shedding, bulkheads and health checks. I also contributed examples and tests for event-carried state transfer, scatter-gather, service-oriented architecture and timeouts."
+      ],
+      "pulls": [
+        3599,
+        3597,
+        2774,
+        2783
+      ]
+    },
+    {
+      "name": "Apache Doris",
+      "url": "https://github.com/apache/doris",
+      "summary": "Query performance and data loading",
+      "notes": [
+        "At Huawei I worked on complex joins, backend node management, new data types and functions, and faster loading. I also reviewed changes."
+      ]
+    },
+    {
+      "name": "Alibaba Open Code Review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "summary": "GitHub Actions integration",
+      "notes": [
+        "I added an optional pull request number to the workflow and a fallback trigger for workflow_run events."
+      ],
+      "pulls": [
+        1156
+      ]
+    },
+    {
+      "name": "The Algorithms · Java",
+      "url": "https://github.com/TheAlgorithms/Java",
+      "summary": "Algorithms, data structures and tests",
+      "notes": [
+        "I contributed Java implementations, tests and documentation, improved performance and readability, and reviewed other contributions."
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "name": "beads",
+      "url": "https://github.com/gastownhall/beads",
+      "branch": "https://github.com/ylcn91/beads/tree/doksanbir-improvements",
+      "note": "I made the import path configurable and used a content hash to skip unchanged JSONL. I also fixed a flaky terminal test and checked a Dolt migration on my branch."
+    },
+    {
+      "name": "opencode",
+      "url": "https://github.com/anomalyco/opencode",
+      "branch": "https://github.com/ylcn91/opencode/tree/dev-91",
+      "note": "I tried a council of models and separated the work of coordinating, implementing and verifying a change."
+    }
+  ],
+  "education": [
+    [
+      "Executive MBA",
+      "Istanbul University",
+      "2024 – Present"
+    ],
+    [
+      "MSc, Computer Science and Engineering",
+      "Istinye University"
+    ],
+    [
+      "BSc, Computer Science and Engineering",
+      "Istanbul Aydin University"
+    ],
+    [
+      "Computer Science",
+      "Bilkent University",
+      "2005–2008"
+    ]
+  ],
+  "training": [
+    [
+      "2023",
+      "Coaching and Mentoring"
+    ],
+    [
+      "2021",
+      "PSM, Product Owner, Scrum Master and Agile Business Analysis"
+    ],
+    [
+      "2017–18",
+      "Apple Certified Mac Technician"
+    ],
+    [
+      "Aug 2017",
+      "Certified Ethical Hacker V9, EC-Council"
+    ],
+    [
+      "Aug 2017",
+      "Algorithms: Design and Analysis, Stanford University"
+    ]
+  ],
+  "papers": [
+    {
+      "title": "Visualizing User Behavior on Real-Estate Platforms: A Case Study in Sessionization, Spatial Aggregation, and Self-Organizing Edge Bundling",
+      "venue": "IEEE ASYU",
+      "year": 2026,
+      "kind": "Conference paper",
+      "authors": "M. Sözdinler, A. H. Işık, Y. Doksanbir, G. Akpınar, E. Karatepe & E. Aktan",
+      "url": "https://doi.org/10.1109/ASYU71790.2026.11772438"
+    },
+    {
+      "title": "Implicit Session Reconstruction and Co-Visitation Graph Analysis in Large-Scale Listing Clickstreams",
+      "venue": "IEEE ASYU",
+      "year": 2026,
+      "kind": "Conference paper",
+      "authors": "M. Sözdinler, A. H. Işık, Y. Doksanbir, G. Akpınar, E. Karatepe & E. Aktan",
+      "url": "https://doi.org/10.1109/ASYU71790.2026.11772264"
+    },
+    {
+      "title": "ProLiVis 2.0: Literature-Centric Visualization of Protein–Protein Interaction Networks, with a Citation-Trust Model for Interaction Evidence",
+      "venue": "arXiv",
+      "year": 2026,
+      "kind": "Preprint",
+      "authors": "M. Sözdinler, Y. Doksanbir, G. Akpınar & E. Aktan",
+      "url": "https://arxiv.org/abs/2609.15236"
+    },
+    {
+      "title": "Evaluation of Digital Real Estate Listings with Hesitant Fuzzy Hybrid MCDM Methods",
+      "year": 2026,
+      "venue": "UYİK · p. 54",
+      "kind": "Conference abstract",
+      "authors": "E. Karatepe, M. Sözdinler, Y. Doksanbir & A. H. Işık",
+      "url": "https://www.uyik.org/uploads/uyik-2026-proceedings-book.pdf#page=75",
+      "size": 29
+    },
+    {
+      "title": "AI-Powered Search Engine Optimization-Friendly Content Generation: Enhancing Visibility and Impression",
+      "year": 2025,
+      "venue": "SEMIT · p. 128",
+      "kind": "Conference abstract",
+      "authors": "M. Sözdinler, G. Akpınar, E. T. Küp, M. Özçiçek, A. Bakırcılar, A. A. Katircilar & Y. Doksanbir",
+      "url": "https://semit2025.refconf.com/wp-content/uploads/2025/10/SEMIT-2025-Full-Texts-Conference-Book-11.09.2025-Complete.pdf#page=129",
+      "size": 13
+    },
+    {
+      "title": "Enhancing Real Estate Listings Through Image Classification and Enhancement: A Comparative Study",
+      "year": 2025,
+      "venue": "Engineering Proceedings 92(1), 80",
+      "kind": "Conference paper",
+      "event": "Presented at IEEE ECEI, November 2024.",
+      "authors": "E. T. Küp, M. Sözdinler, A. H. Işık, Y. Doksanbir & G. Akpınar",
+      "url": "https://doi.org/10.3390/engproc2025092080"
+    },
+    {
+      "title": "Object and Text Detection in Real Estate Images Using Deep Learning Models",
+      "year": 2024,
+      "venue": "ODSIE · p. 74",
+      "kind": "Conference abstract",
+      "authors": "F. Özdemir, G. Akpınar, E. K. Mülayim, Y. Doksanbir, E. T. Küp & A. H. Işık",
+      "url": "https://odsie2024.refconf.com/data/cnf1704867816/uploads/ODSIE_2024-_Full-_Conference_book-07-11-2024-_Complete_%281%29.pdf#page=76",
+      "size": 12
+    }
+  ]
+}

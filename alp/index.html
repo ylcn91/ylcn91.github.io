@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An experimental landing page for Alp, an AI team that works in company chat. Explore the demo and engineering notes.">
+<link rel="canonical" href="https://doksanbir.blog/alp/">
+<meta property="og:title" content="Alp · Your company, AI-native by Monday">
+<meta property="og:image" content="https://doksanbir.blog/media/alp.png">
+<meta property="og:url" content="https://doksanbir.blog/alp/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="/alp/paint/sierra-800.webp" media="(max-width:680px)" fetchpriority="high">
+<link rel="preload" as="image" href="/alp/paint/sierra-1800.webp" media="(min-width:681px)" fetchpriority="high">
 <title>Alp · Your company, AI-native by Monday</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=gambetta@300,301,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/assets/reader-type.css">
 <style>
 :root {
   --bg: #0a0907;
@@ -18,7 +26,7 @@
   --line: rgba(241, 235, 224, .11);
   --glass: rgba(16, 13, 10, .72);
   --accent: #f0b48a;
-  --serif: "Gambetta", Georgia, serif;
+  --serif: "Newsreader", Georgia, serif;
   --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, Menlo, monospace;
   --hand: "Caveat", cursive;
@@ -106,8 +114,8 @@ h2 em { font-style: italic; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; isolation: isolate; overflow: hidden; padding-bottom: 8px; }
-.hero-art { position: absolute; inset: -6% 0 14% 0; z-index: -2; background: url(img/sierra.jpg) 50% 18% / cover no-repeat; will-change: transform; transform: scale(1.06); }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(46% 30% at 50% 25%, rgba(20, 13, 6, .42), transparent 72%), radial-gradient(120% 70% at 50% 40%, transparent 55%, rgba(8, 6, 4, .55) 100%), linear-gradient(to bottom, rgba(10, 7, 4, .5) 0%, rgba(10, 7, 4, .08) 22%, rgba(10, 7, 4, .05) 42%, rgba(10, 7, 4, .55) 62%, var(--bg) 80%); }
+.hero-art {position:absolute;z-index:-2;overflow:hidden}.hero-art picture,.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#valley{position:relative}
+.hero::before {content:""; position:absolute; z-index:-1; pointer-events:none}
 .hstage { position: relative; width: 1440px; left: 50%; margin-left: -720px; }
 .hero-copy { position: relative; z-index: 3; text-align: center; padding-top: 148px; color: #f8f3ea; will-change: transform, opacity; }
 .badge { display: inline-flex; align-items: center; gap: 9px; padding: 5px 14px 5px 5px; border-radius: 999px; background: rgba(14, 10, 6, .5); border: 1px solid rgba(255, 255, 255, .15); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
@@ -118,19 +126,10 @@ h2 em { font-style: italic; }
 .headline { position: relative; display: table; margin: 26px auto 0; }
 h1 { font: 300 86px/1 var(--serif); letter-spacing: -.035em; margin: 0; text-shadow: 0 2px 40px rgba(10, 6, 2, .35); }
 h1 em { font-style: italic; letter-spacing: -.02em; }
-.headline .note { right: -150px; top: -30px; transform: rotate(-6deg); color: #fff7ea; text-shadow: 0 1px 2px rgba(20, 10, 2, .7), 0 2px 18px rgba(20, 10, 2, .75); }
-.headline .note path { stroke: #fff7ea; filter: drop-shadow(0 1px 2px rgba(20, 10, 2, .7)); }
-.headline .note svg { left: -44px; top: 22px; transform: scaleX(-1) rotate(-30deg); }
 .sub { max-width: 540px; margin: 24px auto 0; font-size: 17px; line-height: 1.55; color: rgba(248, 243, 234, .84); text-shadow: 0 1px 16px rgba(10, 6, 2, .5); }
 .ctas { margin-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .tour { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: rgba(248, 243, 234, .82); }
 .tour svg { width: 9px; height: 9px; }
-.cta-note { margin: 0; font-size: 13px; color: rgba(248, 243, 234, .86); text-shadow: 0 1px 10px rgba(10, 6, 2, .7); }
-.leaders { position: absolute; left: 0; top: 0; z-index: 2; overflow: visible; pointer-events: none; }
-.leaders path { fill: none; stroke: rgba(255, 255, 255, .38); stroke-width: 1; }
-.chip { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px 5px 5px; border-radius: 999px; background: rgba(14, 10, 6, .55); border: 1px solid rgba(255, 255, 255, .15); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #f8f3ea; font-size: 13px; font-weight: 500; will-change: transform; }
-.chip i { width: 22px; height: 22px; border-radius: 50%; background: #f8f3ea; color: #14110d; display: grid; place-items: center; }
-.chip .ico { width: 12px; height: 12px; stroke-width: 2.2; }
 
 /* ---------- Alp desktop window, dark theme ---------- */
 .persp { perspective: 1800px; perspective-origin: 50% 0; margin-top: 110px; position: relative; z-index: 4; }
@@ -233,44 +232,6 @@ h1 em { font-style: italic; letter-spacing: -.02em; }
 .tools li { display: inline-flex; align-items: center; gap: 9px; font: 600 17px/1 var(--sans); letter-spacing: -.02em; color: rgba(241, 235, 224, .62); }
 .tools img { width: 22px; height: 22px; }
 
-/* ---------- demo: Alp in a team chat ---------- */
-/* live chat demo, scoped */
-.demo .pm { width: 16px; height: 16px; flex: none; }
-
-/* Stage: chat window + what Alp used */.demo .stage { margin-top: 64px; padding: 14px; background: var(--paper-2); border: 1px solid var(--line); text-align: left; }.demo .stage-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 2px 12px; }.demo .ptabs { display: inline-flex; gap: 4px; padding: 3px; background: var(--card); border: 1px solid var(--line); }.demo .ptabs button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 0; background: none; font: 500 13.5px/1 var(--sans); color: var(--ink-2); cursor: pointer; }.demo .ptabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }.demo .stage-top .hint { font: 400 12px/1.3 var(--mono); color: var(--muted); }.demo .stage-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 14px; height: 620px; }
-
-/* ===== Chat app, three skins ===== */.demo .app { --ui: -apple-system, "Segoe UI", system-ui, sans-serif; font-family: var(--ui); display: grid; grid-template-rows: 44px minmax(0, 1fr); border: 1px solid rgba(0,0,0,.12); box-shadow: var(--shadow); overflow: hidden; min-width: 0; border-radius: 10px; background: #fff; }.demo .app-top { display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 12.5px; }.demo .app-top .dots { display: inline-flex; gap: 6px; margin-right: 6px; }.demo .app-top .dots i { width: 11px; height: 11px; border-radius: 50%; background: #E0443E; }.demo .app-top .dots i:nth-child(2) { background: #DEA123; }.demo .app-top .dots i:nth-child(3) { background: #1AAB29; }.demo .app-top .search { flex: 0 1 380px; margin: 0 auto; height: 28px; border-radius: 6px; display: flex; align-items: center; padding: 0 10px; gap: 8px; }.demo .app-top .search svg { width: 13px; height: 13px; }.demo .app-top .me { width: 26px; height: 26px; border-radius: 50%; background: #F3B8A0; display: grid; place-items: center; font: 600 10px/1 var(--ui); color: #222; }.demo .app-body { display: grid; grid-template-columns: 56px 240px minmax(0, 1fr); min-height: 0; }.demo .app-rail { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 10px; }.demo .app-rail b { width: 40px; display: grid; place-items: center; gap: 3px; padding: 6px 0; border-radius: 6px; font: 400 9.5px/1 var(--ui); }.demo .app-rail svg { width: 19px; height: 19px; }.demo .app-side { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }.demo .app-side header { padding: 14px 14px 8px; font-weight: 700; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }.demo .app-side .sect { padding: 10px 16px 4px; font-size: 12px; }.demo .app-side .sect:empty { display: none; }.demo .clist { list-style: none; margin: 0; padding: 0 8px; overflow: auto; }.demo .citem { width: 100%; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2px 10px; padding: 8px; border-radius: 6px; position: relative; }.demo .citem .cav { grid-row: span 2; }.demo .citem .nm { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }.demo .citem .tm { font-size: 11px; }.demo .citem .pv { grid-column: 2 / 4; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }.demo .citem .prog { position: absolute; left: 8px; right: 8px; bottom: 1px; height: 2px; overflow: hidden; }.demo .citem[aria-selected="true"] .prog::after { content: ""; display: block; height: 100%; width: var(--p, 0%); background: currentColor; opacity: .55; }.demo .app-main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; }.demo .chead { display: flex; align-items: center; gap: 12px; padding: 0 18px; height: 52px; }.demo .chead h3 { margin: 0; font-size: 15px; font-weight: 700; }.demo .chead .tabs { display: flex; gap: 16px; font-size: 13px; margin-left: 6px; align-self: stretch; align-items: center; }.demo .chead .tabs span.on { font-weight: 600; align-self: stretch; display: flex; align-items: center; }.demo .chead .ppl { margin-left: auto; font-size: 12px; display: flex; align-items: center; gap: 6px; }.demo .chead .ppl svg { width: 15px; height: 15px; }.demo .feed { overflow: hidden; padding: 14px 18px 6px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }.demo .compose { margin: 0 16px 14px; padding: 11px 12px; border-radius: 6px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }.demo .compose svg { width: 16px; height: 16px; }.demo .msg { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; animation: rise .4s var(--ease) both; }.demo .msg.cont { margin-top: -6px; }.demo .msg.cont .who, .demo .msg.cont .av { display: none; }.demo .av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 600 11.5px/1 var(--ui); color: #1b1b1b; }.demo .av.alp { background: #14171C; color: #F7F4EC; }.demo .av.alp svg { width: 19px; height: 19px; }.demo .bub { min-width: 0; }.demo .who { display: flex; align-items: baseline; gap: 7px; font-size: 12px; }.demo .who b { font-size: 13.5px; }.demo .badge { font: 700 9px/1 var(--ui); letter-spacing: .03em; padding: 2px 4px; border-radius: 3px; }.demo .txt { font-size: 14px; line-height: 1.48; margin-top: 2px; }.demo .txt p { margin: 0; }.demo .txt p + p, .demo .txt p + ul, .demo .txt p + table, .demo .txt table + p, .demo .txt .chart + p, .demo .txt ul + p { margin-top: 6px; }.demo .txt ul { margin: 2px 0 0; padding-left: 20px; }.demo .txt table { border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }.demo .txt th, .demo .txt td { border: 1px solid rgba(0,0,0,.14); padding: 4px 9px; text-align: left; white-space: nowrap; }.demo .txt th { background: rgba(0,0,0,.04); font-weight: 600; }.demo .txt td.n { text-align: right; font-variant-numeric: tabular-nums; }.demo .quote { border-left: 3px solid rgba(0,0,0,.2); background: rgba(0,0,0,.035); padding: 5px 9px; margin: 3px 0 5px; font-size: 12px; color: #616161; }.demo .reacts { display: flex; gap: 5px; margin-top: 5px; }.demo .reacts:empty { display: none; }.demo .react { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; font-size: 12.5px; border: 1px solid rgba(0,0,0,.12); background: #fff; animation: pop .3s var(--ease) both; }.demo .file { display: inline-flex; align-items: center; gap: 9px; margin-top: 6px; padding: 7px 11px; border: 1px solid rgba(0,0,0,.12); border-radius: 6px; font-size: 12.5px; background: #fff; }.demo .file svg { width: 18px; height: 18px; }.demo .file small { display: block; font: 400 11px/1.2 var(--mono); color: #777; }.demo .chart { margin-top: 6px; border: 1px solid rgba(0,0,0,.12); border-radius: 6px; padding: 10px 12px 8px; background: #fff; max-width: 380px; }.demo .chart .bars { display: flex; align-items: flex-end; gap: 10px; height: 80px; }.demo .chart .bars span { flex: 1; background: #14171C; border-radius: 2px 2px 0 0; }.demo .chart .bars span.dim { background: #C9C3B4; }.demo .chart .ax { display: flex; gap: 10px; font: 400 10px/1.2 var(--mono); color: #777; margin-top: 4px; }.demo .chart .ax span { flex: 1; text-align: center; }.demo .typing { display: flex; align-items: center; gap: 8px; font-size: 12px; font-style: italic; animation: rise .3s var(--ease) both; }.demo .typing i { display: inline-flex; gap: 3px; }.demo .typing i b { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: blink 1s infinite; }.demo .typing i b:nth-child(2) { animation-delay: .15s; }.demo .typing i b:nth-child(3) { animation-delay: .3s; }
-
-
-/* Microsoft Teams skin (new Teams, light) */.demo .app[data-p="teams"] { background: #F5F5F5; color: #242424; }.demo .app[data-p="teams"] .app-top { background: #EBEBEB; }.demo .app[data-p="teams"] .app-top .search { background: #fff; color: #616161; border: 1px solid #E0E0E0; }.demo .app[data-p="teams"] .app-rail { background: #EBEBEB; }.demo .app[data-p="teams"] .app-rail b { color: #616161; }.demo .app[data-p="teams"] .app-rail b.on { color: #5B5FC7; background: #fff; }.demo .app[data-p="teams"] .app-side { background: #F5F5F5; border-right: 1px solid #E0E0E0; }.demo .app[data-p="teams"] .citem .nm { font-weight: 600; }.demo .app[data-p="teams"] .citem .pv, .demo .app[data-p="teams"] .citem .tm { color: #616161; }.demo .app[data-p="teams"] .citem:hover { background: #EBEBEB; }.demo .app[data-p="teams"] .citem[aria-selected="true"] { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08); color: #5B5FC7; }.demo .app[data-p="teams"] .citem[aria-selected="true"] .nm { color: #242424; }.demo .app[data-p="teams"] .app-main { background: #fff; }.demo .app[data-p="teams"] .chead { border-bottom: 1px solid #E0E0E0; }.demo .app[data-p="teams"] .chead .tabs { color: #616161; }.demo .app[data-p="teams"] .chead .tabs span.on { color: #242424; box-shadow: inset 0 -2px 0 #5B5FC7; }.demo .app[data-p="teams"] .chead .ppl { color: #616161; }.demo .app[data-p="teams"] .feed { background: #FAFAFA; }.demo .app[data-p="teams"] .msg .bub { background: #fff; border: 1px solid #EDEBE9; border-radius: 6px; padding: 7px 11px 8px; box-shadow: 0 1px 1px rgba(0,0,0,.04); max-width: 580px; justify-self: start; }.demo .app[data-p="teams"] .who { color: #616161; }.demo .app[data-p="teams"] .who b { color: #242424; font-weight: 600; }.demo .app[data-p="teams"] .at { color: #5B5FC7; font-weight: 600; }.demo .app[data-p="teams"] .badge { display: none; }.demo .app[data-p="teams"] .compose { border: 1px solid #E0E0E0; color: #616161; background: #fff; box-shadow: inset 0 -2px 0 #5B5FC7; }.demo .app[data-p="teams"] .typing { color: #616161; }
-
-/* Slack skin */.demo .app[data-p="slack"] { background: #fff; color: #1D1C1D; --ui: "Lato", -apple-system, system-ui, sans-serif; }.demo .app[data-p="slack"] .app-top { background: #350D36; color: #fff; }.demo .app[data-p="slack"] .app-top .search { background: rgba(255,255,255,.18); color: rgba(255,255,255,.85); }.demo .app[data-p="slack"] .app-body { grid-template-columns: 56px 220px minmax(0, 1fr); }.demo .app[data-p="slack"] .app-rail { background: #350D36; color: #fff; }.demo .app[data-p="slack"] .app-rail b { color: rgba(255,255,255,.75); }.demo .app[data-p="slack"] .app-rail b.ws { width: 34px; height: 34px; padding: 0; background: #fff; color: #350D36; border-radius: 8px; font: 900 13px/1 var(--ui); margin-bottom: 6px; }.demo .app[data-p="slack"] .app-rail b.on { color: #fff; background: rgba(255,255,255,.2); }.demo .app[data-p="slack"] .app-side { background: #4A154B; color: rgba(255,255,255,.75); border-right: 1px solid rgba(255,255,255,.08); }.demo .app[data-p="slack"] .app-side header { color: #fff; font-size: 17px; font-weight: 900; }.demo .app[data-p="slack"] .app-side .sect { color: rgba(255,255,255,.7); }.demo .app[data-p="slack"] .citem { grid-template-columns: 1fr; padding: 4px 10px; border-radius: 6px; }.demo .app[data-p="slack"] .citem .cav, .demo .app[data-p="slack"] .citem .pv, .demo .app[data-p="slack"] .citem .tm { display: none; }.demo .app[data-p="slack"] .citem .nm { font-size: 14.5px; }.demo .app[data-p="slack"] .citem .nm::before { content: "#  "; opacity: .7; }.demo .app[data-p="slack"] .citem:hover { background: rgba(0,0,0,.18); }.demo .app[data-p="slack"] .citem[aria-selected="true"] { background: #1164A3; color: #fff; }.demo .app[data-p="slack"] .app-main { background: #fff; }.demo .app[data-p="slack"] .chead { border-bottom: 1px solid #E8E8E8; }.demo .app[data-p="slack"] .chead h3::before { content: "# "; }.demo .app[data-p="slack"] .chead .tabs { display: none; }.demo .app[data-p="slack"] .chead .ppl { color: #616061; border: 1px solid #DDD; border-radius: 5px; padding: 3px 7px; }.demo .app[data-p="slack"] .av { border-radius: 6px; width: 34px; height: 34px; }.demo .app[data-p="slack"] .who { color: #616061; }.demo .app[data-p="slack"] .who b { color: #1D1C1D; font-weight: 900; }.demo .app[data-p="slack"] .badge { background: #E8E8E8; color: #616061; }.demo .app[data-p="slack"] .at { background: #E8F5FA; color: #1264A3; padding: 0 2px; border-radius: 3px; }.demo .app[data-p="slack"] .react { background: #F2F2F2; border-color: #F2F2F2; }.demo .app[data-p="slack"] .compose { border: 1px solid #BBBBBB; color: #868686; border-radius: 8px; padding: 14px 12px; }.demo .app[data-p="slack"] .typing { color: #616061; }
-
-
-/* What Alp used: the connection graph */.demo .graph { position: relative; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; }.demo .graph header { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px 0; font: 500 11.5px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }.demo .graph header b { font-weight: 500; color: var(--ink); }.demo .glist { padding: 6px 16px 16px; overflow: auto; }.demo .grow { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }.demo .grow:first-child { border-top: 0; }.demo .grow > span { font: 500 10.5px/22px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }.demo .grow div { display: flex; flex-wrap: wrap; gap: 5px; }.demo .src { font: 400 12.5px/1 var(--sans); padding: 5px 8px; border: 1px solid var(--line); color: var(--muted); background: var(--card); transition: background .3s, color .3s, border-color .3s; }.demo .src.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }.demo .src .pm { width: 13px; height: 13px; margin-right: 6px; vertical-align: -2px; }
-
-/* dark frame overrides */
-.demo-sec { padding-top: 150px; }
-.demo-frame { position: relative; padding: 64px 56px 56px; }
-.demo-frame .art { background-image: url(img/athens.jpg); background-position: 50% 45%; }
-.demo-frame::after { background: linear-gradient(to bottom, rgba(8, 6, 3, .35), rgba(8, 6, 3, .62)); }
-.demo .stage { position: relative; text-align: left; margin: 0; padding: 0; border: 0; background: none; }
-.demo .stage-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 2px 14px; }
-.demo .ptabs { display: inline-flex; gap: 4px; padding: 4px; background: rgba(14, 10, 6, .6); border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; }
-.demo .ptabs button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 0; border-radius: 999px; background: none; font: 500 13.5px/1 var(--sans); color: rgba(248, 243, 234, .8); cursor: pointer; }
-.demo .ptabs button[aria-selected="true"] { background: #f8f3ea; color: #14110d; }
-.demo .stage-top .hint { font: 600 24px/1 var(--hand); color: #f8f3ea; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
-.demo .stage-grid { height: 620px; }
-.demo .graph { background: rgba(10, 9, 7, .9); border: 1px solid rgba(255, 255, 255, .1); border-radius: 10px; box-shadow: var(--shadow); }
-.demo .graph header { color: rgba(241, 235, 224, .55); }
-.demo .graph header b { color: var(--accent); }
-.demo .grow { border-top-color: rgba(241, 235, 224, .08); }
-.demo .grow > span { color: rgba(241, 235, 224, .45); }
-.demo .src { background: rgba(255, 255, 255, .03); border-color: rgba(241, 235, 224, .12); color: rgba(241, 235, 224, .6); border-radius: 999px; padding: 5px 10px; }
-.demo .src.on { background: #f8f3ea; border-color: #f8f3ea; color: #14110d; }
-.demo .app { box-shadow: var(--shadow); }
-
-
 /* ---------- for every team ---------- */
 .rot { position: relative; font: 300 76px/1.06 var(--serif); letter-spacing: -.032em; }
 .rot > span { display: block; white-space: nowrap; }
@@ -281,7 +242,7 @@ h1 em { font-style: italic; letter-spacing: -.02em; }
 .rot .note { left: 52%; top: calc(100% + 8px); transform: rotate(-4deg); font-size: 30px; }
 .rot .note svg { left: -46px; top: -30px; }
 .band { height: 460px; margin-top: 96px; }
-.band .art { background-image: url(img/babel.jpg); background-position: 50% 42%; }
+.band .art { background-position: 50% 42%; }
 .band::after { background: linear-gradient(to bottom, rgba(10, 9, 7, 0) 40%, var(--bg) 100%); }
 .dgrid { position: relative; z-index: 2; margin-top: -190px; padding: 0 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .dcard { position: relative; padding: 28px 28px 24px; background: rgba(16, 13, 10, .92); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; gap: 18px; transition: border-color .4s, transform .6s var(--ease), background .4s; }
@@ -299,7 +260,7 @@ h1 em { font-style: italic; letter-spacing: -.02em; }
 /* ---------- verify ---------- */
 .verify-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; margin-top: 64px; }
 .verify-grid .paint { min-height: 560px; }
-.verify-grid .paint .art { background-image: url(img/moneylender.jpg); background-position: 50% 30%; }
+.verify-grid .paint .art { background-position: 50% 30%; }
 .verify-grid .paint::after { background: linear-gradient(to bottom, rgba(8, 6, 3, 0) 30%, rgba(8, 6, 3, .7) 100%); }
 .check { left: 28px; right: 28px; bottom: 28px; }
 .claims { list-style: none; margin: 0; padding: 4px 0; }
@@ -325,7 +286,7 @@ h1 em { font-style: italic; letter-spacing: -.02em; }
 .steps h3 { margin: 0 0 8px; font: 300 32px/1.05 var(--serif); letter-spacing: -.015em; }
 .steps p { margin: 0; color: var(--ink-2); font-size: 15px; }
 .how-vis { position: sticky; top: 110px; height: 560px; }
-.how-vis .art { background-image: url(img/lucerne.jpg); background-position: 30% 62%; }
+.how-vis .art { background-position: 30% 62%; }
 .flow { position: absolute; left: 32px; top: 34px; width: 560px; height: 420px; }
 .flow > svg { position: absolute; inset: 0; overflow: visible; }
 .flow > svg path { fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: 1; transition: stroke .5s; }
@@ -347,7 +308,7 @@ h1 em { font-style: italic; letter-spacing: -.02em; }
 
 /* ---------- squads ---------- */
 .org { margin-top: 64px; padding: 44px 34px 34px; border: 1px solid var(--line); border-radius: 6px; position: relative; overflow: hidden; isolation: isolate; }
-.org > .art { position: absolute; inset: -14% 0; z-index: -2; background: url(img/nightwatch.jpg) 50% 40% / cover no-repeat; will-change: transform; }
+.org > .art { position: absolute; inset: -14% 0; z-index: -2; background: 50% 40% / cover no-repeat; will-change: transform; }
 .org::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(10, 9, 7, .45), rgba(10, 9, 7, .78)); }
 .cos { display: flex; align-items: center; gap: 14px; width: max-content; max-width: 100%; margin: 0 auto; padding: 12px 20px 12px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); transition: background .35s, border-color .35s, box-shadow .35s; }
 .cos .av { width: 40px; height: 40px; border-radius: 10px; background: #1e1e21; color: #f3ecdd; display: grid; place-items: center; }
@@ -382,7 +343,7 @@ h1 em { font-style: italic; letter-spacing: -.02em; }
 .rcard p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
 .twins { margin-top: 12px; height: 520px; }
 .twins { height: 560px; }
-.twins .art { background-image: url(img/moon.jpg); background-position: 50% 58%; }
+.twins .art { background-position: 50% 58%; }
 .twins::after { background: linear-gradient(90deg, rgba(8,6,3,0) 30%, rgba(8,6,3,.55) 100%); }
 .set { right: 40px; top: 50%; transform: translateY(-50%); width: 740px; display: grid; grid-template-columns: 190px 1fr; overflow: hidden; }
 .set aside { border-right: 1px solid var(--a-border); padding: 14px 10px; }
@@ -409,7 +370,7 @@ h1 em { font-style: italic; letter-spacing: -.02em; }
 .wb li { padding: 14px 0 14px 26px; border-bottom: 1px solid var(--line); position: relative; color: var(--ink-2); font-size: 15px; }
 .wb li::before { content: ""; position: absolute; left: 2px; top: 22px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--accent); }
 .wbwin { position: relative; height: 460px; }
-.wbwin .art { background-image: url(img/geographer.jpg); background-position: 40% 42%; }
+.wbwin .art { background-position: 40% 42%; }
 .bench { left: 28px; right: -1px; top: 28px; bottom: 28px; display: grid; grid-template-columns: 190px 1fr 190px; grid-template-rows: 36px 1fr; overflow: hidden; border-radius: 10px 0 0 10px; }
 .bench .bt { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-bottom: 1px solid var(--a-border); color: var(--a-muted); }
 .bench .bt b { color: var(--a-strong); font-weight: 500; }
@@ -432,7 +393,7 @@ h1 em { font-style: italic; letter-spacing: -.02em; }
 /* ---------- connections ---------- */
 .conn-wrap { display: grid; grid-template-columns: 1fr 1.75fr; gap: 48px; margin-top: 64px; align-items: start; }
 .conn-art { position: sticky; top: 110px; height: 620px; }
-.conn-art .art { background-image: url(img/ambassadors.jpg); background-position: 50% 30%; }
+.conn-art .art { background-position: 50% 30%; }
 .conn-list { border-top: 1px solid var(--line); }
 .crow { display: grid; grid-template-columns: 110px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); align-items: center; }
 .crow > span { font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -445,7 +406,7 @@ h1 em { font-style: italic; letter-spacing: -.02em; }
 
 /* ---------- control ---------- */
 .control-band { margin-top: 64px; padding: 56px; }
-.control-band .art { background-image: url(img/syndics.jpg); background-position: 50% 30%; }
+.control-band .art { background-position: 50% 30%; }
 .control-band { padding-top: 300px; }
 .control-band::after { background: linear-gradient(to bottom, rgba(8,6,3,0) 0%, rgba(8,6,3,.35) 45%, rgba(8,6,3,.8) 100%); }
 .cgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -456,7 +417,7 @@ h1 em { font-style: italic; letter-spacing: -.02em; }
 /* ---------- pricing ---------- */
 .price { margin-top: 64px; display: grid; grid-template-columns: 1fr 1.2fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .price .pl { padding: 44px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 26px; position: relative; overflow: hidden; isolation: isolate; min-height: 460px; justify-content: flex-end; }
-.price .pl > .art { position: absolute; inset: -14% 0; z-index: -2; background: url(img/harvesters.jpg) 40% 60% / cover no-repeat; will-change: transform; }
+.price .pl > .art { position: absolute; inset: -14% 0; z-index: -2; background: 40% 60% / cover no-repeat; will-change: transform; }
 .price .pl::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(8,6,3,.05) 20%, rgba(8,6,3,.8) 100%); }
 .price ul { display: flex; flex-direction: column; justify-content: center; }
 .price .pl .k { font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
@@ -469,7 +430,7 @@ h1 em { font-style: italic; letter-spacing: -.02em; }
 /* ---------- faq ---------- */
 .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
 .faq-art { height: 440px; margin-top: 40px; }
-.faq-art .art { background-image: url(img/philosopher.jpg); background-position: 42% 50%; }
+.faq-art .art { background-position: 42% 50%; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq details:first-child { border-top: 1px solid var(--line); }
 .faq summary { list-style: none; cursor: pointer; padding: 24px 0; display: flex; justify-content: space-between; gap: 20px; font: 300 26px/1.15 var(--serif); }
@@ -481,7 +442,7 @@ h1 em { font-style: italic; letter-spacing: -.02em; }
 
 /* ---------- start ---------- */
 .closing { margin-top: 170px; position: relative; isolation: isolate; overflow: hidden; padding: 180px 28px 150px; color: #f8f3ea; }
-.closing .art { position: absolute; inset: -18% 0; z-index: -2; background: url(img/wanderer.jpg) 50% 30% / cover no-repeat; will-change: transform; }
+.closing .art { position: absolute; inset: -18% 0; z-index: -2; background: 50% 30% / cover no-repeat; will-change: transform; }
 .closing::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, var(--bg) 0%, rgba(10, 7, 4, .35) 26%, rgba(10, 7, 4, .55) 70%, var(--bg) 100%); }
 .start-grid { max-width: 1340px; margin: 0 auto; display: grid; grid-template-columns: 1fr 330px 1fr; align-items: center; }
 .start-grid > form { grid-column: 3; }
@@ -509,17 +470,10 @@ footer > span { justify-self: end; }
 /* ---------- responsive ---------- */
 @media (max-width: 1440px) {
   .hstage { width: 100%; left: 0; margin-left: 0; }
-  .leaders { display: none; }
-}
-@media (max-width: 1360px) { .chip { display: none; } }
-@media (max-width: 1180px) {
-  .demo .stage-grid { grid-template-columns: 1fr; height: auto; }
-  .demo .app { height: 600px; }
-  .demo .graph { height: auto; }
 }
 @media (max-width: 1100px) {
-  .headline .note, .rot .note { position: static; display: block; margin-top: 16px; transform: rotate(-3deg); white-space: normal; }
-  .headline .note svg, .rot .note svg { display: none; }
+  .rot .note { position: static; display: block; margin-top: 16px; transform: rotate(-3deg); white-space: normal; }
+  .rot .note svg { display: none; }
   .rot .note { font-size: 26px; }
 }
 @media (max-width: 1080px) {
@@ -545,8 +499,6 @@ footer > span { justify-self: end; }
   .faq-art { display: none; }
   .start-grid { gap: 40px; }
   .start-grid > form { grid-column: auto; }
-  .demo .app-body, .demo .app[data-p="slack"] .app-body { grid-template-columns: 200px minmax(0, 1fr); }
-  .demo .app-rail { display: none; }
 }
 @media (max-width: 680px) {
   .wrap { padding: 0 18px; }
@@ -561,23 +513,6 @@ footer > span { justify-self: end; }
   .persp { margin-top: 56px; perspective: none; }
   .tools ul { gap: 16px 22px; padding: 0 18px; }
   .tools li { font-size: 15px; }
-  .demo-sec { padding-top: 90px; }
-  .demo-frame { padding: 16px 10px 10px; }
-  .demo .stage-top { flex-direction: column; align-items: stretch; }
-  .demo .stage-top .hint { display: none; }
-  .demo .ptabs { display: grid; grid-template-columns: repeat(2, 1fr); border-radius: 14px; }
-  .demo .ptabs button { justify-content: center; padding: 8px 6px; font-size: 12.5px; }
-  .demo .app-body, .demo .app[data-p="slack"] .app-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
-  .demo .app-side header, .demo .app-side .sect { display: none; }
-  .demo .clist { display: flex; gap: 4px; padding: 6px; overflow-x: auto; scrollbar-width: none; }
-  .demo .clist li { flex: none; }
-  .demo .citem, .demo .app[data-p="slack"] .citem { grid-template-columns: auto; padding: 7px 10px; }
-  .demo .citem .cav, .demo .citem .pv, .demo .citem .tm { display: none; }
-  .demo .citem .nm { overflow: visible; }
-  .demo .chead .tabs, .demo .chead .ppl, .demo .app-top .search { display: none; }
-  .demo .feed { padding: 12px 12px 6px; }
-  .demo .compose { margin: 0 10px 10px; }
-  .demo .txt table { font-size: 11px; } .demo .txt th, .demo .txt td { padding: 3px 5px; }
   .band { height: 300px; margin-top: 64px; }
   .dgrid { grid-template-columns: 1fr; margin-top: -120px; padding: 0 18px; }
   .dcard { padding: 22px 20px 20px; }
@@ -645,7 +580,12 @@ footer > span { justify-self: end; }
   .hero-copy > *, .persp { animation: none; }
   .window { transform: none; }
 }
+
 </style>
+<link rel="stylesheet" href="/alp/experiment.css">
+<link rel="stylesheet" href="/alp/chat.css">
+<link rel="stylesheet" href="/alp/paint/previews.css" media="print" onload="this.media='all'">
+<noscript><style>.rv{opacity:1;transform:none}.expand-window,#access{display:none}</style></noscript>
 </head>
 <body>
 
@@ -720,30 +660,28 @@ footer > span { justify-self: end; }
 </header>
 
 <section class="hero" id="top">
-  <div class="hero-art" data-hero-art></div>
+  <div class="hero-art" data-hero-art>
+    <picture><source media="(max-width:680px)" srcset="/alp/paint/sierra-800.webp">
+      <img src="/alp/paint/sierra-1800.webp" fetchpriority="high" alt="" width="1800" height="1076">
+    </picture>
+    <canvas aria-hidden="true" id="valley"></canvas></div>
   <div class="hstage">
+    <div class="landscape-controls">
+      <button id="still" type="button" aria-label="Pause landscape" title="Pause landscape"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    </div>
     <div class="hero-copy" data-hero-copy>
-      <span class="badge"><span class="marks"><i><img src="logos/microsoftteams.svg" alt=""></i><i><img src="logos/slack.svg" alt=""></i></span>Works in Microsoft Teams and Slack</span>
+      <span class="badge"><span class="marks"><i><img src="/alp/logos/microsoftteams.svg" alt=""></i><i><img src="/alp/logos/slack.svg" alt=""></i></span>Works in Microsoft Teams and Slack</span>
       <div class="headline">
-        <h1>Your company,<br><span class="mark">AI&#8209;native <em>by Monday.</em><svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 60 8, 120 26, 180 14 S 270 10, 296 16"/></svg></span></h1>
-        <span class="note" aria-hidden="true"><svg viewBox="0 0 52 46"><path d="M48 4 C 30 8, 14 18, 8 40 M8 40 l-4 -10 M8 40 l 9 -6"/></svg>right in Teams &amp; Slack</span>
+        <h1>Your company,<br><span class="mark">AI&#8209;native<br><em>by Monday.</em><svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 60 8, 120 26, 180 14 S 270 10, 296 16"/></svg></span></h1>
+
       </div>
       <p class="sub">@Alp joins the chats your teams already use. Every team gets its own AI specialists, and everyone sees how the work gets done.</p>
       <div class="ctas">
         <a class="pill-dark" href="#start">Get started</a>
         <a class="tour" href="#demo"><svg viewBox="0 0 10 10"><path d="M1 .5 9.5 5 1 9.5z" fill="currentColor"/></svg>See it work</a>
-        <p class="cta-note">Alp Cloud. You pay for the work your agents do.</p>
+
       </div>
     </div>
-
-    <svg class="leaders" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
-      <path d="M-40 430 C 40 430, 104 460, 104 530"/>
-      <path d="M104 570 C 104 670, 120 730, 190 742"/>
-      <path d="M1480 448 C 1400 448, 1336 478, 1336 548"/>
-      <path d="M1336 588 C 1336 680, 1320 734, 1250 746"/>
-    </svg>
-    <span class="chip" data-drift="-0.06" style="left: 46px; top: 530px;"><i><svg class="ico"><use href="#a-people"/></svg></i>Across teams</span>
-    <span class="chip" data-drift="-0.1" style="right: 42px; top: 548px;"><i><svg class="ico"><use href="#a-cloud"/></svg></i>Runs on your Twin</span>
 
     <div class="persp">
       <div class="window" data-window data-fit="1180" data-pad="32" role="img" aria-label="Alp desktop: the Spring campaign Hub with its feed and side column, and the Campaign dashboard thread where Dora reports the page is checked and ready">
@@ -851,56 +789,47 @@ footer > span { justify-self: end; }
     </div>
   </div>
 
+  <button class="expand-window" type="button">View full-size workspace ↗</button>
+  <dialog id="preview" aria-label="Alp desktop workspace" data-lenis-prevent>
+    <button type="button">Close preview ×</button><div></div>
+  </dialog>
   <div class="tools rv">
     <p>Works with the tools your teams already use</p>
     <ul>
-      <li><img src="logos/microsoftteams.svg" alt="">Microsoft Teams</li>
-      <li><img src="logos/slack.svg" alt="">Slack</li>
-      <li><img src="logos/jira.svg" alt="">Jira</li>
-      <li><img src="logos/github.svg" alt="">GitHub</li>
-      <li><img src="logos/googlebigquery.svg" alt="">BigQuery</li>
-      <li><img src="logos/datadog.svg" alt="">Datadog</li>
-      <li><img src="logos/notion.svg" alt="">Notion</li>
-      <li><img src="logos/claude.svg" alt="">Claude Code</li>
-      <li><img src="logos/openai.svg" alt="">Codex</li>
+      <li><img src="/alp/logos/microsoftteams.svg" alt="">Microsoft Teams</li>
+      <li><img src="/alp/logos/slack.svg" alt="">Slack</li>
+      <li><img src="/alp/logos/jira.svg" alt="">Jira</li>
+      <li><img src="/alp/logos/github.svg" alt="">GitHub</li>
+      <li><img src="/alp/logos/googlebigquery.svg" alt="">BigQuery</li>
+      <li><img src="/alp/logos/datadog.svg" alt="">Datadog</li>
+      <li><img src="/alp/logos/notion.svg" alt="">Notion</li>
+      <li><img src="/alp/logos/claude.svg" alt="">Claude Code</li>
+      <li><img src="/alp/logos/openai.svg" alt="">Codex</li>
     </ul>
   </div>
 </section>
 
-<!-- Alp in a team chat: pick a team, watch the conversation, see what Alp used -->
-<section class="demo-sec" id="demo">
-  <div class="wrap" style="max-width:1320px">
-    <div class="demo demo-frame paint rv">
-      <div class="art" data-speed="0.06"></div>
-      <div class="stage">
-        <div class="stage-top">
-          <div class="ptabs" role="tablist" aria-label="Chat app">
-            <button role="tab" data-p="teams" aria-selected="true"><svg class="pm" aria-hidden="true"><use href="#logo-teams"/></svg>Microsoft Teams</button>
-            <button role="tab" data-p="slack" aria-selected="false"><svg class="pm" aria-hidden="true"><use href="#logo-slack"/></svg>Slack</button>
+<!-- Each example stays in place until the reader chooses a different conversation. -->
+<section class="demo-sec" id="demo" aria-label="Example team conversations">
+  <div class="wrap">
+    <div class="demo demo-frame paint">
+      <div class="art" data-paint="athens" aria-hidden="true"></div>
+      <div class="stage" data-p="teams">
+        <div class="switches">
+          <div class="ptabs" role="group" aria-label="Chat app">
+            <button type="button" data-p="teams" aria-pressed="true" aria-label="Microsoft Teams"><svg aria-hidden="true"><use href="#logo-teams"/></svg><span>Teams</span></button>
+            <button type="button" data-p="slack" aria-pressed="false" aria-label="Slack"><svg aria-hidden="true"><use href="#logo-slack"/></svg><span>Slack</span></button>
           </div>
-          <span class="hint">Pick a team on the left</span>
+          <div class="clist" role="tablist" aria-label="Team chats" aria-orientation="vertical"></div>
+          <label class="choose"><select aria-label="Choose a team"></select><svg class="ico" aria-hidden="true"><use href="#a-down"/></svg></label>
         </div>
-        <div class="stage-grid">
-          <div class="app" data-p="teams" role="region" aria-label="Alp in a team chat, example conversations">
-            <div class="app-top" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="search"><svg><use href="#i-search"/></svg><span class="sq">Search</span></span><span class="me">NK</span></div>
-            <div class="app-body">
-              <nav class="app-rail" aria-hidden="true"></nav>
-              <aside class="app-side">
-                <header><span class="side-title">Chat</span></header>
-                <div class="sect"></div>
-                <ul class="clist" role="tablist" aria-label="Team chats"></ul>
-              </aside>
-              <div class="app-main">
-                <div class="chead"><h3 id="ctitle"></h3><div class="tabs" aria-hidden="true"><span class="on">Chat</span><span>Shared</span></div><div class="ppl"><svg aria-hidden="true"><use href="#i-people"/></svg><span id="cppl"></span></div></div>
-                <div class="feed" id="feed" role="tabpanel" aria-live="polite"></div>
-                <div class="compose" aria-hidden="true"><span id="cbox">Type a message</span><svg><use href="#i-attach"/></svg></div>
-              </div>
-            </div>
-          </div>
-          <div class="graph" aria-label="The sources and agents Alp used for the answer">
-            <header><span>What Alp used</span><b id="gcount"></b></header>
-            <div class="glist" id="glist"></div>
-          </div>
+        <div class="thread">
+          <div class="thread-header"><h3 id="ctitle"></h3><span class="example">Example conversation</span></div>
+          <div class="feed" id="feed" role="tabpanel" tabindex="0"></div>
+          <details>
+            <summary>What Alp used<svg class="ico" aria-hidden="true"><use href="#a-down"/></svg></summary>
+            <dl></dl>
+          </details>
         </div>
       </div>
     </div>
@@ -918,7 +847,7 @@ footer > span { justify-self: end; }
       </h2>
       <p class="rv" style="--d:.1s">Each team asks in its own words. Alp knows which data, which tools and which agent each question needs, and works with the asker's own permissions.</p>
     </div>
-    <div class="band paint rv"><div class="art" data-speed="0.08"></div></div>
+    <div class="band paint rv"><div class="art" data-paint="babel" data-speed="0.08"></div></div>
     <div class="dgrid rv" id="dgrid"></div>
   </div>
 </section>
@@ -932,7 +861,7 @@ footer > span { justify-self: end; }
     </div>
     <div class="verify-grid">
       <div class="paint rv">
-        <div class="art" data-speed="0.08"></div>
+        <div class="art" data-paint="moneylender" data-speed="0.08"></div>
         <div class="ui check" data-float="0.03">
           <div class="ui-h"><b>Morning check</b> · 06:50 · 4 claims from yesterday</div>
           <ul class="claims">
@@ -968,7 +897,7 @@ footer > span { justify-self: end; }
         <li data-step="4"><span class="n">05</span><div><h3>You decide</h3><p>Going live stays with people. Alp tells the chat when the work is ready, and the whole trail stays on the issue.</p></div></li>
       </ol>
       <div class="how-vis paint">
-        <div class="art" data-speed="0.06"></div>
+        <div class="art" data-paint="lucerne" data-speed="0.06"></div>
         <div class="flow" data-fit="560" data-pad="0">
           <svg width="560" height="420" aria-hidden="true">
             <path data-e="1" d="M105 98 V 168 Q 105 180 117 180 H 170"/>
@@ -977,7 +906,7 @@ footer > span { justify-self: end; }
             <path data-e="4" d="M380 320 H 433 Q 445 320 445 332 V 330"/>
           </svg>
           <div class="ui node f1" data-node="0">
-            <div class="ui-h"><span><span class="ic"><img src="logos/microsoftteams.svg" alt=""></span>Request</span><i></i></div>
+            <div class="ui-h"><span><span class="ic"><img src="/alp/logos/microsoftteams.svg" alt=""></span>Request</span><i></i></div>
             <div class="bd">“@Alp saved searches should send a weekly email digest.”</div>
           </div>
           <div class="ui node f2" data-node="1">
@@ -988,7 +917,7 @@ footer > span { justify-self: end; }
           <div class="ui node f3" data-node="2">
             <div class="ui-h"><span><span class="ic"><svg class="ico"><use href="#a-code"/></svg></span>Agents started</span><i></i></div>
             <div class="bd">Backend and frontend, in parallel</div>
-            <div class="ft"><img src="logos/jira.svg" alt="" style="width:12px;height:12px">PRD-212 · In progress</div>
+            <div class="ft"><img src="/alp/logos/jira.svg" alt="" style="width:12px;height:12px">PRD-212 · In progress</div>
           </div>
           <div class="ui node f4" data-node="3">
             <div class="ui-h"><span><span class="ic"><svg class="ico"><use href="#a-phone"/></svg></span>Checked</span><i></i></div>
@@ -1013,7 +942,7 @@ footer > span { justify-self: end; }
       <p class="rv" style="--d:.1s">A squad has a lead and members. Work goes to the lead, the lead hands each step to the member who fits it, and steps back. People can be members too.</p>
     </div>
     <div class="org rv">
-      <div class="art" data-speed="0.08"></div>
+      <div class="art" data-paint="nightwatch" data-speed="0.08"></div>
       <div class="cos" data-k="dora"><span class="av"><svg><use href="#alp"/></svg></span><div><b>Dora</b><small>Chief of staff · takes every request and runs it end to end</small></div></div>
       <div class="org-line" aria-hidden="true"></div>
       <div class="sq-grid">
@@ -1049,7 +978,7 @@ footer > span { justify-self: end; }
       <div class="rcard rv" style="--d:.16s"><span class="k">Run on Kubernetes</span><h3>A pod that wakes for the work</h3><p>Starts when work arrives and stops after a quiet spell, keeping your files. Sign in to Claude Code or Codex from Alp.</p></div>
     </div>
     <div class="twins paint rv">
-      <div class="art" data-speed="0.08"></div>
+      <div class="art" data-paint="moon" data-speed="0.08"></div>
       <div class="ui set">
         <aside>
           <h6>Settings</h6>
@@ -1091,18 +1020,18 @@ footer > span { justify-self: end; }
         </ul>
       </div>
       <div class="wbwin paint rv" style="--d:.1s">
-        <div class="art" data-speed="0.08"></div>
+        <div class="art" data-paint="geographer" data-speed="0.08"></div>
         <div class="ui bench">
           <div class="bt"><svg class="ico" style="width:13px;height:13px"><use href="#a-sidebar"/></svg><span>desk-app</span><b>main</b><span>· maya-macbook</span></div>
           <div class="wt">
             <h6>twin · maya <i></i></h6>
-            <div class="r"><img src="logos/claude.svg" alt=""><span>Index rebuild</span><em>14d</em></div>
-            <div class="r"><img src="logos/openai.svg" alt=""><span>Review ranking change</span><em>14d</em></div>
+            <div class="r"><img src="/alp/logos/claude.svg" alt=""><span>Index rebuild</span><em>14d</em></div>
+            <div class="r"><img src="/alp/logos/openai.svg" alt=""><span>Review ranking change</span><em>14d</em></div>
             <h6 style="margin-top:10px">maya-macbook <i></i></h6>
-            <div class="r"><img src="logos/claude.svg" alt=""><span>Claude Code</span><em>40m</em></div>
-            <div class="r"><img src="logos/claude.svg" alt=""><span>Explain the ranking</span><em>1d</em></div>
-            <div class="r"><img src="logos/claude.svg" alt=""><span>Saved search filters</span><em>19d</em></div>
-            <div class="r"><img src="logos/grok.svg" alt=""><span>grok</span><em>14d</em></div>
+            <div class="r"><img src="/alp/logos/claude.svg" alt=""><span>Claude Code</span><em>40m</em></div>
+            <div class="r"><img src="/alp/logos/claude.svg" alt=""><span>Explain the ranking</span><em>1d</em></div>
+            <div class="r"><img src="/alp/logos/claude.svg" alt=""><span>Saved search filters</span><em>19d</em></div>
+            <div class="r"><img src="/alp/logos/grok.svg" alt=""><span>grok</span><em>14d</em></div>
           </div>
           <div class="ed"><span class="ln">1</span><span class="kw">import</span> { defineConfig } <span class="kw">from</span> <span class="st">'vitest/config'</span>;
 <span class="ln">2</span><span class="kw">import</span> react <span class="kw">from</span> <span class="st">'@vitejs/plugin-react'</span>;
@@ -1139,21 +1068,21 @@ footer > span { justify-self: end; }
       <p class="rv" style="--d:.1s">Each person connects their own accounts once. Alp uses them with that person's permissions, and only for the work they asked for.</p>
     </div>
     <div class="conn-wrap">
-    <div class="conn-art paint rv"><div class="art" data-speed="0.06"></div></div>
+    <div class="conn-art paint rv"><div class="art" data-paint="ambassadors" data-speed="0.06"></div></div>
     <div>
     <div class="conn-list">
       <div class="crow rv"><span>Chat</span><ul>
-        <li><img src="logos/microsoftteams.svg" alt="">Microsoft Teams</li><li><img src="logos/slack.svg" alt="">Slack</li><li><img src="logos/jira.svg" alt="">Jira comments</li></ul></div>
+        <li><img src="/alp/logos/microsoftteams.svg" alt="">Microsoft Teams</li><li><img src="/alp/logos/slack.svg" alt="">Slack</li><li><img src="/alp/logos/jira.svg" alt="">Jira comments</li></ul></div>
       <div class="crow rv"><span>Work</span><ul>
-        <li><img src="logos/jira.svg" alt="">Jira</li><li><img src="logos/bitbucket.svg" alt="">Bitbucket</li><li><img src="logos/github.svg" alt="">GitHub</li><li><img src="logos/gitlab.svg" alt="">GitLab</li><li><img src="logos/jenkins.svg" alt="">Jenkins</li><li><img src="logos/argo.svg" alt="">Argo CD</li></ul></div>
+        <li><img src="/alp/logos/jira.svg" alt="">Jira</li><li><img src="/alp/logos/bitbucket.svg" alt="">Bitbucket</li><li><img src="/alp/logos/github.svg" alt="">GitHub</li><li><img src="/alp/logos/gitlab.svg" alt="">GitLab</li><li><img src="/alp/logos/jenkins.svg" alt="">Jenkins</li><li><img src="/alp/logos/argo.svg" alt="">Argo CD</li></ul></div>
       <div class="crow rv"><span>Data</span><ul>
-        <li><img src="logos/googleanalytics.svg" alt="">Google Analytics</li><li><img src="logos/googlesearchconsole.svg" alt="">Search Console</li><li><img src="logos/googleads.svg" alt="">Google Ads</li><li><img src="logos/googlebigquery.svg" alt="">BigQuery</li><li><img src="logos/postgresql.svg" alt="">Postgres</li><li><img src="logos/elasticsearch.svg" alt="">Elasticsearch</li><li><i class="ph-i">WV</i>Web vitals</li><li><i class="ph-i">NPS</i>NPS surveys</li></ul></div>
+        <li><img src="/alp/logos/googleanalytics.svg" alt="">Google Analytics</li><li><img src="/alp/logos/googlesearchconsole.svg" alt="">Search Console</li><li><img src="/alp/logos/googleads.svg" alt="">Google Ads</li><li><img src="/alp/logos/googlebigquery.svg" alt="">BigQuery</li><li><img src="/alp/logos/postgresql.svg" alt="">Postgres</li><li><img src="/alp/logos/elasticsearch.svg" alt="">Elasticsearch</li><li><i class="ph-i">WV</i>Web vitals</li><li><i class="ph-i">NPS</i>NPS surveys</li></ul></div>
       <div class="crow rv"><span>Monitoring</span><ul>
-        <li><img src="logos/newrelic.svg" alt="">New Relic</li><li><img src="logos/datadog.svg" alt="">Datadog</li><li><i class="ph-i">In</i>Instana</li><li><img src="logos/grafana.svg" alt="">Grafana</li><li><img src="logos/kibana.svg" alt="">Kibana</li><li><img src="logos/sentry.svg" alt="" style="filter:brightness(0) invert(.85)">Sentry</li><li><img src="logos/cloudflare.svg" alt="">Cloudflare</li><li><i class="ph-i">UP</i>Uptime monitors</li></ul></div>
+        <li><img src="/alp/logos/newrelic.svg" alt="">New Relic</li><li><img src="/alp/logos/datadog.svg" alt="">Datadog</li><li><i class="ph-i">In</i>Instana</li><li><img src="/alp/logos/grafana.svg" alt="">Grafana</li><li><img src="/alp/logos/kibana.svg" alt="">Kibana</li><li><img src="/alp/logos/sentry.svg" alt="" style="filter:brightness(0) invert(.85)">Sentry</li><li><img src="/alp/logos/cloudflare.svg" alt="">Cloudflare</li><li><i class="ph-i">UP</i>Uptime monitors</li></ul></div>
       <div class="crow rv"><span>Agents</span><ul>
-        <li><img src="logos/claude.svg" alt="">Claude Code</li><li><img src="logos/openai.svg" alt="">Codex</li><li><img src="logos/cursor.svg" alt="">Cursor</li><li><img src="logos/gemini.svg" alt="">Gemini</li><li><img src="logos/grok.svg" alt="">Grok</li><li><img src="logos/copilot.svg" alt="">Copilot</li></ul></div>
+        <li><img src="/alp/logos/claude.svg" alt="">Claude Code</li><li><img src="/alp/logos/openai.svg" alt="">Codex</li><li><img src="/alp/logos/cursor.svg" alt="">Cursor</li><li><img src="/alp/logos/gemini.svg" alt="">Gemini</li><li><img src="/alp/logos/grok.svg" alt="">Grok</li><li><img src="/alp/logos/copilot.svg" alt="">Copilot</li></ul></div>
       <div class="crow rv"><span>Apps</span><ul>
-        <li><img src="logos/notion.svg" alt="">Notion</li><li><img src="logos/googledrive.svg" alt="">Google Drive</li><li><img src="logos/gmail.svg" alt="">Gmail</li><li><img src="logos/hubspot.svg" alt="">HubSpot</li><li><img src="logos/salesforce.svg" alt="">Salesforce</li><li><img src="logos/linear.svg" alt="">Linear</li></ul></div>
+        <li><img src="/alp/logos/notion.svg" alt="">Notion</li><li><img src="/alp/logos/googledrive.svg" alt="">Google Drive</li><li><img src="/alp/logos/gmail.svg" alt="">Gmail</li><li><img src="/alp/logos/hubspot.svg" alt="">HubSpot</li><li><img src="/alp/logos/salesforce.svg" alt="">Salesforce</li><li><img src="/alp/logos/linear.svg" alt="">Linear</li></ul></div>
     </div>
     <p class="more rv">Hundreds more apps with one sign-in each.</p>
     </div>
@@ -1168,7 +1097,7 @@ footer > span { justify-self: end; }
       <h2 id="control-h" class="rv">An AI team that<br><em>asks before it acts.</em></h2>
     </div>
     <div class="control-band paint rv">
-      <div class="art" data-speed="0.08"></div>
+      <div class="art" data-paint="syndics" data-speed="0.08"></div>
       <div class="cgrid">
         <div><h3>Only the chats you approve</h3><p>Alp reads a group chat only after an admin approves it, and acts only on messages that mention it.</p></div>
         <div><h3>Your permissions, never more</h3><p>Alp works with the access of the person who asked. Who may start work or approve plans is set per person and per group.</p></div>
@@ -1181,6 +1110,16 @@ footer > span { justify-self: end; }
   </div>
 </section>
 
+<section class="sec notes" id="engineering" aria-labelledby="notes-title">
+  <div class="wrap">
+    <div class="head"><h2 id="notes-title">Engineering <em>behind Alp.</em></h2></div>
+    <div class="notes-list">
+      <a href="/one-agent-for-the-whole-company.html">One Agent for the Whole Company, in Teams <span>↗</span></a>
+      <a href="/forty-tool-calls-in-one-program.html">Forty Tool Calls in One Program <span>↗</span></a>
+      <a href="/the-agents-joined-the-chat.html">The Agents Joined the Chat <span>↗</span></a>
+    </div>
+  </div>
+</section>
 <section class="sec" id="pricing" aria-labelledby="pricing-h">
   <div class="wrap">
     <span class="label rv"><i></i>Pricing</span>
@@ -1189,7 +1128,7 @@ footer > span { justify-self: end; }
     </div>
     <div class="price rv">
       <div class="pl">
-        <div class="art" data-speed="0.06"></div>
+        <div class="art" data-paint="harvesters" data-speed="0.06"></div>
         <span class="k">Alp Cloud</span>
         <h3>Pay for what<br>your agents do.</h3>
         <a class="pill-light" href="#start" style="align-self:flex-start">Talk to us <svg class="ico"><use href="#a-arrow"/></svg></a>
@@ -1206,7 +1145,7 @@ footer > span { justify-self: end; }
 
 <section class="sec faq" id="faq" aria-labelledby="faq-h">
   <div class="wrap faq-grid">
-    <div><span class="label rv"><i></i>FAQ</span><h2 id="faq-h" class="rv" style="margin-top:24px">Questions</h2><div class="faq-art paint rv"><div class="art" data-speed="0.06"></div></div></div>
+    <div><span class="label rv"><i></i>FAQ</span><h2 id="faq-h" class="rv" style="margin-top:24px">Questions</h2><div class="faq-art paint rv"><div class="art" data-paint="philosopher" data-speed="0.06"></div></div></div>
     <div class="rv">
       <details open><summary>What is Alp?<i></i></summary><p>An AI team that works in your company chat. You ask in Teams or Slack; Alp answers from your data, opens and tracks the work in Jira, and puts specialist agents on it.</p></details>
       <details><summary>Do we need engineers to use it?<i></i></summary><p>No. Marketing, support, sales and operations teams ask in plain language. Engineering work goes through the same chat, with plans and reviews built in.</p></details>
@@ -1219,7 +1158,7 @@ footer > span { justify-self: end; }
 </section>
 
 <section class="closing" id="start" aria-labelledby="start-h">
-  <div class="art" data-speed="0.1"></div>
+  <div class="art" data-paint="wanderer" data-speed="0.1"></div>
   <div class="start-grid">
     <div>
       <h2 id="start-h" class="rv">Put Alp<br><em>in your chat.</em></h2>
@@ -1232,7 +1171,8 @@ footer > span { justify-self: end; }
       <label>Team size<select name="size"><option>1–20</option><option>21–100</option><option>101–500</option><option>500+</option></select></label>
       <label>Chat app<select name="chat"><option>Microsoft Teams</option><option>Slack</option><option>Other</option></select></label>
       <label class="full">What should Alp do first? <small>Optional</small><textarea name="first"></textarea></label>
-      <div class="sub-row"><button class="pill-light" type="submit">Request access <svg class="ico"><use href="#a-arrow"/></svg></button><p id="form-msg" aria-live="polite"></p></div>
+      <p class="email-note">This opens a draft in your email app. Send it there, or email <a href="mailto:yalcindoksanbir@gmail.com">yalcindoksanbir@gmail.com</a> directly.</p>
+      <div class="sub-row"><button class="pill-light" type="submit">Draft email <svg class="ico"><use href="#a-arrow"/></svg></button><p id="form-msg" aria-live="polite"></p></div>
     </form>
   </div>
 </section>
@@ -1240,10 +1180,10 @@ footer > span { justify-self: end; }
 <footer>
   <svg class="wm" aria-label="Alp"><use href="#alp"/></svg>
   <nav><a href="#teams">For every team</a><a href="#how">How work gets done</a><a href="#squads">Squads</a><a href="#runs">Runtimes</a><a href="#connections">Connections</a><a href="#pricing">Pricing</a></nav>
-  <span>© 2026 Alp</span>
+  <a href="/">Code Beyond Logic ↗</a>
 </footer>
 
-<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="/alp/lenis.min.js"></script>
 <script>
 // Smooth scroll and parallax. Runs before the page module so window.lenis exists for it.
 (() => {
@@ -1277,10 +1217,10 @@ footer > span { justify-self: end; }
 
   if (reduce) { addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 40)); return; }
 
-  const art = document.querySelector("[data-hero-art]");
+
   const copy = document.querySelector("[data-hero-copy]");
   const win = document.querySelector("[data-window]");
-  const chips = [...document.querySelectorAll("[data-drift]")];
+
   const speeds = [...document.querySelectorAll("[data-speed]")];
   const floats = [...document.querySelectorAll("[data-float]")];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -1290,10 +1230,8 @@ footer > span { justify-self: end; }
     const vh = innerHeight;
     nav.classList.toggle("scrolled", y > 40);
     if (y < vh * 1.6) {
-      art.style.transform = `translate3d(0, ${y * 0.38}px, 0) scale(${1.06 + y * 0.00008})`;
       copy.style.transform = `translate3d(0, ${y * 0.22}px, 0)`;
       copy.style.opacity = clamp(1 - y / 520, 0, 1);
-      chips.forEach((c) => (c.style.transform = `translate3d(0, ${y * c.dataset.drift}px, 0)`));
       const t = ease(clamp(y / 460, 0, 1));
       win.style.transform = `rotateX(${14 * (1 - t)}deg) scale(${0.94 + 0.06 * t})`;
     }
@@ -1329,109 +1267,9 @@ footer > span { justify-self: end; }
 })();
 </script>
 <script type="module">
-const PEOPLE = {
-  NK: { name: 'Nora Kim', color: '#F3B8A0' },
-  LP: { name: 'Leo Park', color: '#B9D3F0' },
-  MC: { name: 'Maya Chen', color: '#C9E2B0' },
-  DO: { name: 'Daniel Ortiz', color: '#E7D18F' },
-  SL: { name: 'Sara Lind', color: '#D7C3EC' },
-  JW: { name: 'Jonah Weiss', color: '#F0C8D8' },
-};
-
-// Everything Alp can reach, grouped. Names are what a team would recognise.
-const GRAPH = [
-  { cat: 'Chat', nodes: ['Microsoft Teams', 'Slack', 'Jira comments'] },
-  { cat: 'Agents', nodes: ['Marketing analyst', 'Support assistant', 'Product analyst', 'Data analyst', 'SRE', 'Backend engineer', 'Frontend engineer', 'Reviewer', 'QA'] },
-  { cat: 'Data', nodes: ['Google Analytics', 'Search Console', 'Google Ads', 'BigQuery', 'Postgres', 'NPS surveys', 'Elasticsearch', 'Web vitals'] },
-  { cat: 'Knowledge', nodes: ['Support knowledge base', 'Docs', 'Code search', 'Change impact', 'PR history', 'Team memory'] },
-  { cat: 'Work', nodes: ['Jira', 'Bitbucket', 'GitHub', 'Jenkins', 'Argo CD'] },
-  { cat: 'Monitoring', nodes: ['New Relic', 'Datadog', 'Instana', 'Grafana', 'Kibana', 'Sentry', 'Cloudflare', 'Uptime monitor'] },
-  { cat: 'Apps', nodes: ['Notion', 'Google Drive', 'Gmail', 'HubSpot', '+ hundreds'] },
-];
-
-const bars = (vals, labels, dim = []) => `<div class="chart" role="img" aria-label="Bar chart of renewals at risk by reason"><div class="bars">${vals.map((v, i) => `<span class="${dim.includes(i) ? 'dim' : ''}" style="height:${v}%"></span>`).join('')}</div><div class="ax">${labels.map(l => `<span>${l}</span>`).join('')}</div></div>`;
-
-// Each chat: the team, its people and a script. A step is a message (who + html) or a reaction on an
-// earlier message. `uses` lights the sources and agents Alp works with on that step.
-const CHATS = [
-  {
-    id: 'marketing', name: 'Marketing', members: ['NK', 'JW'], count: 12, time: '10:02',
-    preview: 'Alp: Network C brings the most leads per session.',
-    script: [
-      { who: 'NK', html: "@Alp compare last week's traffic from our four paid networks: sessions, leads and leads per session." },
-      { react: 0, emoji: '👀', wait: 600 },
-      { who: 'alp', typing: 2600, uses: ['Marketing analyst', 'Google Analytics', 'Google Ads', 'BigQuery'], html: `<p>@{Nora Kim} Last week, Monday to Sunday:</p>
-        <table><tr><th>Network</th><th>Sessions</th><th>Leads</th><th>Leads / 1k</th></tr>
-        <tr><td>Network A</td><td class="n">48,210</td><td class="n">391</td><td class="n">8.1</td></tr>
-        <tr><td>Network B</td><td class="n">31,904</td><td class="n">212</td><td class="n">6.6</td></tr>
-        <tr><td>Network C</td><td class="n">22,617</td><td class="n">402</td><td class="n">17.8</td></tr>
-        <tr><td>Network D</td><td class="n">9,380</td><td class="n">41</td><td class="n">4.4</td></tr></table>
-        <p>Network C brings a fifth of the sessions and the most leads. 212 phone leads had no channel, so they are counted apart.</p>` },
-      { react: 0, emoji: '✅', replace: true, wait: 500 },
-    ],
-  },
-  {
-    id: 'support', name: 'Customer service', members: ['LP', 'SL'], count: 18, time: '09:48',
-    preview: 'Alp: Tell the customer the invoice is under Billing → History.',
-    script: [
-      { who: 'LP', html: "@Alp a customer changed plans and can't find last month's invoice. What do we tell them?" },
-      { react: 0, emoji: '👀', wait: 600 },
-      { who: 'alp', typing: 1800, uses: ['Support assistant', 'Support knowledge base'], html: `<p><b>Tell the customer:</b> after a plan change, earlier invoices move to Billing → History, where they can download them as PDF.</p>
-        <p><b>Inside:</b> if it is not there, the old plan was billed by the previous provider; open a billing request with the account ID.</p>
-        <p>Source: BIL-14</p>` },
-      { react: 0, emoji: '✅', replace: true, wait: 500 },
-    ],
-  },
-  {
-    id: 'product', name: 'Product', members: ['MC', 'DO'], count: 9, time: '09:30',
-    preview: 'Alp: PRD-212 · Ready on the preview. Going live is your call.',
-    script: [
-      { who: 'MC', html: '@Alp saved searches should send a weekly email digest. Can we do it this sprint?' },
-      { react: 0, emoji: '👀', wait: 600 },
-      { who: 'alp', typing: 2400, uses: ['Product analyst', 'Code search', 'Change impact', 'PR history', 'Jira'], html: `<p><b>PRD-212 · Plan ready</b>: Weekly digest for saved searches</p>
-        <p><b>Changes:</b> notifications and search, two services. A similar digest exists for favourites, so most of it is reused.<br><b>Size:</b> small, about two days of agent work.</p>
-        <p>Reply <b>approve</b>, or tell me what to change.</p>` },
-      { who: 'MC', wait: 1700, quote: ['Alp', 'PRD-212 · Plan ready: Weekly digest for saved searches'], html: 'approve' },
-      { who: 'alp', typing: 900, uses: ['Backend engineer', 'Frontend engineer', 'Bitbucket'], html: 'PRD-212 · Agents started: backend and frontend.' },
-      { who: 'alp', wait: 1500, uses: ['Reviewer', 'Jenkins'], html: 'PRD-212 · Two reviews passed, build green.' },
-      { who: 'alp', wait: 1500, uses: ['QA'], html: 'PRD-212 · QA passed on the preview. <b>Going live is your call.</b>' },
-      { react: 0, emoji: '✅', replace: true, wait: 400 },
-    ],
-  },
-  {
-    id: 'sales', name: 'Sales & finance', members: ['DO', 'SL'], count: 7, time: 'Tue',
-    preview: 'Alp: 360 renewals are at risk this month.',
-    script: [
-      { who: 'DO', html: '@Alp which renewals are at risk this month, and why? A chart would help.' },
-      { react: 0, emoji: '👀', wait: 600 },
-      { who: 'alp', typing: 2600, uses: ['Data analyst', 'BigQuery', 'Postgres', 'NPS surveys'], html: `<p>@{Daniel Ortiz} 1,143 accounts renew this month. 360 are at risk:</p>
-        ${bars([100, 66, 45, 27], ['No use 30d', 'Low NPS', 'Unpaid', 'Downgrade'], [2, 3])}
-        <p>Accounts with no use in 30 days renewed at 48% last quarter, against 83% overall. The list is attached.</p>`, file: ['i-sheet', 'renewals-at-risk.xlsx', '360 rows'] },
-      { react: 0, emoji: '✅', replace: true, wait: 400 },
-    ],
-  },
-  {
-    id: 'ops', name: 'Operations', members: ['JW', 'MC'], count: 11, time: 'Mon',
-    preview: 'Alp: INC-88 · Checkout errors are back to 0.1%.',
-    script: [
-      { who: 'alp', uses: ['SRE', 'Uptime monitor'], html: '<b>Uptime monitor:</b> checkout is DOWN in two regions.' },
-      { who: 'alp', typing: 2400, uses: ['New Relic', 'Instana', 'Kibana', 'Cloudflare', 'Change impact'], html: `<p><b>INC-88</b> Checkout returns errors since 14:02, right after the 14:00 release. A new retry rule makes the payment client time out; 3.8% of checkouts fail.</p>
-        <p>The root cause and a fix are on INC-88. The fix waits for a person.</p>` },
-      { who: 'JW', wait: 1600, html: "@Alp roll back the retry rule. I'll review the fix tomorrow." },
-      { who: 'alp', typing: 900, uses: ['Backend engineer', 'Jenkins'], html: 'INC-88 · Retry rule rolled back. Checkout errors are back to 0.1%.' },
-    ],
-  },
-  {
-    id: 'leads', name: 'Leadership', members: ['DO', 'NK'], count: 6, time: 'Mon',
-    preview: 'Alp: Weekly report · 14 done, 3 stuck.',
-    script: [
-      { who: 'alp', typing: 2200, uses: ['Jira', 'BigQuery', 'Team memory'], html: `<p><b>Weekly report</b> · 14 to 20 October</p>
-        <ul><li><b>Done:</b> 14 pieces of work, 9 of them built by agents.</li><li><b>Stuck:</b> 3. PRD-198 waits for a plan approval from Maya.</li><li><b>Came back from QA:</b> 12%, down from 19%.</li></ul>` },
-      { who: 'DO', wait: 1800, html: '@Alp why did QA returns drop?' },
-      { who: 'alp', typing: 1800, uses: ['PR history'], html: '@{Daniel Ortiz} Most returns were missing test data for the mobile screens. Since the 9th, agents attach it to every task, and mobile returns went from 7 to 1.' },
-    ],
-  },
-];
+import {selectChat} from '/alp/chat.js'
+const $ = s => document.querySelector(s)
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const DEPARTMENTS = [
   { chat: 'marketing', name: 'Marketing', asks: ["Compare last week's traffic from our four paid networks.", 'Which of our top search terms lost clicks in the last 28 days?', "Where did last week's phone leads come from?"], uses: ['Google Analytics', 'Search Console', 'Google Ads', 'BigQuery'], agent: 'Marketing analyst' },
@@ -1442,138 +1280,6 @@ const DEPARTMENTS = [
   { chat: 'product', name: 'Engineering', asks: ['Take PRD-212 and open the pull request.', 'Review this pull request against our conventions.', 'What failed QA this week, and why?'], uses: ['Bitbucket', 'GitHub', 'Jenkins', 'Argo CD'], agent: 'Engineers, reviewer, QA' },
 ];
 
-const slug = c => c.name.toLowerCase().replace(/ & /g, '-').replace(/\s+/g, '-');
-const SKINS = {
-  teams: { side: 'Chat', sect: '', search: 'Search', compose: () => 'Type a message', rail: [['i-activity', 'Activity'], ['i-message', 'Chat', true], ['i-people', 'Teams'], ['i-calendar', 'Calendar']], badge: '' },
-  slack: { side: 'Acme', sect: 'Channels', search: 'Search Acme', compose: c => `Message #${slug(c)}`, rail: [['ws', 'A'], ['i-home', 'Home', true], ['i-message', 'DMs'], ['i-bell', 'Activity']], badge: 'APP' },
-};
-
-const $ = s => document.querySelector(s);
-const app = $('.app'), list = $('.clist'), feed = $('#feed');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
-let platform = 'teams', current = 0;
-
-// Teams draws a mention as the name in colour; Slack keeps the @ and a first name.
-function mention(html) {
-  return html.replace(/@Alp/g, () => `<span class="at">${platform === 'teams' ? 'Alp' : '@Alp'}</span>`)
-             .replace(/@\{([^}]+)\}/g, (_, n) => `<span class="at">${platform === 'teams' ? n : '@' + n.split(' ')[0]}</span>`);
-}
-const gav = c => `<span style="position:relative;display:block;width:32px;height:32px">${c.members.map((k, j) => `<i style="position:absolute;${j ? 'right:0;bottom:0' : 'left:0;top:0'};width:21px;height:21px;border-radius:50%;background:${PEOPLE[k].color};border:2px solid #F5F5F5;display:grid;place-items:center;font:600 8.5px/1 var(--ui);font-style:normal;color:#222">${k}</i>`).join('')}</span>`;
-
-function renderChrome() {
-  const s = SKINS[platform];
-  app.dataset.p = platform;
-  $('.app-rail').innerHTML = s.rail.map(([ic, label, on]) => ic === 'ws' ? `<b class="ws">${label}</b>` : `<b class="${on ? 'on' : ''}">${icon(ic)}<span>${label}</span></b>`).join('');
-  $('.side-title').textContent = s.side;
-  $('.sect').textContent = s.sect;
-  $('.sq').textContent = s.search;
-  list.innerHTML = CHATS.map((c, i) => `<li><button class="citem" role="tab" id="tab-${c.id}" data-i="${i}" aria-selected="${i === current}">
-    <span class="cav" aria-hidden="true">${gav(c)}</span><span class="nm">${platform === 'teams' ? c.name : slug(c)}</span><span class="tm">${c.time}</span><span class="pv">${c.preview}</span><span class="prog"></span></button></li>`).join('');
-}
-
-let t0 = 0;
-const clock = () => `10:${String(2 + Math.floor(t0++ / 2)).padStart(2, '0')}`;
-function msgHTML(s, prev) {
-  const alp = s.who === 'alp';
-  const p = alp ? { name: 'Alp' } : PEOPLE[s.who];
-  const av = alp ? `<span class="av alp">${icon('alp')}</span>` : `<span class="av" style="background:${p.color}">${s.who}</span>`;
-  const badge = alp && SKINS[platform].badge ? `<span class="badge">${SKINS[platform].badge}</span>` : '';
-  const quote = s.quote ? `<div class="quote"><b>${s.quote[0]}</b> · ${s.quote[1]}</div>` : '';
-  const file = s.file ? `<div class="file">${icon(s.file[0])}<span>${s.file[1]}<small>${s.file[2]}</small></span></div>` : '';
-  return `<div class="msg ${prev === s.who ? 'cont' : ''}"><span>${av}</span><div class="bub"><div class="who"><b>${p.name}</b>${badge}<span>${clock()}</span></div>${quote}<div class="txt">${mention(s.html)}</div>${file}<div class="reacts"></div></div></div>`;
-}
-
-let run = 0, visible = true;
-const sleep = ms => new Promise(r => setTimeout(r, reduced ? 0 : ms));
-async function waitVisible(id) { while (!visible && id === run) await sleep(300); }
-
-async function play(i) {
-  const id = ++run;
-  current = i; t0 = 0;
-  const chat = CHATS[i];
-  list.querySelectorAll('.citem').forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.style.setProperty('--p', '0%'); });
-  feed.setAttribute('aria-labelledby', `tab-${chat.id}`);
-  $('#ctitle').textContent = platform === 'teams' ? chat.name : slug(chat);
-  $('#cppl').textContent = chat.count;
-  $('#cbox').textContent = SKINS[platform].compose(chat);
-  feed.innerHTML = '';
-  graph.reset(platform);
-  const msgs = [];
-  let lastWho = null;
-  const bar = list.querySelector(`[data-i="${i}"]`);
-  for (let k = 0; k < chat.script.length; k++) {
-    const s = chat.script[k];
-    await sleep(s.wait ?? (k === 0 ? 300 : 1100));
-    await waitVisible(id);
-    if (id !== run) return;
-    if (s.uses) graph.light(s.uses);
-    if (s.typing && !reduced) {
-      const ty = document.createElement('div');
-      ty.className = 'typing';
-      ty.innerHTML = `<span class="av alp" style="width:22px;height:22px;border-radius:5px">${icon('alp')}</span><span>Alp is typing</span><i><b></b><b></b><b></b></i>`;
-      feed.append(ty);
-      await sleep(s.typing);
-      ty.remove();
-      if (id !== run) return;
-    }
-    if (s.who) {
-      const el = document.createElement('div');
-      el.innerHTML = msgHTML(s, lastWho);
-      lastWho = s.who;
-      const node = el.firstElementChild;
-      feed.append(node);
-      msgs.push(node);
-    } else if ('react' in s) {
-      const r = msgs[s.react].querySelector('.reacts');
-      r.innerHTML = (s.replace ? '' : r.innerHTML) + `<span class="react">${s.emoji}${platform === 'teams' ? '' : ' 1'}</span>`;
-      msgs.push(null);
-    }
-    bar?.style.setProperty('--p', `${Math.round((k + 1) / chat.script.length * 100)}%`);
-  }
-  await sleep(5200);
-  await waitVisible(id);
-  if (id === run && !reduced) play((i + 1) % CHATS.length);
-}
-
-list.addEventListener('click', e => { const b = e.target.closest('.citem'); if (b) play(+b.dataset.i); });
-list.addEventListener('keydown', e => {
-  if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-  e.preventDefault();
-  const n = (current + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : CHATS.length - 1)) % CHATS.length;
-  play(n); list.querySelector(`[data-i="${n}"]`).focus();
-});
-document.querySelectorAll('.ptabs button').forEach(b => b.addEventListener('click', () => {
-  platform = b.dataset.p;
-  document.querySelectorAll('.ptabs button').forEach(x => x.setAttribute('aria-selected', x === b));
-  renderChrome();
-  play(current);
-}));
-let onScreen = true;
-new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; visible = onScreen && !document.hidden; }, { threshold: .1 }).observe($('.stage'));
-document.addEventListener('visibilitychange', () => { visible = onScreen && !document.hidden; });
-
-/* ===== What Alp used: one row per group, the sources of this answer turn dark ===== */
-const LOGOS = { 'Microsoft Teams': 'logo-teams', 'Slack': 'logo-slack' };
-const graph = (() => {
-  const el = $('#glist');
-  el.innerHTML = GRAPH.map(g => `<div class="grow"><span>${g.cat}</span><div>${g.nodes.map(n => `<i class="src" data-n="${n}" style="font-style:normal">${LOGOS[n] ? `<svg class="pm" aria-hidden="true"><use href="#${LOGOS[n]}"/></svg>` : ''}${n}</i>`).join('')}</div></div>`).join('');
-  const PLATFORM_NODE = { teams: 'Microsoft Teams', slack: 'Slack' };
-  let used = 0;
-  const set = (n, on) => el.querySelector(`[data-n="${n}"]`)?.classList.toggle('on', on);
-  return {
-    reset(p) {
-      el.querySelectorAll('.src.on').forEach(x => x.classList.remove('on'));
-      set(PLATFORM_NODE[p], true);
-      used = 0; $('#gcount').textContent = '';
-    },
-    light(names) {
-      names.forEach(n => { const x = el.querySelector(`[data-n="${n}"]`); if (x && !x.classList.contains('on')) { x.classList.add('on'); used++; } });
-      $('#gcount').textContent = `${used} used`;
-    },
-  };
-})();
-
 /* ===== Departments ===== */
 $('#dgrid').innerHTML = DEPARTMENTS.map(d => `<article class="dcard"><h3>${d.name}</h3>
   <ul>${d.asks.map(a => `<li>${a}</li>`).join('')}</ul>
@@ -1582,8 +1288,10 @@ $('#dgrid').innerHTML = DEPARTMENTS.map(d => `<article class="dcard"><h3>${d.nam
 $('#dgrid').addEventListener('click', e => {
   const b = e.target.closest('[data-chat]');
   if (!b) return;
-  window.lenis ? window.lenis.scrollTo('#demo', { offset: -70 }) : $('#demo').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-  play(CHATS.findIndex(c => c.id === b.dataset.chat));
+  selectChat(b.dataset.chat);
+  // Long demo jumps should not move several screens of content past the reader.
+  $('#demo').scrollIntoView({behavior:'instant', block:'start'});
+  $('#feed').focus({preventScroll:true});
 });
 
 
@@ -1689,11 +1397,12 @@ document.getElementById('access').addEventListener('submit', async e => {
   }
   const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n');
   location.href = `mailto:${FORM_EMAIL}?subject=${encodeURIComponent('Alp access request: ' + data.company)}&body=${encodeURIComponent(body)}`;
-  msg.textContent = 'Your email app opened with the request. Send it and we will write back.';
+  msg.textContent = 'Check your email app to send the request.';
 });
 
-renderChrome();
-play(0);
+
 </script>
+<script type="module" src="/alp/experiment.js"></script>
+<script type="module" src="/motion/valley.js"></script>
 </body>
 </html>

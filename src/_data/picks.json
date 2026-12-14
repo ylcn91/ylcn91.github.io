@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "too-good-to-be-true",
+    "text": "A photo gallery seemed five times faster. We were timing the wrong thing."
+  },
+  {
+    "slug": "forty-tool-calls-in-one-program",
+    "text": "Five rounds of testing what happens when an agent writes a program to call its tools."
+  },
+  {
+    "slug": "three-agents-on-one-devbox",
+    "text": "What changed when agents took on code review, QA and production monitoring."
+  }
+]

@@ -1,0 +1,11 @@
+name = "doksanbir-readers"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+BLOG_ORIGIN = "https://doksanbir.blog"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "doksanbir-readers"
+database_id = "replace-with-d1-id"

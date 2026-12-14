@@ -1,0 +1,7 @@
+<a class="row" href="{{ p.url }}" data-search="{{ (p.data.title + ' ' + p.data.description + ' ' + (p.data.tags or []) | join(' ')) | escape }}">
+  {% set art = models[p.page.fileSlug] %}
+  {% if art %}<img src="/assets/thumbs/{{ art[0] }}.webp" alt="" loading="lazy" width="280" height="200">{% endif %}
+  <time datetime="{{ p.date | iso }}">{{ p.date | prettyDate }}</time>
+  <span>{{ p.data.title | escape }}</span>
+  <small><span data-readers="{{ p.url }}" data-compact hidden></span>{{ p.data.minutes }} min</small>{{ icon('right',17) }}
+</a>

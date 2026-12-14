@@ -1,0 +1,98 @@
+{
+  "tech-debt-in-age-of-ai": [
+    "debt",
+    "A worn pump with a sticking flywheel",
+    "Age the data",
+    "Refresh the inputs"
+  ],
+  "from-chaos-to-code": [
+    "patch",
+    "A patch bay with tangled signal cables",
+    "Route cables",
+    "Cross cables"
+  ],
+  "llm-powered": [
+    "enterprise",
+    "A reel-to-reel computer tracing the path of a request",
+    "Next layer",
+    "Start over"
+  ],
+  "from-print-hello-world-to-engineering-manager-my-mostly-heroic-journey-through-code": [
+    "basic",
+    "A vintage computer running the BASIC loop from the essay",
+    "Press Enter",
+    "Power on"
+  ],
+  "algorithm-pokemon": [
+    "console",
+    "A vintage handheld with four coding agents",
+    "Next cartridge",
+    "First cartridge"
+  ],
+  "ai-coding-news-radar": [
+    "radar",
+    "A weather dish scanning for coding news",
+    "Tune in",
+    "Resume sweep"
+  ],
+  "autonomous-harness-taming-ai-agents-with-tdd": [
+    "test",
+    "A mechanical test gate",
+    "Next TDD phase",
+    "Run failing test"
+  ],
+  "1-person-unicorn-playbook": [
+    "store",
+    "A software shop with one operator",
+    "Queue decisions",
+    "Clear queue"
+  ],
+  "the-great-flattening": [
+    "office",
+    "Office floors representing layers of management",
+    "Flatten the org",
+    "Restore levels"
+  ],
+  "the-verification-crisis": [
+    "proof",
+    "An optical inspector scanning a code listing",
+    "Inspect the diff",
+    "Resume review"
+  ],
+  "three-agents-on-one-devbox": [
+    "devbox",
+    "Three specialist robots on one machine",
+    "Check the queue",
+    "See the roles"
+  ],
+  "the-agents-joined-the-chat": [
+    "chat",
+    "Two handheld radios listening for a channel mention",
+    "Change channel",
+    "Start over"
+  ],
+  "too-good-to-be-true": [
+    "camera",
+    "Two stopwatches comparing the first report to the actual gallery timing",
+    "Time the actual gallery",
+    "Show initial report"
+  ],
+  "one-agent-for-the-whole-company": [
+    "relay",
+    "An operator switchboard routing requests by room",
+    "Switch room",
+    "Return to Finance"
+  ],
+  "forty-tool-calls-in-one-program": [
+    "batch",
+    "A tool dispatcher comparing median MCP fan-out times",
+    "Batch calls",
+    "Use direct tools"
+  ],
+  "beliefs-with-receipts": [
+    "receipt",
+    "A receipt printer linking to all sixteen observations",
+    "Print next receipt",
+    "Print next receipt"
+  ]
+}

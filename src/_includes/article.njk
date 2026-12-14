@@ -1,0 +1,49 @@
+---
+layout: base.njk
+---
+{% from 'icons.njk' import icon %}
+{% set sections = content | headings %}
+{% set model = models[page.fileSlug] %}
+<article>
+  <div class="story-head{% if model %} illustrated{% endif %}">
+  <header class="lead">
+    <a href="/archive.html" class="link">{{ icon('left',16) }} All writing</a>
+    <h1>{{ title | escape }}</h1>
+    {% if description %}<p class="standfirst">{{ description | escape }}</p>{% endif %}
+    <div class="meta"><time datetime="{{ page.date | iso }}">{{ page.date | prettyDate }}</time><i></i>{{ minutes }} min read<span class="reader-total" data-readers="{{ page.url }}" hidden></span><i class="author-divider"></i><a href="/whoami/">{{ site.author }}</a></div>
+  </header>
+  {% if model %}
+    <div class="model" data-model="{{ model[0] }}">
+      <div class="object-stage">
+      <img class="model-poster" src="/assets/models/{{ model[0] }}.webp" alt="{{ model[1] }}" fetchpriority="high">
+      <canvas role="button" tabindex="-1" aria-label="{{ model[1] }}. Drag or use arrow keys to rotate. Press Enter to interact."></canvas>
+      </div>
+      <div class="object-controls">
+      {% if model[0] == 'receipt' %}<button class="previous" aria-label="Previous receipt">{{ icon('left',16) }}</button>{% endif %}
+      <button data-next="{{ model[2] }}" data-back="{{ model[3] }}">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9a7 7 0 1 1 2 6M3 3v6h6"/></svg><span>{{ model[2] }}</span>
+      </button>
+      <button class="orbit" aria-pressed="false" aria-label="Rotate automatically" title="Rotate automatically"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"><path d="M10 14l3 3-3 3M13 17c-6 0-11-2.1-11-5s4-5.5 10-5.5 10 2.5 10 5.5c0 2-2.1 3.5-5 4.3"/></svg></button>
+      </div>
+      <div class="readout" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/motion/article.js"></script>
+  {% endif %}
+  </div>
+  <div class="reading">
+    <aside>
+    {% if sections.length %}
+      <details open id="table-of-contents">
+        <summary>On this page</summary>
+        <nav aria-label="On this page">{% for s in sections %}<a {% if s.sub %}class="sub"{% endif %} href="#{{ s.id }}">{{ s.text | escape }}</a>{% endfor %}</nav>
+      </details>
+    {% endif %}
+    </aside>
+    <div class="prose">{{ content | safe }}</div>
+  </div>
+</article>
+<section class="latest next">
+  <div class="heading"><h2>Keep reading</h2><a href="#main">Back to top ↑</a></div>
+  {% for p in collections.writing | more(page) %}{% include 'row.njk' %}{% endfor %}
+</section>
+<dialog aria-label="Enlarged illustration"><button type="button" aria-label="Close image">×</button><div></div></dialog>

@@ -1,0 +1,132 @@
+---
+layout: base.njk
+---
+{% from 'icons.njk' import icon %}
+{% set intro = content | profileIntro %}
+<div class="profile">
+  <section class="portrait" aria-labelledby="yalçın-doksanbir">
+    <div class="bio wrap">
+      <h1 id="yalçın-doksanbir">Hi, I’m Yalçın<span>.</span></h1>
+      {{ intro.lead | safe }}
+    </div>
+    <div class="coast">
+      <picture>
+        <source media="(max-width: 700px)" srcset="/assets/trabzon-mobile-720.webp 720w, /assets/trabzon-mobile-1086.webp 1086w" sizes="100vw" width="1086" height="1448">
+        <source media="(min-width: 1281px), (min-resolution: 1.5dppx)" srcset="/assets/trabzon-desk-1923.webp">
+        <img src="/assets/trabzon-desk-1280.webp"
+             alt="An imagined childhood study in Trabzon, with a beige computer and a glass of tea at an open window overlooking the Black Sea."
+             width="1923" height="818" fetchpriority="high">
+      </picture>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <button class="run-basic" hidden aria-label="Run Hello, World! again on the computer"></button>
+    <script type="module" src="/motion/coast.js"></script>
+  </section>
+
+  <div class="wrap">
+    <div class="bio-now">
+      <div>{{ intro.rest | safe }}</div>
+      <div class="contact">
+        <a href="mailto:yalcindoksanbir@gmail.com" title="yalcindoksanbir@gmail.com">Email me {{ icon('external',14) }}</a>
+        <a href="https://github.com/ylcn91">GitHub {{ icon('external',14) }}</a>
+        <a href="https://www.linkedin.com/in/doksanbir/">LinkedIn {{ icon('external',14) }}</a>
+      </div>
+    </div>
+
+    <nav aria-label="Profile sections" class="chapter-nav">
+      <a href="#recent-experience" aria-label="Work experience"><span class="wide-label">Experience</span><span class="compact-label">Work</span></a>
+      <a href="#notable-projects" aria-label="Open source code"><span class="wide-label">Open source</span><span class="compact-label">Code</span></a>
+      <a href="#publications" aria-label="Publications and papers"><span class="wide-label">Publications</span><span class="compact-label">Papers</span></a>
+      <a href="#education">Education</a>
+      <a href="#my-personal-life" aria-label="Life outside work"><span class="wide-label">Outside work</span><span class="compact-label">Life</span></a>
+    </nav>
+
+    <section class="chapter" id="recent-experience">
+      <h2>Experience</h2>
+      <div>
+        {% for job in profile.roles %}
+        <div class="position">
+          <div class="jobhead"><h3>{{ job.org | escape }}</h3><span>{{ job.period }}</span></div>
+          <div class="role">{{ job.role }}</div>
+          <p>{{ job.note }}</p>
+          {% if loop.first %}<a class="field-note" href="/three-agents-on-one-devbox.html">Three Agents on One Devbox {{ icon('right',15) }}</a>{% endif %}
+        </div>
+        {% endfor %}
+        <details class="profile-more" id="leadership-highlights">
+          <summary>How I’ve built teams</summary>
+          <p>I’ve grown engineering teams from scratch to more than 40 people. I’ve set up remote teams across time zones, built onboarding programs and mentored junior engineers through to senior roles.</p>
+        </details>
+        <details class="profile-more">
+          <summary>Projects at work</summary>
+          {% for job in profile.roles %}
+          {% if job.projects %}<h4>{{ job.org | escape }}</h4>
+          {% for note in job.projects %}<p>{{ note }}</p>{% endfor %}{% endif %}
+          {% endfor %}
+        </details>
+        <details class="profile-more" id="tools-i-use">
+          <summary>Tools I use</summary>
+          <p>I work in Java, Go, TypeScript and Python, with Spring Boot, React, Next.js, Electron and Expo. My daily tools include Claude Code, Codex, Gemini, Grok, Cursor, Neovim and IntelliJ.</p>
+          {% for job in profile.roles %}{% if job.tools %}<p><strong>{{ job.org | escape }}</strong> · {{ job.tools }}</p>{% endif %}{% endfor %}
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter" id="notable-projects">
+      <h2>Open source</h2>
+      <div>
+        {% for project in profile.projects %}
+        <details class="contribution">
+          <summary><span>{{ project.name }}</span><small>{{ project.summary }}</small></summary>
+          {% for note in project.notes %}<p>{{ note }}</p>{% endfor %}
+          <div class="references">
+            <a href="{{ project.url }}">Repository {{ icon('external',14) }}</a>
+            {% for pr in project.pulls %}<a href="{{ project.url }}/pull/{{ pr }}">#{{ pr }}</a>{% endfor %}
+          </div>
+        </details>
+        {% endfor %}
+        <details class="profile-more">
+          <summary>Experiments on my own branches</summary>
+          {% for exp in profile.experiments %}
+            <h4>{{ exp.name }}</h4><p>{{ exp.note }}</p>
+            <div class="references"><a href="{{ exp.branch }}">My fork {{ icon('external',14) }}</a><a href="{{ exp.url }}">Upstream {{ icon('external',14) }}</a></div>
+          {% endfor %}
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter" id="publications">
+      <h2>Publications</h2>
+      <div>
+        {% for paper in profile.papers %}
+          <div class="paper">
+            <span class="publication-meta">{{ paper.year }} · {{ paper.kind }} · {{ paper.venue }}{% if paper.size %} · PDF {{ paper.size }} MB{% endif %}</span>
+            <h3><a href="{{ paper.url }}"><span>{{ paper.title | escape }}</span>{{ icon('external',18) }}</a></h3>
+            <p>{{ paper.authors | escape }}</p>
+            {% if paper.event %}<p>{{ paper.event }}</p>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="chapter" id="education">
+      <h2>Education</h2>
+      <div>
+        {% for course in profile.education %}
+          <div class="degree"><strong>{{ course[0] }}</strong><span>{{ course[1] }}{% if course[2] %} · {{ course[2] }}{% endif %}</span></div>
+        {% endfor %}
+        <details class="profile-more" id="certifications">
+          <summary>Certifications and training</summary>
+          {% for item in profile.training %}<div class="course"><span>{{ item[0] }}</span><span>{{ item[1] }}</span></div>{% endfor %}
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter home-town" id="my-personal-life">
+      <h2>Outside work</h2>
+      <div>
+        <p>I share my life with Işıl and our two children, Nil Dora and Alp Demir. Wherever I live, I support Trabzonspor.</p>
+        <p lang="tr" id="last-but-not-least">Bize Her Yer Trabzon!</p>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,2 @@
+# Code Beyond Logic
+Yalçın Doksanbir writes in English for people building software with AI inside real organisations. The question is what happened, how he measured it and what he changed. Lead with first-hand writing. Keep each original address and the Atom feed. Support reading long tables, diagrams and code on a phone. Alp has its own experimental landing and a link back to the engineering behind it. Work locally until publication is requested.

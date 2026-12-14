@@ -1,0 +1,95 @@
+
+/* The painted landing keeps its own typography and palette. */
+
+.hero .sub,.hero .tour,.nav-links {color:#fff9ef}
+.art[data-paint]{background-image:var(--preview);overflow:hidden}
+.art[data-paint]>.master {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.art[data-paint]>.master.loaded {opacity:1}
+.art[data-paint]>canvas {position:relative}
+.expand-window {display:none}
+#preview {padding:8px;background:var(--bg);border:1px solid var(--line);color:var(--ink);width:min(96vw,1210px);max-width:none}
+#preview::backdrop {background:rgba(0,0,0,.88)}
+#preview button,.expand-window {cursor:pointer;color:var(--ink);background:var(--bg-2);border:1px solid var(--line);border-radius:30px;padding:12px 18px;font:500 14px var(--sans)}
+#preview button {margin:0 0 8px}
+#preview>div {overflow:auto;max-height:76dvh}
+#preview .window {transform:none!important;zoom:1!important}
+.notes-list a {display:flex;align-items:center;justify-content:space-between;padding:25px 0;border-bottom:1px solid var(--line);font:400 clamp(22px,3vw,38px)/1.25 var(--serif);gap:18px}
+.notes-list a:first-child {border-top:1px solid var(--line)}
+.notes-list a:hover,.notes-list span {color:var(--accent)}
+.notes .head {margin-bottom:36px}
+#access .email-note {grid-column:1/-1;font-size:14px;color:var(--ink-2);margin:0}
+#access .email-note a {text-decoration:underline}
+@media(max-width:900px){
+ .expand-window {display:block;margin:20px auto 0}
+}
+@media(max-width:680px){
+ .sec {padding-top:76px}
+ .notes-list a {padding:18px 0}
+}
+
+/* Stage the text on the left cliff, leaving the summit and lake in view. */
+.hero {--view:clamp(730px,63vw,1040px)}
+.hero-art {inset:0 0 auto;height:var(--view);transform:none;background-position:50% 50%;will-change:auto}
+#valley {display:block;width:100%;height:100%;opacity:0;transition:opacity .6s}
+#valley.visible {opacity:1}
+.hero::before {height:var(--view);inset:0 0 auto;transition:opacity .7s;background:
+  linear-gradient(180deg,rgba(19,13,7,.55),transparent 17%,transparent 74%,var(--bg) 100%),
+  linear-gradient(90deg,rgba(13,9,5,.69),rgba(16,9,4,.45) 32%,transparent 67%)}
+.hero-copy {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;
+  height:var(--view);padding:40px 0 90px max(6vw,30px);pointer-events:none}
+.hero-copy a {pointer-events:auto}
+.hero-copy .headline{margin:25px 0 0}
+.hero-copy h1 {font-size:clamp(70px,7.2vw,122px);line-height:.96;text-shadow:0 3px 24px #26170340}
+.hero .mark svg {width:100%;bottom:-.12em}
+.hero-copy .sub {margin:30px 0 0;max-width:440px;font-size:clamp(16px,1.25vw,19px)}
+.hero-copy .ctas {flex-direction:row;gap:27px;margin-top:26px}
+.hero-copy .pill-dark {background:#fff7e7;color:#1d1208}
+.hero-copy .tour {font-size:15px}
+.persp {margin-top:-5.8vw}
+.landscape-controls {position:absolute;right:34px;top:calc(var(--view) - max(125px,10vw));z-index:7;display:flex;align-items:center;gap:10px}
+.landscape-controls button {cursor:pointer;display:inline-flex;color:#fff9f0;background:#100c0870;backdrop-filter:blur(10px);align-items:center;border-radius:30px;height:43px;padding:0 16px;gap:8px;font-size:13px;border:1px solid #fff6ed55}
+.landscape-controls svg {width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
+.landscape-controls button:hover {background:#100c08c4}
+#still {width:43px;padding:0;justify-content:center}
+.persp {transition:translate .7s}
+.hstage .hero-copy {transition:filter .45s}
+@media(min-width:1650px){.hero-copy {padding-left:0}}
+@media(max-width:1000px){
+  .hero-art {background-position:54% 50%}
+}
+@media(max-width:680px){
+  .hero {--view:clamp(790px,95svh,960px)}
+  .hero-copy{justify-content:flex-end;padding:90px 24px 115px}
+  .hero-copy h1{font-size:clamp(42px,13.4vw,76px);line-height:1.01}
+  .hero-copy .headline {margin-top:18px}
+  .hero-copy .sub{margin-top:24px;max-width:370px;line-height:1.48}
+  .hero-copy .ctas {gap:22px;margin-top:24px}
+  .badge{font-size:9px;letter-spacing:0}
+  .landscape-controls{top:calc(var(--view) - 165px);left:auto;right:18px}
+  .landscape-controls button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.hero::before,#valley,.persp,.hero-copy{transition:none!important}}
+.hero::before{background:linear-gradient(180deg,#170e05b0,transparent 18%,transparent 78%,var(--bg)),linear-gradient(90deg,rgba(13,9,5,.69),rgba(16,9,4,.53) 35%,transparent 69%)}
+.hero-copy h1{text-shadow:0 2px 16px #301c0966}
+@keyframes pan {to{transform:scale(1.09) translateX(-1%)}}
+body:not(.stop-motion) .fallback-pan{animation:pan 12s alternate infinite ease-in-out}
+@media(max-width:680px){
+ .hero::before{background:linear-gradient(180deg,#100c0790,transparent 22%,#100c077d 40%,#100c07b0 75%,var(--bg))}
+}
+@media(min-width:681px){
+ .landscape-controls{top:min(calc(100svh - 78px),calc(var(--view) - max(125px,10vw)))}
+ .hero-copy{padding-block:75px max(75px,8vw)}
+ .hero-copy h1{font-size:clamp(68px,min(7.2vw,11.3vh),112px)}
+ .hero-copy .sub{max-width:410px}
+}
+
+
+@media(max-width:680px){
+  .hero-copy{padding-bottom:92px}
+  .hero-copy h1{font-size:clamp(42px,13.4vw,59px)}
+  .landscape-controls{top:calc(var(--view) - 70px)}
+}
+@media(min-width:681px) and (max-width:920px){
+  .hero-copy h1{font-size:7.3vw}
+  .hero-copy .sub{max-width:47vw}
+}
