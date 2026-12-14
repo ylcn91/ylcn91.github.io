@@ -61,14 +61,14 @@ export function hardware(scene) {
   box(pc,shell,0,.514,1.27,3.83,.70,.30,.055)
   box(pc,base,0,.52,1.42,3.56,.48,.015,.02)
   box(pc,shell,0,.521,1.429,3.52,.438,.016,.015)
-  for(let i=0;i<21;i++)if(i<3||i>17)box(pc,vent,-1.55+i*.068,.51,1.441,.027,.26,.016,.006)
+  for(let i=0;i<21;i++)if(i<7||i>13)box(pc,vent,-1.55+i*.068,.51,1.441,.027,.26,.016,.006)
   for(let i=0;i<21;i++)box(pc,vent,1.91,.55,-.95+i*.067,.018,.28,.03,.005)
   box(pc,black,.89,.535,1.45,1.51,.31,.058,.025)
   box(pc,dark,.89,.535,1.484,1.47,.268,.04,.016)
   box(pc,black,.85,.57,1.505,1.22,.058,.035,.012)
   box(pc,edge,1.42,.461,1.517,.26,.063,.073,.012)
   box(pc,green,.29,.46,1.508,.082,.022,.01,0)
-  decal(pc,-.86,.51,1.461,.87,.12,'DOKSANBIR 91','#353c37','#faf4d8')
+  decal(pc,-.87,.51,1.461,.36,.25,'91','#353c37','#faf4d8')
   // Keyboard. Individual sculpted rows, modifier keys and printed legends.
   const keyboard=group(root,-.19,.126,2.62)
   keyboard.rotation.x=.103;keyboard.rotation.y=.05

@@ -130,7 +130,7 @@ export function receipt(root){
   ctx.fillStyle='#fffae8';ctx.fillRect(0,0,768,870)
   ctx.fillStyle='#312a20';ctx.textAlign='center'
   const line=(s,y,size)=>{ctx.font='bold '+size+'px monospace';ctx.fillText(s,384,y,692)}
-  line('DOKSANBIR    /    '+n,104,46)
+  line('91',113,91)
   line('-------------------------',168,44)
   line(name,264,57)
   line(claim,404,105)
@@ -170,8 +170,13 @@ export function timers(root){
  box(housing,deep,0,.465,0,7.62,.46,1.81,.145)
  box(housing,brass,0,.617,0,7.52,.048,1.83,.02)
  box(housing,bone,0,.759,0,7.54,.22,1.79,.08)
- const logo=surface(960,100);logo.ctx.fillStyle='#f4e8bf';logo.ctx.font='bold 78px monospace';logo.ctx.textAlign='center';logo.ctx.fillText('D O K S A N B I R   /   9 1',480,76,900);logo.mat.transparent=true
- shape(housing,new T.PlaneGeometry(2.88,.293),logo.mat,0,.43,.921)
+ const logo=surface(256,128)
+ logo.ctx.fillStyle='#f4e8bf'
+ logo.ctx.font='bold 117px monospace'
+ logo.ctx.textAlign='center'
+ logo.ctx.fillText('91',128,104)
+ logo.mat.transparent=true
+ shape(housing,new T.PlaneGeometry(.68,.34),logo.mat,0,.43,.921)
  for(const s of [-1,1]){
   for(let j=0;j<8;j++)box(housing,black,s*(2.55+j*.119),.448,.912,.057,.187,.02,.009)
   for(const x of [1.86,3.59]){cyl(housing,metal,x*s,.423,.916,.079,.034,true);box(housing,black,x*s,.423,.935,.111,.015,.011,0).rotation.z=.51}
