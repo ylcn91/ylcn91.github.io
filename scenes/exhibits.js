@@ -44,21 +44,50 @@ async function devbox(root){
  }
 }
 
+// Print only the ink on the faceplate. Its centre sits right of the model
+// origin because the push-to-talk switch extends past the left edge.
+function handsetPrint(phone,text){
+ const canvas=document.createElement('canvas')
+ canvas.width=640;canvas.height=160
+ const ctx=canvas.getContext('2d')
+ ctx.font='bold 114px Arial, sans-serif'
+ ctx.fillStyle='#fff1ce'
+ ctx.textAlign='center'
+ ctx.textBaseline='middle'
+ ctx.fillText(text,320,85)
+ const map=new T.CanvasTexture(canvas)
+ map.colorSpace=T.SRGBColorSpace
+ map.anisotropy=8
+ const ink=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,toneMapped:false})
+ return decal(phone,.08,1.15,1.19,.2975,ink,12)
+}
+
 async function handsets(root){
  const phone=await loadObject('chat',1.67)
  const left=group(root,-1.25),right=group(root,1.25)
- left.add(phone);right.add(phone.clone())
+ // Sample the unrotated, local model before placing either radio.
+ const names=['LazHuni','TemelReis'].map(name=>handsetPrint(phone,name))
+ const lamp=document.createElement('canvas')
+ lamp.width=lamp.height=64
+ const ctx=lamp.getContext('2d'),glow=ctx.createRadialGradient(32,32,0,32,32,32)
+ glow.addColorStop(0,'#ffffda')
+ glow.addColorStop(.48,'#adffa7')
+ glow.addColorStop(.62,'#74ff95aa')
+ glow.addColorStop(1,'#74ff9500')
+ ctx.fillStyle=glow;ctx.fillRect(0,0,64,64)
+ const lit=new T.MeshBasicMaterial({map:new T.CanvasTexture(lamp),transparent:true,depthWrite:false,toneMapped:false})
+ const led=decal(phone,.398,1.785,.178,.178,lit,6)
+ const leds=[led,led.clone()]
+ left.add(leds[0]);right.add(leds[1])
+ left.add(phone,names[0]);right.add(phone.clone(),names[1])
  left.rotation.y=.23;right.rotation.y=-.23
- sign(left,'LazHuni',0,1.18,.502,1.29,.36)
- sign(right,'TemelReis',0,1.18,.502,1.29,.36)
- const leds=[left,right].map(parent=>cyl(parent,light(0xfa5b28),-.31,1.75,.496,.105,.086,true))
  const waves=[0,1,2].map(i=>shape(root,new T.TorusGeometry(.26+i*.16,.024,8,36,1.52),light(0xc44313),0,3.55,0))
  for(const x of [-1.25,1.25])shade(root,x,0,2.9,1.81)
  return {
-  h:5.45,w:6.2,y:2.32,yaw:-.13,pitch:.118,
+  h:5.45,w:6.2,y:2.32,yaw:0,pitch:.118,
   states:['LazHuni · Marketing','TemelReis · Customer service','No mention · Both agents stay quiet'],
   motion(t,k,i){
-   leds.forEach((m,n)=>m.material.color.setHex(n===i?0xffb82a:0x421f13))
+   leds.forEach((m,n)=>m.visible=n===i)
    waves.forEach((m,n)=>{
     m.visible=i!==2&&(reduce.matches||n<=Math.floor(t*3.3)%4)
     m.position.x=i===0?-.69:.69

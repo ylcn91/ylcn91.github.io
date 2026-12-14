@@ -4,12 +4,13 @@
   <circle cx="135" cy="150" r="105" fill="#C9D8BF" fill-opacity="0.75" stroke="#4E6B45" stroke-width="1.5"/>
   <circle cx="225" cy="150" r="105" fill="#E9BBA6" fill-opacity="0.65" stroke="#A65A3F" stroke-width="1.5"/>
   <g font-size="16" fill="#2B2B29" text-anchor="middle">
-    <text x="88" y="140" font-weight="600">The person</text>
-    <text x="88" y="162" font-size="14" fill="#3F5638">what they</text>
-    <text x="88" y="180" font-size="14" fill="#3F5638">may see</text>
-    <text x="272" y="140" font-weight="600">The room</text>
-    <text x="272" y="162" font-size="14" fill="#7E4430">what this chat</text>
-    <text x="272" y="180" font-size="14" fill="#7E4430">may hold</text>
+    <text x="76" y="136" font-size="14" font-weight="600">The person</text>
+    <text x="76" y="158" font-size="13" fill="#3F5638">what they</text>
+    <text x="76" y="175" font-size="13" fill="#3F5638">may see</text>
+    <text x="284" y="127" font-size="14" font-weight="600">The room</text>
+    <text x="284" y="149" font-size="13" fill="#7E4430">what this</text>
+    <text x="284" y="166" font-size="13" fill="#7E4430">chat may</text>
+    <text x="284" y="183" font-size="13" fill="#7E4430">hold</text>
     <text x="180" y="146" font-weight="700">Agent</text>
     <text x="180" y="166" font-weight="700">acts</text>
     <text x="180" y="186" font-weight="700">here</text>
