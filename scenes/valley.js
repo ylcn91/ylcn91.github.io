@@ -6,19 +6,7 @@ import fragmentShader from './sierra.glsl'
 const canvas=document.querySelector('#valley')
 const frame=canvas.parentElement
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-const still=document.querySelector('#still')
-let paused=reduce.matches
-function update(){
-  document.body.classList.toggle('stop-motion',paused)
-  still.setAttribute('aria-label',paused?'Play landscape':'Pause landscape')
-  still.title=still.getAttribute('aria-label')
-  still.querySelector('path').setAttribute('d',paused?'M7 4l12 8-12 8Z':'M8 5v14M16 5v14')
-  window.dispatchEvent(new Event('valley-state'))
-}
-still.onclick=()=>{paused=!paused;update()}
-reduce.addEventListener('change',()=>{paused=reduce.matches;update()})
 animatePaintings()
-update()
 
 function flock(scene){
   // Birds bank as a group. The shoulder lifts first, the tips follow.
@@ -124,15 +112,15 @@ async function valley(){
     render(performance.now(),true)
   }
   function start(){
-    if(!raf&&visible&&!paused&&!document.hidden)raf=requestAnimationFrame(render)
+    if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(render)
   }
   function render(now,force=false){
     if(!force)raf=0
-    if(!force&&(paused||!visible||document.hidden))return
+    if(!force&&(!visible||document.hidden))return
     const dt=Math.min(.12,(now-last)/1000)
     if(!force&&dt<.016){start();return}
     last=now
-    if(!paused)t+=dt
+    t+=dt*(reduce.matches ? .18 : 1)
     const smooth=1-Math.exp(-dt*3.7)
     dx+=(mx-dx)*smooth;dy+=(my-dy)*smooth
     const focus=1.035*scale+.019*Math.sin(t*.37)+Math.min(.065,scrollY*.00011)
@@ -155,7 +143,6 @@ async function valley(){
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;start()}).observe(frame)
   new ResizeObserver(resize).observe(frame)
   document.addEventListener('visibilitychange',start)
-  window.addEventListener('valley-state',start)
   resize()
 }
 valley().catch(()=>{

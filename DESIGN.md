@@ -6,7 +6,7 @@ Use warm ivory, charcoal, and the orange of the mug and return key. Newsreader c
 
 The workstation is a live Three.js scene. Keep the screen, hardware and lighting separate. A still render covers startup and browsers without WebGL2. Pause rendering outside the viewport. Respect reduced motion.
 
-Alp pairs the same local Newsreader with its own paintings and interface typography. The Sierra scene uses a profiled surface, an animated water and cloud shader, birds and drifting particles. Other paintings use light and atmospheric layers registered to each original composition. The Meshy balloon with the vector Alp logo moves through the valley with the reader's pointer and scroll position. There is one pause control for the landscape. Keep artwork in the page.
+Alp pairs the same local Newsreader with its own paintings and interface typography. The Sierra scene uses a profiled surface, an animated water and cloud shader, birds and drifting particles. Other paintings use light and atmospheric layers registered to each original composition. The Meshy balloon with the vector Alp logo moves through the valley with the reader's pointer and scroll position. The landscape plays continuously while visible without player controls. Keep artwork in the page.
 
 
 Each current essay has its own manipulable model beside its title. Use the controls to show how the idea changes. Treat the models as illustrations and keep the full argument in the article. Show the author’s name alone in the header.

@@ -96,12 +96,13 @@ function animate(ctx,profile,t) {
 }
 
 const active=new Map()
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 let raf=0,clock=0,last=0
 function draw(now) {
   raf=0
-  if(!active.size||document.hidden||document.body.classList.contains('stop-motion'))return
+  if(!active.size||document.hidden)return
   if(now-last>=40) {
-    clock+=Math.min(100,now-last)*.001;last=now
+    clock+=Math.min(100,now-last)*.001*(reduce.matches ? .18 : 1);last=now
     for(const [el,{canvas,ctx,px,py}] of active){
       const profile=studies[el.dataset.paint]
       const w=el.clientWidth,h=el.clientHeight
@@ -138,6 +139,5 @@ export function animatePaintings(){
   const paintings=[...document.querySelectorAll('.art[data-paint]')]
   const watch=new IntersectionObserver(entries=>entries.forEach(e=>e.isIntersecting?attach(e.target):detach(e.target)))
   paintings.forEach(el=>{if(studies[el.dataset.paint])watch.observe(el)})
-  addEventListener('valley-state',start)
   document.addEventListener('visibilitychange',start)
 }

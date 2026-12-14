@@ -24,7 +24,7 @@ export function flight(scene,redraw){
    model.position.y=signature.position.y=-1.84
    ship.add(model,signature)
    redraw()
- }).catch(()=>{ /* The valley, birds, clouds and motion control run independently. */ })
+ }).catch(()=>{ /* The valley, birds and clouds run independently. */ })
  return (t,dx,dy,cx,cy,w,h)=>{
    const phone=window.innerWidth<=680
    const lift=Math.min(1,window.scrollY/Math.max(1,innerHeight))
