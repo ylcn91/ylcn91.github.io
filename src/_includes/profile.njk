@@ -99,7 +99,7 @@ layout: base.njk
       <div>
         {% for paper in profile.papers %}
           <div class="paper">
-            <span class="publication-meta">{{ paper.year }} · {{ paper.kind }} · {{ paper.venue }}{% if paper.size %} · PDF {{ paper.size }} MB{% endif %}</span>
+            <span class="publication-meta">{{ paper.year }} · {{ paper.kind }} · {{ paper.venue }}</span>
             <h3><a href="{{ paper.url }}"><span>{{ paper.title | escape }}</span>{{ icon('external',18) }}</a></h3>
             <p>{{ paper.authors | escape }}</p>
             {% if paper.event %}<p>{{ paper.event }}</p>{% endif %}
