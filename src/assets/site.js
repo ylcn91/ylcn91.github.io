@@ -47,23 +47,8 @@ if (toc) {
 }
 const dialog = document.querySelector('dialog')
 if (dialog) {
-  const artwork = 'img[src^="/assets/images/one-agent/"]'
-  let motion
-  function illustrate(img) {
-    if (!img.matches(artwork)) return
-    motion ??= import('./one-agent.js').catch(() => null)
-    const frame=document.createElement('span')
-    frame.className='illustration'
-    frame.style.setProperty('--art-width', img.getAttribute('width')+'px')
-    img.replaceWith(frame)
-    frame.append(img)
-    motion.then(module=>{ if(frame.isConnected)module?.animateFigure(frame,img) })
-  }
   dialog.querySelector('button').onclick = () => dialog.close()
-  dialog.addEventListener('close',()=>{
-    dialog.querySelector('div').replaceChildren()
-    dialog.dispatchEvent(new Event('illustrationchange'))
-  })
+  dialog.addEventListener('close',()=>dialog.querySelector('div').replaceChildren())
   dialog.onclick = e => { if (e.target === dialog) dialog.close() }
   for (const img of document.querySelectorAll('.prose img')) {
     if (img.closest('a')) continue
@@ -72,14 +57,11 @@ if (dialog) {
     button.setAttribute('aria-label','Enlarge image: ' + img.alt)
     img.replaceWith(button)
     button.append(img)
-    illustrate(img)
     button.onclick = () => {
       const copy = img.cloneNode()
       copy.loading = 'eager'
       dialog.querySelector('div').replaceChildren(copy)
-      illustrate(copy)
       dialog.showModal()
-      dialog.dispatchEvent(new Event('illustrationchange'))
     }
   }
 }

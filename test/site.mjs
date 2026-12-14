@@ -121,6 +121,11 @@ for (const entry of feed('entry').toArray()) {
   check(feed(entry).find('content').text().length>1000,href+' Atom body')
 }
 assert.equal(page('/index.html')('.brand img').length,0)
+const sharedAgent=page('/one-agent-for-the-whole-company.html')
+assert.equal(sharedAgent('.prose img[src^="/assets/images/one-agent/"]').length,5)
+assert.equal(sharedAgent('script[src^="/assets/one-agent.js"]').length,1)
+assert.equal(sharedAgent('dialog, .prose .zoom').length,0)
+assert.equal(page('/forty-tool-calls-in-one-program.html')('dialog').length,1)
 assert.equal(page('/alp/index.html')('#gallery,#collection,.paint-nav').length,0)
 const demo = page('/alp/index.html')('#demo')
 assert.equal(demo.find('.ptabs button').length,2)

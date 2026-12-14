@@ -206,18 +206,10 @@ dialog img{width:max(78vw,920px);max-width:none;background:white}
  }
 }
 .zoom img {height:auto}
-.illustration{display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:4px}
-.zoom .illustration{width:min(100%,var(--art-width));margin:1em auto}
+.illustration{display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:4px;margin:1em auto}
 .illustration canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.illustration canvas{display:none}}
-.prose .illustration img,dialog .illustration img{display:block;width:100%;height:auto;margin:0}
-dialog .illustration{width:min(80vw,1100px);min-width:min(var(--art-width),740px);margin:auto}
-dialog .illustration:has(img[src$=".svg"]){width:min(86vw,510px);min-width:360px}
-@media(max-width:680px){
-  dialog:has(.illustration){padding:48px 8px 8px}
-  dialog .illustration{width:145vw;min-width:0}
-  dialog .illustration:has(img[src$=".svg"]){width:108vw}
-}
+.prose .illustration img{display:block;width:100%;height:auto;margin:0}
 
 .reader-summary{margin-top:7px;color:var(--muted);font:14px/1.45 var(--sans)}
 [data-readers]{font-variant-numeric:tabular-nums;white-space:nowrap}

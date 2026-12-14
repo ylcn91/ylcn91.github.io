@@ -233,9 +233,8 @@ function architecture(){
 const scenes={'hero.webp':conversations,'rooms.webp':rooms,'relay.webp':relay,
   'architecture.svg':architecture,'access.svg':grants}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const dialog=document.querySelector('dialog')
 
-export function animateFigure(frame,image){
+function animateFigure(image){
   const build=scenes[image.getAttribute('src').split('/').pop()]
   if(!build||!window.IntersectionObserver||!window.ResizeObserver)return
   const paint=build()
@@ -244,11 +243,14 @@ export function animateFigure(frame,image){
   const ctx=canvas.getContext('2d')
   if(!ctx||!ctx.roundRect||!width||!height)return
   canvas.setAttribute('aria-hidden','true')
-  frame.append(canvas)
-  const enlarged=Boolean(frame.closest('dialog'))
+  const frame=document.createElement('span')
+  frame.className='illustration'
+  frame.style.maxWidth=width+'px'
+  image.replaceWith(frame)
+  frame.append(image,canvas)
   let visible=false,request=0,previous=0,elapsed=0
   function running(){
-    return visible && !document.hidden && !reduced.matches && dialog.open===enlarged && image.complete && image.naturalWidth>0
+    return visible && !document.hidden && !reduced.matches && image.complete && image.naturalWidth>0
   }
   function activity(){
     canvas.hidden=reduced.matches
@@ -285,17 +287,9 @@ export function animateFigure(frame,image){
   })
   resizer.observe(frame)
   observer.observe(frame)
-  // The enlarged copy is transient. Keep just the active copy painting.
-  const events=new AbortController()
-  const {signal}=events
-  reduced.addEventListener('change',activity,{signal})
-  document.addEventListener('visibilitychange',activity,{signal})
-  image.addEventListener('load',activity,{signal})
-  dialog.addEventListener('illustrationchange',activity,{signal})
-  if(enlarged)dialog.addEventListener('close',()=>{
-    cancelAnimationFrame(request)
-    events.abort()
-    resizer.disconnect()
-    observer.disconnect()
-  },{once:true})
+  reduced.addEventListener('change',activity)
+  document.addEventListener('visibilitychange',activity)
+  image.addEventListener('load',activity)
 }
+
+document.querySelectorAll('.prose img[src^="/assets/images/one-agent/"]').forEach(animateFigure)

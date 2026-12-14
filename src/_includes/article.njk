@@ -46,4 +46,8 @@ layout: base.njk
   <div class="heading"><h2>Keep reading</h2><a href="#main">Back to top ↑</a></div>
   {% for p in collections.writing | more(page) %}{% include 'row.njk' %}{% endfor %}
 </section>
+{% if '/assets/images/one-agent/' in content %}
+<script type="module" src="/assets/one-agent.js?v=2"></script>
+{% else %}
 <dialog aria-label="Enlarged illustration"><button type="button" aria-label="Close image">×</button><div></div></dialog>
+{% endif %}
