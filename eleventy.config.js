@@ -80,7 +80,13 @@ export default function(config) {
   config.addFilter('postFor', (posts, slug) => posts.find(p => p.fileSlug === slug))
   config.addFilter('byYear', posts => Object.entries(Object.groupBy(posts,p => p.date.getUTCFullYear())).reverse())
   config.addFilter('more', (posts, page) => {
-    const trail = ['the-verification-crisis','three-agents-on-one-devbox','the-agents-joined-the-chat','one-agent-for-the-whole-company','forty-tool-calls-in-one-program','too-good-to-be-true','beliefs-with-receipts']
+    const trail = [
+      'the-verification-crisis','three-agents-on-one-devbox','the-agents-joined-the-chat',
+      'one-agent-for-the-whole-company','forty-tool-calls-in-one-program','too-good-to-be-true',
+      'beliefs-with-receipts','the-ide-is-becoming-a-multiplayer-game',
+      'what-happens-when-you-manage-20-ai-agents','i-gave-my-company-a-brain-then-i-tested-it',
+      'the-caption-was-right-the-voice-was-wrong'
+    ]
     const index = trail.indexOf(page.fileSlug)
     if (index >= 0) return [1,2].map(i => posts.find(p=>p.fileSlug===trail[(index+i)%trail.length]))
     return posts.filter(p => p.url !== page.url).sort((a,b) => Math.abs(a.date-page.date)-Math.abs(b.date-page.date)).slice(0,2)

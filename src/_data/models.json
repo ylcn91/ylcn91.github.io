@@ -94,5 +94,29 @@
     "A receipt printer linking to all sixteen observations",
     "Print next receipt",
     "Print next receipt"
+  ],
+  "the-ide-is-becoming-a-multiplayer-game": [
+    "players",
+    "Two joysticks connected to a computer showing a Git branch graph",
+    "Split branches",
+    "Take turns"
+  ],
+  "what-happens-when-you-manage-20-ai-agents": [
+    "queue",
+    "A robot watching a dispatch board with twenty job lamps",
+    "Check outputs",
+    "Restart queue"
+  ],
+  "i-gave-my-company-a-brain-then-i-tested-it": [
+    "brain",
+    "A mechanical brain wired to a test bench with ten lamps, one for each question with no answer",
+    "Try harder questions",
+    "Run the pilot"
+  ],
+  "the-caption-was-right-the-voice-was-wrong": [
+    "voice",
+    "A studio microphone and a playback meter for a spoken percentage",
+    "Spell out the scale",
+    "Show the decimal"
   ]
 }

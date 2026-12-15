@@ -44,7 +44,9 @@ for (const file of html) {
   }
   for (const img of $('img').toArray()) check('alt' in img.attribs,url+' img alt')
 }
-for (const [path,ids] of Object.entries(legacy)) {
+const models=JSON.parse(readFileSync('src/_data/models.json'))
+const articlesByPath=Object.fromEntries(Object.keys(models).map(slug=>['/'+slug+'.html',[]]))
+for (const [path,ids] of Object.entries({...articlesByPath,...legacy})) {
   const $=page(resolve(path))
   if (path!=='/whoami/') {
     assert.equal($('.model[data-model] canvas').length,1,path+' interactive model')
@@ -144,7 +146,7 @@ const articles=front('.featured a, .latest .row').toArray().map(a=>a.attribs.hre
 assert.equal(articles.length,9)
 assert.equal(new Set(articles).size,9,'Distinct front-page stories')
 assert.equal(front('.featured img, .latest .row img').length,9)
-for(const name of ['basic','receipt','aerostat','qa','review','watch','chat','console','office','radar','enterprise','store','debt','relay']){
+for(const name of ['basic','receipt','aerostat','qa','review','watch','chat','console','office','radar','enterprise','store','debt','relay','memory','microphone']){
   const model=readFileSync('_site/assets/objects/'+name+'.glb')
   assert.equal(model.subarray(0,4).toString(),'glTF',name)
   assert.equal(model.readUInt32LE(8),model.length,name)

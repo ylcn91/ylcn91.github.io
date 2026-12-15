@@ -4,6 +4,7 @@ import {loadObject,decal,joint} from './object.js'
 import {makeBase} from './devbox.js'
 import {shade} from './memoirs.js'
 import {build} from './illustrations.js'
+import {alpEssays} from './alp-essays.js'
 
 const reduce=matchMedia('(prefers-reduced-motion:reduce)')
 const v=(x,y,z)=>new T.Vector3(x,y,z)
@@ -233,7 +234,8 @@ function handmade(id,root){
 
 export async function exhibit(id,root,host){
  let spec
- if(id==='devbox')spec=await devbox(root)
+ if(alpEssays[id])spec=await alpEssays[id](root)
+ else if(id==='devbox')spec=await devbox(root)
  else if(id==='chat')spec=await handsets(root)
  else if(['proof','batch','test','patch'].includes(id))spec=handmade(id,root)
  else{
@@ -251,7 +253,7 @@ export async function exhibit(id,root,host){
     out.textContent=['Review · Pull requests','QA · Test results','Watch · Production alerts'][focus]
     return
   }
-  text.textContent=index===spec.states.length-1?label.dataset.back:label.dataset.next
+  text.textContent=spec.actions?.[index]??(index===spec.states.length-1?label.dataset.back:label.dataset.next)
   out.textContent=spec.states[index]
  }
  const {y,w}=spec
@@ -276,8 +278,8 @@ export async function exhibit(id,root,host){
     const target=Number(index>0)
     k=reduce.matches?target:T.MathUtils.lerp(k,target,1-Math.exp(-6*dt))
     if(spec.w2){this.w=T.MathUtils.lerp(w,spec.w2,k);this.y=y-k*spec.lower}
-    spec.motion(t,k,index,reduce.matches?0:dt)
-    return !reduce.matches&&(['patch','proof','batch','test','devbox','chat','console','relay','debt','enterprise','radar'].includes(id)||Math.abs(k-target)>.002)
+    const moving=spec.motion(t,k,index,reduce.matches?0:dt)
+    return !reduce.matches&&(moving===true||['patch','proof','batch','test','devbox','chat','console','relay','debt','enterprise','radar'].includes(id)||Math.abs(k-target)>.002)
    }}
 }
 
