@@ -32,9 +32,6 @@
 {% if 'data-plate=' in content %}<link rel="stylesheet" href="/assets/plates.css">
 <script type="module" src="/assets/plates.js"></script>{% endif %}
 <script defer src="/assets/site.js"></script>
-{% if isPost or route == '/' or route == '/archive' %}
-<script defer src="/assets/readers.js" data-api="{{ readersAPI | escape }}"></script>
-{% endif %}
 </head>
 <body{% if page.url == '/whoami/' %} class="profile-page"{% endif %}>
 <a href="#main" class="skip">Skip to content</a>

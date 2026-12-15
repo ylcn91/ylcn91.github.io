@@ -10,7 +10,7 @@ layout: base.njk
     <a href="/archive.html" class="link">{{ icon('left',16) }} All writing</a>
     <h1>{{ title | escape }}</h1>
     {% if description %}<p class="standfirst">{{ description | escape }}</p>{% endif %}
-    <div class="meta"><time datetime="{{ page.date | iso }}">{{ page.date | prettyDate }}</time><i></i>{{ minutes }} min read<span class="reader-total" data-readers="{{ page.url }}" hidden></span><i class="author-divider"></i><a href="/whoami/">{{ site.author }}</a></div>
+    <div class="meta"><time datetime="{{ page.date | iso }}">{{ page.date | prettyDate }}</time><i></i>{{ minutes }} min read<i></i><a href="/whoami/">{{ site.author }}</a></div>
   </header>
   {% if model %}
     <div class="model" data-model="{{ model[0] }}">

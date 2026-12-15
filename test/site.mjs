@@ -52,8 +52,7 @@ for (const [path,ids] of Object.entries({...articlesByPath,...legacy})) {
     assert.equal($('.model[data-model] canvas').length,1,path+' interactive model')
     assert.equal($('.model button[data-next][data-back]').length,1,path+' model controls')
     assert.equal($('.model-poster').length,1,path+' fallback')
-    assert.equal($('.lead [data-readers]').attr('data-readers'),path)
-    assert.equal($('script[src="/assets/readers.js"]').length,1)
+    assert.match($('.lead .meta').text(),/\d+ min read/,path)
     const meta=JSON.parse($('script[type="application/ld+json"]').text())
     check(meta.url===base+path && meta.headline===$('h1').text(),path+' structured data')
   }
@@ -68,8 +67,7 @@ for (const [path,ids] of Object.entries({...articlesByPath,...legacy})) {
 }
 for (const path of ['/index.html','/archive.html']){
   const $=page(path)
-  assert.equal($('.reader-summary[data-readers="/"]').length,1)
-  for(const el of $('.row').toArray())assert.equal($(el).attr('href'),$(el).find('[data-readers]').attr('data-readers'))
+  for(const el of $('.row').toArray())assert.match($(el).find('small').text(),/^\d+ min$/)
 }
 const profile=page('/whoami/index.html')
 assert.equal(profile('.profile h1').length,1)

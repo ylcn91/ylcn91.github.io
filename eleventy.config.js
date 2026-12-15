@@ -1,7 +1,5 @@
 import sharp from 'sharp'
 import { globSync } from 'node:fs'
-import {mkdir,writeFile} from 'node:fs/promises'
-import {readerMiddleware} from './readers/local.js'
 import { compileScenes } from './lib/scenes.js'
 import { paintings } from './lib/paintings.js'
 import MarkdownIt from 'markdown-it'
@@ -48,18 +46,6 @@ function headings(content) {
 }
 const dates = new Intl.DateTimeFormat('en-GB', { day:'2-digit', month:'short', year:'numeric', timeZone:'UTC' })
 export default function(config) {
-  const endpoint=process.env.READERS_API_URL || ''
-  if(endpoint){
-    const url=new URL(endpoint)
-    if(url.protocol!=='https:' || url.origin+'/api/readers'!==endpoint)throw new Error('READERS_API_URL must be an HTTPS URL ending in /api/readers')
-  }
-  config.addGlobalData('readersAPI',endpoint)
-  config.setServerOptions({middleware:[readerMiddleware()]})
-  config.on('eleventy.after',async ({results})=>{
-    const paths=results.filter(item=>item.inputPath.includes('/posts/')).map(item=>item.url).sort()
-    await mkdir('.cache',{recursive:true})
-    await writeFile('.cache/reader-paths.json',JSON.stringify(paths))
-  })
   config.setLibrary('md', markdown)
   config.addLayoutAlias('post','article.njk')
   config.addCollection('writing', c => c.getFilteredByGlob('src/posts/*.md').reverse())

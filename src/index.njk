@@ -35,7 +35,6 @@ if(desk.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-powe
 </section>
 <section class="latest">
   <div class="heading"><h2>Recent essays</h2><a href="/archive.html">Archive {{ icon('right',16) }}</a></div>
-  <div class="reader-summary" data-readers="/" hidden></div>
     {% set shown = 0 %}
   {% for p in collections.writing %}
     {% set selected = false %}

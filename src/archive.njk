@@ -7,7 +7,7 @@ description: All essays by Yalçın Doksanbir on applied AI, engineering leaders
 ---
 {% from 'icons.njk' import icon %}
 <section class="archive">
-  <div class="heading"><div><h1>Archive<span>.</span></h1><div class="reader-summary" data-readers="/" hidden></div></div>
+  <div class="heading"><h1>Archive<span>.</span></h1>
   <label hidden class="search">{{ icon('search') }}<input type="search" aria-label="Search writing" placeholder="Search titles and topics"></label></div>
   <p role="status" id="matches"></p>
   {% for year, items in collections.writing | byYear %}

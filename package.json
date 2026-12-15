@@ -9,7 +9,7 @@
     "dev": "eleventy --serve",
     "start": "npm run build && npm run preview",
     "build": "eleventy",
-    "test": "npm run build && node test/site.mjs && node test/preview.mjs && node test/readers.mjs",
+    "test": "npm run build && node test/site.mjs && node test/preview.mjs",
     "preview": "node lib/preview.js"
   },
   "devDependencies": {

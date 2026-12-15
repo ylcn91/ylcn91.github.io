@@ -49,15 +49,4 @@ The [water quality notes](https://github.com/gokayfem/shader-skills/blob/main/sk
 
 ## Typography
 
-IBM Plex Sans is the locally served variable family for titles, copy, and navigation. IBM Plex Mono covers dates, reading times, counters, and code. The social card renderer uses the same typefaces from the installed font packages. The experimental Alp landing keeps its own design.
-
-## Reader estimates
-
-A reader is a browser profile that spends at least 30 seconds with the article body visible in the focused tab and reaches at least 20% of that body. The threshold is an estimate. A deep link can satisfy the progress condition. It cannot verify attention or identify people across browsers, private windows, or cleared storage. Feed readers are outside this measurement.
-
-The first qualifying read creates a random key in localStorage. The client derives separate SHA-256 tokens for the blog and article from that key. The database stores the tokens and aggregate counts, without names, email addresses, IPs, or per-read timestamps. The site-wide token is stable across article submissions. Browser storage also records which articles have been counted. Clients with Do Not Track, Global Privacy Control, blocked storage, or unavailable secure browser APIs skip reporting. Counts are public estimates, and the public write endpoint trusts the browser’s qualification signal. Apply a rate limit at the service edge before public use.
-
-- Preview and Eleventy dev servers use the local SQLite file `.local-data/readers.db`. It stays out of Git and the published site. The local counter does not import or update production data.
-- Each article shows its reader estimate. Home and Archive show the blog-wide unique count. List rows omit zero counts. Missing or unavailable APIs leave the counts hidden.
-- GitHub Pages serves static files. The optional hosted endpoint is a separate Worker with a D1 binding. No endpoint is configured by default. The public site makes no counter requests when `READERS_API_URL` is unset.
-- To prepare an authorised deployment, build the site to generate `.cache/reader-paths.json`. Copy `readers/wrangler.example.toml` to `readers/wrangler.toml` and set the D1 database ID and exact origin. Apply `readers/schema.sql` to that database before deploying the Worker. Set the repository variable `READERS_API_URL` to the full HTTPS endpoint ending in `/api/readers` and rebuild the site. Rebuild and redeploy the Worker when the essay list changes. Keep the database, deployment credentials, and configuration outside `_site`.
+IBM Plex Sans is the locally served variable family for titles, copy, and navigation. IBM Plex Mono covers dates, reading times and code. The social card renderer uses the same typefaces from the installed font packages. The experimental Alp landing keeps its own design.
