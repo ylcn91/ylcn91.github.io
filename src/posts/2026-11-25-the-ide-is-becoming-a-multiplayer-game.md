@@ -47,6 +47,8 @@ I used a local branch called `shared` for the test and compared each of the thre
 
 There's another catch in that one line of shell. The name `origin/shared` is my local idea of where the remote branch was when I last fetched it. If the fetch failed I might still have a perfectly valid name pointing at yesterday's commit. For the test I want the commit you just pushed written down somewhere outside my checkout. Then I can ask if I actually have it.
 
+<figure data-plate="branch"><figcaption>A is already in the history of B. Switching away from C would leave a local commit behind.</figcaption></figure>
+
 I had been thinking of inviting somebody as a change to the people in a conversation. It can also be a change to the working directory of the person who sent the invitation.
 
 ## Two ways to work together
@@ -93,6 +95,8 @@ I ask my agent to record the query string on each navigation. You ask yours to r
 I write a note to everyone.
 
 > Hold on to the first response for two seconds and let the second one finish.
+
+<figure data-plate="requests"><figcaption>One possible reproduction. The browser displays B, then overwrites it when the earlier request A finally returns.</figcaption></figure>
 
 In a team chat that's a perfectly ordinary sentence. In a room full of agents it looks remarkably like a prompt. Which agent did I just ask to change the test? Who pays for that turn?
 

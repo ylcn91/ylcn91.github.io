@@ -69,6 +69,8 @@ Here's the state just after submission.
 | Workers waiting | 18 | Capacity |
 | Final job waiting | 1 | Twenty pieces of evidence |
 
+<figure data-plate="slots"><figcaption>The first few jobs in the queue. Worker three can start only after the first machine retires.</figcaption></figure>
+
 There are nineteen things waiting. I made a point of counting that last one separately. Give the final job a machine while it waits for the workers and I've spent half my capacity on waiting. Do that twice and it gets very quiet.
 
 A queued job has an owner, an assignment, a way to check the output and an ID. It can have all of that before there's a child conversation or a machine. The server can acknowledge the request with HTTP 202 and tell me which job I have.
@@ -99,6 +101,8 @@ deploying
 All twenty workers have finished their turns. Nineteen outputs have passed. I want the last one to stay pending and the final job to stay put.
 
 Then the server comes back with `200` and the expected body. We check the output again. The last worker doesn't need to do its work a second time just because we looked at the URL a little early. Once the check passes and the worker releases the result, the final job can run.
+
+<figure data-plate="receipts"><figcaption>The last URL returns 503. A retry verifies the output without repeating the work.</figcaption></figure>
 
 I like this particular failure because there are two expensive ways to get it wrong. Believe the worker and I may hand somebody a broken result. Run it again and I may pay twice for a perfectly good result.
 

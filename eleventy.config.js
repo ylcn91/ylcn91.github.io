@@ -8,6 +8,7 @@ import MarkdownIt from 'markdown-it'
 import anchor from 'markdown-it-anchor'
 import hljs from 'highlight.js'
 import { load } from 'cheerio'
+import { illustrate } from './lib/plates/index.js'
 import { makeAssets } from './lib/assets.js'
 
 const markdown = new MarkdownIt({
@@ -66,6 +67,7 @@ export default function(config) {
   config.addFilter('iso', date => date.toISOString().slice(0,10))
   config.addFilter('year', date => date.getUTCFullYear())
   config.addFilter('headings', headings)
+  config.addFilter('illustrate', illustrate)
   config.addFilter('profileIntro', html => {
     const $ = load(html, null, false)
     const lead = $('p').first().remove()
@@ -85,7 +87,7 @@ export default function(config) {
       'one-agent-for-the-whole-company','forty-tool-calls-in-one-program','too-good-to-be-true',
       'beliefs-with-receipts','the-ide-is-becoming-a-multiplayer-game',
       'what-happens-when-you-manage-20-ai-agents','i-gave-my-company-a-brain-then-i-tested-it',
-      'the-caption-was-right-the-voice-was-wrong'
+      'the-caption-was-right-the-voice-was-wrong','auto-mation'
     ]
     const index = trail.indexOf(page.fileSlug)
     if (index >= 0) return [1,2].map(i => posts.find(p=>p.fileSlug===trail[(index+i)%trail.length]))

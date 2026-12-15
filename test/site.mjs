@@ -108,6 +108,27 @@ assert.equal(sources.filter(link=>link.includes('pdf#page=')).length,3)
 assert(sources.includes('https://arxiv.org/abs/2609.15236'))
 assert.equal(profile('a[href^="https://github.com/ylcn91/"]').length,2)
 assert.equal(page('/llm-powered.html')('.prose table').length,0)
+const illustrations = {
+  'the-ide-is-becoming-a-multiplayer-game':['branch','requests'],
+  'what-happens-when-you-manage-20-ai-agents':['slots','receipts'],
+  'i-gave-my-company-a-brain-then-i-tested-it':['challenge','evidence'],
+  'the-caption-was-right-the-voice-was-wrong':['tape','relay'],
+  'auto-mation':['volume','watch']
+}
+for(const [slug,names] of Object.entries(illustrations)){
+  const $=page('/'+slug+'.html')
+  assert.equal($('script[src="/assets/plates.js"]').length,1)
+  assert.equal($('link[href="/assets/plates.css"]').length,1)
+  assert.deepEqual($('.prose .plate').map((_,el)=>el.attribs['data-plate']).get(),names)
+  for(const name of names){
+    const figure=$('#figure-'+name)
+    assert.ok(figure.find('svg.engraving [data-track]').length)
+    assert.equal(figure.find('button, input, .transport').length,0)
+    assert.equal(figure.find('svg.engraving + figcaption').length,1)
+    assert.equal(figure.find('svg.engraving').attr('aria-describedby'),figure.find('figcaption').attr('id'))
+    assert.ok(figure.find('figcaption').text().length>24)
+  }
+}
 const expected = readdirSync('src/posts').filter(n=>n.endsWith('.md')).length
 const xml = name => load(read(name),{xmlMode:true})
 const feed = xml('/feed.xml')

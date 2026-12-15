@@ -50,6 +50,8 @@ The second set uses exactly the same records. I stopped repeating the titles and
 
 There were ten questions with answers and ten without. On the ones with answers we found the right source first seven times and in the first three all ten times. On the ones without, we managed to say nothing twice.
 
+<figure data-plate="challenge"><figcaption>Each mark stands for one question with no supporting answer. The last two rows use the same ten questions.</figcaption></figure>
+
 That's 12/20. On the little machine at the top of this page, the counter scores the whole set. The ten lamps are just the questions we should have left alone. Try the harder questions and eight of them turn red.
 
 I used to think of a bad answer as the model making up a number. There wasn't even a model in this test. The problem was already there when we decided to present a related excerpt as an answer. If you asked me for November's bounce rate and I sent you the formula, you'd still have to ask someone for November's bounce rate.
@@ -111,6 +113,8 @@ Then I changed the title to *WebP*. Same body, same questions, same evaluator. H
 | Answer supplied | Missed the 18% | Found the 18% |
 
 Even the easy question changed. With *Image format* as the title we got the format right four times. With *WebP* as the title we missed it four times.
+
+<figure data-plate="evidence"><figcaption>What the percentage actually measures. The passage mentions users, while the question asks about bandwidth.</figcaption></figure>
 
 I went back to the code. For a percentage question with no ticket key, the evidence check looks for the record's subject in the question. "WebP" is in my question. "Image format" isn't. Once past that check, a percentage in an eligible clause can qualify the passage. The code has no reliable way to tell that the 80 measures people and the 18 measures bandwidth.
 

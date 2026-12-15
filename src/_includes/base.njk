@@ -29,6 +29,8 @@
 <link rel="stylesheet" href="/assets/site.css?v=91">
 {% if page.url == '/whoami/' %}<link rel="stylesheet" href="/assets/profile.css">
 <script defer src="/assets/profile.js"></script>{% endif %}
+{% if 'data-plate=' in content %}<link rel="stylesheet" href="/assets/plates.css">
+<script type="module" src="/assets/plates.js"></script>{% endif %}
 <script defer src="/assets/site.js"></script>
 {% if isPost or route == '/' or route == '/archive' %}
 <script defer src="/assets/readers.js" data-api="{{ readersAPI | escape }}"></script>

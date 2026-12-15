@@ -26,6 +26,10 @@ tags: [engineering]
 
 Use level-two headings for sections. The filename supplies the publication date and the permanent address `/my-title.html`. The archive, section index, reading time, share images and feed are generated. Keep published slugs stable. Put illustrations under `src/assets/images` and use paths beginning with `/assets/images/`. The home selection is in `src/_data/picks.json`.
 
+## Animated figures
+
+Place a single line such as `<figure data-plate="branch"><figcaption>Explain the outcome here.</figcaption></figure>` between paragraphs. Use each figure once per essay. The SVG drawing and its still state come from `lib/plates/`. Times are percentages of one cycle. The page loads `src/assets/plates.js` only for illustrated posts. Illustrations loop while visible and pause offscreen or in a hidden tab. Reduced motion and disabled JavaScript keep the end state. Atom carries the caption.
+
 ## Build details
 
 - `src/whoami.md` is a page and stays outside the feed. Edit the profile in `src/_data/profile.json` and the layout in `src/_includes/profile.njk`. Keep papers, published abstracts and preprints labelled separately. The public addresses `/archive` and `/archive.html` resolve to the same archive on GitHub Pages.

@@ -41,6 +41,8 @@ There was no difficult number to pronounce. We had simply thrown away the end of
 
 The server was estimating how much audio it could play from the amount of text it had. A fast speaker fits a lot of words into a second. A slow count, with a little air between the numbers, is a fairly brutal test of that assumption. Of a 21.080-second answer, the server discarded 12.693 seconds. There was no rejected claim to find in the logs. Our safety check could be happy with every word and the caller could still lose more than half of them.
 
+<figure data-plate="tape"><figcaption>A silent reconstruction at a faster pace. The caption reached twenty. The audio stopped during nine. The waveform is illustrative.</figcaption></figure>
+
 We replayed the case locally in Chromium with a controlled provider.
 
 | Where we counted | What we got |
@@ -113,6 +115,8 @@ Move the call to another device in that interval. Should Dora repeat herself?
 | The client scheduled audio | Playback might still be ahead of us |
 | The caller cut in | The answer may be incomplete |
 | The client confirmed playback finished | We can move on from that reply |
+
+<figure data-plate="relay"><figcaption>The device schedules audio before it confirms playback. A handoff between the two leaves the answer in doubt.</figcaption></figure>
 
 Even the last one can't tell us whether my headphones were on.
 

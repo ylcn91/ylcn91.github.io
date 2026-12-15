@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {box,group,cyl,sphere,cord,label,display,dial,batch,black,cream,bone,orange,teal,amber} from './kit.js'
+import {box,group,cyl,shape,sphere,cord,label,display,dial,batch,black,cream,bone,orange,teal,amber} from './kit.js'
 import {decal,loadObject} from './object.js'
 import {shade} from './memoirs.js'
 
@@ -236,4 +236,67 @@ async function voice(root){
   }}
 }
 
-export const alpEssays={players,queue,brain,voice}
+// An electromechanical alarm clock. The minute dial continues across
+// a missed check while the window holds the last verified state.
+function alarm(root){
+ const body=group(root)
+ shade(root,0,0,8.5,4.4)
+ const enamel=0x125046
+ for(const x of [-1.94,1.94])for(const z of [-.73,.73])cyl(body,black,x,.18,z,.255,.29,false,.29)
+ box(body,enamel,0,1.68,0,5.75,2.94,2.38,.46)
+ box(body,brass,0,1.68,.21,5.78,2.93,.12,.055)
+ box(body,bone,0,1.68,.92,5.56,2.76,.91,.395)
+ const cx=-1.28,cy=1.68
+ cyl(body,brass,cx,cy,1.354,1.235,.127,true)
+ cyl(body,black,cx,cy,1.43,1.159,.056,true)
+ cyl(body,cream,cx,cy,1.465,1.10,.036,true)
+ const face=group(body,cx,cy,1.491)
+ for(let j=0;j<60;j++){
+   const a=Math.PI*j/30
+   const hand=box(face,j===0?orange:black,Math.sin(a)*.984,Math.cos(a)*.984,0,j%5?.017:.055,j%5?.065:.16,.023,.004)
+   hand.rotation.z=-a
+ }
+ const hour=group(root,cx,cy,1.526),minute=group(root,cx,cy,1.56)
+ box(hour,black,0,.268,0,.125,.72,.033)
+ box(minute,orange,0,.346,0,.067,1.01,.031)
+ cyl(body,brass,cx,cy,1.599,.114,.084,true)
+ cyl(body,black,cx,cy,1.655,.058,.024,true)
+ box(body,black,1.26,2.1,1.385,2.29,1.04,.134,.065)
+ const read=display(body,1.26,2.1,1.46,2.08,.83)
+ for(let j=0;j<3;j++){
+   const x=.48+.776*j
+   box(body,enamel,x,1.027,1.387,.686,.601,.083,.05)
+   box(body,[cream,amber,orange][j],x,1.046,1.52,.574,.481,.223,.046)
+ }
+ for(const sign of [-1,1]){
+   for(let j=0;j<7;j++)box(body,black,sign*2.874,1.64+(j-3)*.23,-.32,.02,.078,.86)
+   const bell=group(body,sign*1.46,3.14,0)
+   bell.rotation.z=sign*-.24
+   cyl(bell,chrome,0,.16,0,.132,.41)
+   const dome=shape(bell,new T.SphereGeometry(.9,48,20,0,Math.PI*2,0,Math.PI/2),brass,0,.26,0)
+   dome.scale.y=.78
+   cyl(bell,brass,0,.26,0,.938,.084)
+   cyl(bell,black,0,1.006,0,.128,.119)
+   cyl(bell,brass,0,1.067,0,.078,.066)
+ }
+ const striker=group(root,0,3.12,0)
+ cyl(striker,chrome,0,.39,0,.041,.82)
+ cyl(striker,orange,0,.8,0,.155,.56).rotation.z=Math.PI/2
+ cord(body,chrome,[[-1.16,3.19,-.38],[-.93,4.37,-.38],[0,4.69,-.38],[.93,4.37,-.38],[1.16,3.19,-.38]],.065)
+ batch(body)
+ let dialTurn=0
+ return {w:7.45,h:5.62,y:2.23,pitch:.23,yaw:.308,
+  states:['09:00 · Open · Save the first reading','09:15 · Unavailable · Keep the last value','09:30 · Still open · Stay quiet','09:45 · Merged · Report once and stop'],
+  actions:{1:'Check again',2:'Merge the PR'},
+  motion(t,k,i,dt){
+   const target=-i*Math.PI/2
+   dialTurn=dt?T.MathUtils.damp(dialTurn,target,7,dt):target
+   hour.rotation.z=Math.PI/2+dialTurn/12
+   minute.rotation.z=dialTurn
+   striker.rotation.z=i===3?.48*Math.sin(22*t):0
+   read([[ 'OPEN','OPEN','OPEN','MERGED'][i]],'#192420',i===3?'#ffba64':'#a8ffd5')
+   return i===3||Math.abs(dialTurn-target)>.001
+  }}
+}
+
+export const alpEssays={players,queue,brain,voice,alarm}
