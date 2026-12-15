@@ -1,6 +1,5 @@
 ---
 layout: post
-date: 2026-12-15T08:30:00Z
 title: "AUTO-MATION"
 description: "Alp skipped about 77% of its scheduled runs. Take out one automation and the figure falls below 2%. I went looking for the difference between a job that never started and one that knew when to keep quiet."
 tags: [alp, automation, autopilot, scheduling, ai-agents]
