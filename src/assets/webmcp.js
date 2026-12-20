@@ -1,16 +1,27 @@
 // Registration is optional. Only a tool call loads the local article index.
 // Neither the query nor a caller-supplied URL is ever sent to a server.
-const words = text => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
-const stop = new Set('a an and are as at by can do did does for from how i in is it of on or the to was were what when where which who why with you your'.split(' '))
+const words = text => (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
+  .map(word=>word.length>4 && !word.endsWith('ss') ? word.replace(/s$/,'') : word)
+const stop = new Set('a an and are as at by can do did does for from how i in is it of on or the to was were what when where which who why with you your they that this have has their there my'.split(' '))
 
-function rank(query, items, describe) {
+function rank(query, items, describe, minMatches=1) {
   if (typeof query !== 'string' || query.length>240) throw new Error('Expected a query of up to 240 characters.')
   const terms = [...new Set(words(query).filter(w=>!stop.has(w)))]
   if (!terms.length) return []
-  return items.map(item=>{
+  // Distinctive terms such as “subdomain” should outrank a common word
+  // like “test”, including when the term only occurs in the source heading.
+  const docs=items.map(item=>{
     const [title,body]=describe(item)
-    const head=new Set(words(title)), rest=new Set(words(body))
-    const score=terms.reduce((n,w)=>n+(head.has(w)?4:rest.has(w)?1:0),0)
+    return {item,head:new Set(words(title)),rest:new Set(words(body))}
+  })
+  const weights=terms.map(w=>{
+    const count=docs.filter(d=>d.head.has(w)||d.rest.has(w)).length
+    return Math.log((1+docs.length)/(1+count))+1
+  })
+  return docs.map(({item,head,rest})=>{
+    const hits=terms.filter(w=>head.has(w)||rest.has(w))
+    if(hits.length<Math.min(terms.length,minMatches))return {score:0,item}
+    const score=terms.reduce((sum,w,i)=>sum+weights[i]*(head.has(w)?2:rest.has(w)?1:0),0)
     return {score,item}
   }).filter(hit=>hit.score>0).sort((a,b)=>b.score-a.score).map(hit=>hit.item)
 }
@@ -55,8 +66,11 @@ export function createTools() {
     inputSchema:querySchema,
     async execute({query},{signal}={}){
       const posts=await articles(signal)
-      const items=posts.flatMap(p=>p.questions.map(q=>({...q,slug:p.slug,date:p.date,source:p.url+'#'+q.section})))
-      return JSON.stringify(rank(query,items,q=>[q.prompt,q.answer]).slice(0,3))
+      const items=posts.flatMap(p=>p.questions.map(q=>({
+        ...q,slug:p.slug,date:p.date,source:p.url+'#'+q.section,
+        heading:p.sections.find(s=>s.id===q.section)?.title
+      })))
+      return JSON.stringify(rank(query,items,q=>[q.prompt,q.heading+' '+q.answer],2).slice(0,3))
     }
   }
   const read={

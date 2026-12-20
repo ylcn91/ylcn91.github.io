@@ -30,7 +30,7 @@
       "section": "why-the-automated-check-missed-it"
     },
     {
-      "prompt": "How can I tell if a cookie preference really carried over to another subdomain?",
+      "prompt": "How do you test cookie consent across subdomains without a false pass?",
       "answer": "Choose a value that differs from the second site's default. Visit the second subdomain in the same session and in a fresh session. Only the first should show the changed value. This is a proposed control for a false pass.",
       "section": "how-to-test-whether-a-cookie-preference-carried-over"
     }
@@ -49,8 +49,8 @@
   ],
   "an-interview-that-starts-with-a-passing-test": [
     {
-      "prompt": "What debugging exercise would you try in an interview where AI tools are allowed?",
-      "answer": "I’d give the candidate a fictional shortlist app and a passing test. Removing an apartment appears to work until the page reloads. The task is to reproduce the complaint and distinguish a delayed reply from a delayed write. This is an interview proposal.",
+      "prompt": "What debugging exercise would you use in an interview with an AI coding assistant?",
+      "answer": "In this proposed interview, the candidate gets a fictional shortlist app and a passing test. Removing an apartment appears to work until the page reloads. The task is to reproduce the complaint and distinguish a delayed reply from a delayed write.",
       "section": "a-late-reply-and-a-late-write"
     },
     {
@@ -61,8 +61,8 @@
   ],
   "the-agent-said-done-what-did-we-verify": [
     {
-      "prompt": "Can an agent report its work accurately and still fail verification?",
-      "answer": "Yes. In a controlled SQLite example, a report can correctly list writes to staging and demo even though the request allowed staging only. The verifier needs both the recorded effects and the permitted destinations. The experiment used generated writes.",
+      "prompt": "Can a coding agent report its work accurately and still fail to complete the authorised task?",
+      "answer": "In a controlled SQLite example, a report can correctly list writes to staging and demo even though the request allowed staging only. The verifier needs both the recorded effects and the permitted destinations. The experiment used generated writes.",
       "section": "two-rows-in-sqlite"
     }
   ],
@@ -76,7 +76,7 @@
   "one-agent-for-the-whole-company": [
     {
       "prompt": "How did you change the way agents ask people for decisions?",
-      "answer": "Only three of 291 inbox items had been opened in our October snapshot. We stopped broadcasting stalled work to every administrator and assigned each waiting step to one person. The open count doesn’t tell us how many decisions happened elsewhere.",
+      "answer": "Only three of 291 inbox notifications had been opened in our October snapshot. We stopped broadcasting stalled work to every administrator and assigned each waiting step to one person. The open count doesn’t tell us how many decisions happened elsewhere.",
       "section": "the-bottleneck-moved-to-people"
     }
   ],
