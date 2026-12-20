@@ -13,6 +13,9 @@ try {
     assert.equal(final.status,200)
     assert.equal(final.url,base+path+'/')
   }
+  const canonical = await fetch(base+'/archive')
+  assert.equal(canonical.status,200)
+  assert.equal(await canonical.text(),await (await fetch(base+'/archive.html')).text())
   for(const path of ['/motion/desk.js','/motion/valley.js','/alp/experiment.css','/alp/experiment.js','/alp/chat.js','/alp/chat.css','/alp/paint/sierra-800.webp','/assets/workstation.webp']){
     const res=await fetch(base+path)
     assert.equal(res.status,200,path)

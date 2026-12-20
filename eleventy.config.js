@@ -1,3 +1,4 @@
+import { articleSchema, profileSchema } from './lib/metadata.js'
 import { outputDir, preview, publishable } from './lib/publication.js'
 import sharp from 'sharp'
 import { globSync } from 'node:fs'
@@ -65,12 +66,8 @@ export default function(config) {
     const lead = $('p').first().remove()
     return { lead: $.html(lead), rest: $.html() }
   })
-  config.addFilter('articleSchema', (page,title,description,site) => JSON.stringify({
-    '@context':'https://schema.org', '@type':'BlogPosting',
-    headline:title, description, datePublished:page.date, url:site.url+page.url,
-    author:{'@type':'Person',name:site.author,url:site.url+'/whoami/'},
-    image:site.url+'/media/'+page.fileSlug+'.png'
-  }).replaceAll('<','\\u003c'))
+  config.addFilter('articleSchema', articleSchema)
+  config.addFilter('profileSchema', profileSchema)
   config.addFilter('postFor', (posts, slug) => posts.find(p => p.fileSlug === slug))
   config.addFilter('byYear', posts => Object.entries(Object.groupBy(posts,p => p.date.getUTCFullYear())).reverse())
   config.addFilter('more', (posts, page) => {

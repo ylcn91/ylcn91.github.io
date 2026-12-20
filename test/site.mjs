@@ -29,6 +29,19 @@ for (const file of html) {
     const cover = $('meta[property="og:image"]').attr('content')
     check(cover && existsSync('_site'+new URL(cover).pathname),url+' social image')
   }
+  check(!$('a[href="/archive.html"]').length,url+' use the canonical archive link')
+  if ($('article .prose').length) {
+    const schema = JSON.parse($('script[type="application/ld+json"]').text())
+    assert.equal(schema['@type'],'BlogPosting')
+    assert.equal(schema.mainEntityOfPage, $('link[rel=canonical]').attr('href'))
+    assert.equal(schema.url, $('meta[property="og:url"]').attr('content'))
+    assert.equal(schema.headline, $('h1').text())
+    assert.equal(schema.description, $('meta[name=description]').attr('content'))
+    assert.equal(schema.datePublished.slice(0,10), $('.lead time').attr('datetime'))
+    assert.equal(schema.author['@id'],base+'/whoami/#author')
+    for (const image of [schema.image].flat()) assert(existsSync('_site'+new URL(image).pathname),image)
+    assert.equal($('.lead a[href="/archive"]').text().trim(),'All writing')
+  }
   const ids = $('[id]').toArray().map(n=>n.attribs.id)
   check(ids.length===new Set(ids).size,url+' duplicate IDs')
   for(const n of $('a[href],img[src],script[src],link[href]').toArray()) {
@@ -70,6 +83,7 @@ for (const path of ['/index.html','/archive.html']){
   for(const el of $('.row').toArray())assert.match($(el).find('small').text(),/^\d+ min$/)
 }
 const profile=page('/whoami/index.html')
+assert.equal(JSON.parse(profile('script[type="application/ld+json"]').text()).mainEntity['@id'],base+'/whoami/#author')
 assert.equal(profile('.profile h1').length,1)
 assert.equal(profile('.chapter-nav a').length,5)
 assert.equal(page('/index.html')('.intro a[href="/alp/"]').length,0)

@@ -7,7 +7,7 @@ layout: base.njk
 <article>
   <div class="story-head{% if model %} illustrated{% endif %}">
   <header class="lead">
-    <a href="/archive.html" class="link">{{ icon('left',16) }} All writing</a>
+    <a href="/archive" class="link">{{ icon('left',16) }} All writing</a>
     <h1>{{ title | escape }}</h1>
     {% if description %}<p class="standfirst">{{ description | escape }}</p>{% endif %}
     <div class="meta"><time datetime="{{ page.date | iso }}">{{ page.date | prettyDate }}</time><i></i>{{ minutes }} min read<i></i><a href="/whoami/">{{ site.author }}</a></div>

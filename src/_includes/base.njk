@@ -18,9 +18,15 @@
 <meta property="og:description" content="{{ (description or site.description) | escape }}">
 <meta property="og:url" content="{{ site.url }}{{ route }}">
 <meta property="og:image" content="{{ site.url }}/media/{{ social }}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="{{ site.title | escape }}">
 {% if isPost %}
+<meta property="article:author" content="{{ site.url }}/whoami/">
 <meta property="article:published_time" content="{{ page.date | iso }}T00:00:00Z">
-<script type="application/ld+json">{{ page | articleSchema(title,description,site) | safe }}</script>
+<script type="application/ld+json">{{ page | articleSchema(title,description,site,models[page.fileSlug]) | safe }}</script>
+{% elif route == '/whoami/' %}
+<script type="application/ld+json">{{ site | profileSchema | safe }}</script>
 {% endif %}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg?v=91" type="image/svg+xml" sizes="any">
@@ -40,7 +46,7 @@
   <a href="/" class="brand">Yalçın <em>Doksanbir</em></a>
   <nav aria-label="Main">
     <a href="/" {% if route == '/' %}aria-current="page"{% endif %}>Writing</a>
-    <a href="/archive.html" {% if route == '/archive' %}aria-current="page"{% endif %}>Archive</a>
+    <a href="/archive" {% if route == '/archive' %}aria-current="page"{% endif %}>Archive</a>
     <a href="/whoami/" {% if route == '/whoami/' %}aria-current="page"{% endif %}>About</a>
     <a href="/alp/">Alp {{ icon('external',13) }}</a>
     <a class="feed" href="/feed.xml" title="Subscribe via Atom" aria-label="Subscribe via Atom">{{ icon('rss',19) }}</a>
