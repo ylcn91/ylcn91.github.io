@@ -1009,6 +1009,44 @@
       "section": "how-id-review-the-next-call"
     }
   ],
+  "the-economics-of-running-an-ai-native-engineering-team": [
+    {
+      "answer": "No. The guard asks the agent to check with the person who started the job. If the agent cannot receive a message during the run, Alp sends an inbox notice. Work can continue while the alert is unread.",
+      "evidence": "The work keeps running while the notice sits there.",
+      "prompt": "Does an Alp spending alert automatically stop a user-started run?",
+      "section": "who-is-watching-the-run"
+    },
+    {
+      "answer": "A consistent list price makes two ways of doing the same job comparable even with a flat subscription bill. The difference estimates model usage and does not establish a cash saving.",
+      "evidence": "at API list prices",
+      "prompt": "Why price AI agent runs per token if the team pays for subscriptions?",
+      "section": "what-the-dollar-sign-means"
+    },
+    {
+      "answer": "The lookup accounted for about 74% of the drop in the sum of median costs. Its reduction was $0.130 out of $0.176 across the five benchmark tasks. This is a workload-specific result.",
+      "evidence": "about 74% of that difference",
+      "prompt": "How much of the five-task model cost reduction came from the ticket lookup?",
+      "section": "what-the-dollar-sign-means"
+    },
+    {
+      "answer": "In Alp, a run evaluation appeared in ordinary usage and again in the scoring system. Counting it once under evaluation fixed the overlap. A second-opinion reviewer that used only the ordinary path still belonged in agent spend.",
+      "evidence": "counting that work twice in our spending reports",
+      "prompt": "How can a team accidentally double count the cost of an AI judge?",
+      "section": "the-cost-of-checking-the-work"
+    },
+    {
+      "answer": "The cohort calculation follows work whose first PR opened in a period and includes later costs. The flow calculation divides priced spend during the period by the number of PRs merged during it. They can count the same change in different weeks.",
+      "evidence": "number of pull requests merged that week",
+      "prompt": "What is the difference between cohort cost and spend per merged pull request?",
+      "section": "which-week-gets-the-bill"
+    },
+    {
+      "answer": "Look for work actually blocked by a usage limit, check what consumed the allowance, and examine build queues and repeated human corrections. More model capacity can leave a downstream queue untouched.",
+      "evidence": "what else was using the allowance at the time",
+      "prompt": "What should a CTO check before buying another AI coding subscription?",
+      "section": "paying-for-the-next-seat"
+    }
+  ],
   "the-great-flattening": [
     {
       "answer": "Those ratios illustrate the author’s argument. Gains vary by task, with lower and middle performers often seeing a larger improvement.",
@@ -1385,6 +1423,38 @@
       "section": "what-a-warning-was-worth"
     }
   ],
+  "what-happens-when-engineers-stop-writing-most-of-the-code": [
+    {
+      "answer": "Engineers still have to distinguish cases that look identical to the code. A repeated Jira event and a deliberate request for another test can carry the same commit, yet only the second needs another run.",
+      "evidence": "Both events can carry the same commit.",
+      "prompt": "What decisions are left for engineers when AI writes the implementation and the tests?",
+      "section": "a-decision-buried-in-a-lookup"
+    },
+    {
+      "answer": "A new deployment can still include an old library. Correcting the deployed package can change the behaviour under test even if the pull request stays at the same revision.",
+      "evidence": "The library inside it was older.",
+      "prompt": "Why would QA need to retest an unchanged commit?",
+      "section": "a-decision-buried-in-a-lookup"
+    },
+    {
+      "answer": "The first revision is eligible immediately. For later revisions the dispatcher waits for ten minutes without another change, unless a person forces a run. The timer is specific to each ticket.",
+      "evidence": "the ten-minute wait starts over at eight",
+      "prompt": "How does Alp avoid restarting QA on every push to a busy pull request?",
+      "section": "what-we-put-in-the-tests"
+    },
+    {
+      "answer": "Each dispatcher was counting only the jobs it had launched. Alp changed the capacity check to count queued and running work on the shared agent.",
+      "evidence": "Each counted the jobs it had started itself.",
+      "prompt": "Why can a shared QA agent be overloaded even if every dispatcher is under its limit?",
+      "section": "who-decides-what-the-software-should-do"
+    },
+    {
+      "answer": "Give them a failing ticket and control of the test clock and queue. Ask them to predict the next job before running the test, then trace the first discrepancy with a colleague.",
+      "evidence": "have them predict which job will start next",
+      "prompt": "How could a junior engineer learn to read code written by an agent?",
+      "section": "how-somebody-new-learns-this-job"
+    }
+  ],
   "what-happens-when-you-manage-20-ai-agents": [
     {
       "answer": "The test simulated worker completions in a workspace with two execution slots. A local HTTPS server supplied responses for the verifier, so the exercise tested scheduling and output checks.",
@@ -1433,6 +1503,38 @@
       "evidence": "A retry can have a row of its own.",
       "prompt": "Does the 78% completion figure for Alp’s shared workers measure successful user requests?",
       "section": "what-ran-in-a-week"
+    }
+  ],
+  "what-i-no-longer-hire-engineers-for": [
+    {
+      "answer": "An unanswered row records something the team still needs to resolve. The assistant tells staff when the source is missing an answer and sends the question to the spreadsheet owner instead of borrowing a neighbouring reply.",
+      "evidence": "We kept the unanswered questions.",
+      "prompt": "Why keep unanswered questions in a customer service knowledge base?",
+      "section": "the-work-i-can-specify-completely"
+    },
+    {
+      "answer": "The author puts more weight on discovering missing requirements than on knowing a particular marketplace on day one. Watching a support rep correct an old answer can reveal which version a link needs to open.",
+      "evidence": "watch them make a correction",
+      "prompt": "How much domain knowledge should a software engineer bring to a new job?",
+      "section": "how-much-domain-knowledge-i-expect"
+    },
+    {
+      "answer": "A row insertion can shift the meaning of a row-based ID. In this hypothetical case a previous answer may point to another question in the new file. Options include a link to a specific version or a permanent question ID.",
+      "evidence": "Our source IDs include the row number.",
+      "prompt": "How could a spreadsheet import pass its count check but break existing citations?",
+      "section": "how-much-domain-knowledge-i-expect"
+    },
+    {
+      "answer": "Trace two requests through a proposed tool budget. Check where the counter resets and whether opening another connection bypasses the limit or one user consumes another’s allowance.",
+      "evidence": "I want to see where it gets reset.",
+      "prompt": "How would you evaluate code reading in an interview that allows AI?",
+      "section": "i-still-want-to-see-them-read-code"
+    },
+    {
+      "answer": "The proposed assignment is to own a spreadsheet update, review the diff with a senior engineer and check the result with support staff. Keeping the same person on a later update lets them see the consequences of an earlier design choice.",
+      "evidence": "pick one answer that changed",
+      "prompt": "What kind of starter project would you give a junior developer who has a coding agent?",
+      "section": "the-junior-position"
     }
   ],
   "why-i-decided-to-build-alp": [
