@@ -64,3 +64,17 @@ The build creates identical Markdown directories at `/llms.txt` and `/llms.md`, 
 `src/_data/questions.json` pairs a reader's question with a short answer, keyed by the article slug. The section must be an existing level-two heading ID in that article. Use a unique section ID for each entry. The server-rendered `/questions/` page links directly to the evidence. Only posts present in that build contribute answers. Include sample size, conditions and observed limits in the answer itself. Label proposals and synthetic experiments explicitly.
 
 For a manual check after publishing, ask the questions without suggesting the site. Compare the returned answer and source, including the section, with the entries in `/articles.json`. Record the product, date, citation and any missing limitation separately from search impressions. The local checks verify the available answers and links, not rankings or third-party citations.
+
+## WebMCP
+
+The blog registers three read-only tools when a supported WebMCP interface is present. Registration loads no index or article. Queries are matched locally against the generated article index. Reading a post fetches only a known article's Markdown on the same origin. This site does not run a remote MCP service.
+
+| Tool | Example arguments | Result |
+| --- | --- | --- |
+| `search_posts` | `{"query":"gallery"}` | Up to five articles with slugs, canonical URLs and section IDs |
+| `find_answers` | `{"query":"What happened to the QA queue after an agent started moving tickets?"}` | Up to three related questions with editorial answers and sources |
+| `read_post` | `{"slug":"three-agents-on-one-devbox","section":"what-the-board-says"}` | Markdown from the named section. Omit the section for the full article |
+
+For a browser check, serve the site on localhost and use a WebMCP-capable browser with the [Chrome testing feature](https://developer.chrome.com/docs/ai/webmcp) enabled. See [Chrome's imperative API](https://developer.chrome.com/docs/ai/webmcp/imperative-api) and the [community draft](https://github.com/webmachinelearning/webmcp) for the two registration formats. Browsers without either can follow the normal HTML and Markdown links. No origin trial token is included.
+
+Try asking an agent on the site “Did the gallery actually open faster?” It should identify the placeholder, give both times under the same conditions, and link to the original section. For the QA queue example, the answer should distinguish median time in Test from engineering hours saved.
