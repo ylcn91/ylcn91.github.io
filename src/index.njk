@@ -24,12 +24,12 @@ if(desk.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-powe
   <div>
     {% for pick in picks %}
       {% set p = collections.writing | postFor(pick.slug) %}
-      <a href="{{ p.url }}">
+      {% if p %}<a href="{{ p.url }}">
         {% set art = models[p.page.fileSlug] %}
         {% if art %}<img src="/assets/thumbs/{{ art[0] }}.webp" alt="" width="280" height="200">{% endif %}
         <div><h3>{{ p.data.title }}</h3><p>{{ pick.text }}</p></div>
 
-      </a>
+      </a>{% endif %}
     {% endfor %}
   </div>
 </section>

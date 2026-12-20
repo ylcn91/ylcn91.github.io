@@ -6,10 +6,12 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "eleventy --serve",
+    "dev": "BLOG_PREVIEW=1 eleventy --serve",
     "start": "npm run build && npm run preview",
-    "build": "eleventy",
-    "test": "npm run build && node test/site.mjs && node test/lab.mjs && node test/preview.mjs",
+    "build": "node lib/clean.js && eleventy",
+    "build:drafts": "BLOG_PREVIEW=1 npm run build",
+    "preview:drafts": "BLOG_PREVIEW=1 node lib/preview.js",
+    "test": "npm run build && node test/publication.mjs && node test/site.mjs && node test/lab.mjs && node test/preview.mjs",
     "preview": "node lib/preview.js"
   },
   "devDependencies": {

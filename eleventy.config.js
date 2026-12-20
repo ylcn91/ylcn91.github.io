@@ -1,3 +1,4 @@
+import { outputDir, preview, publishable } from './lib/publication.js'
 import sharp from 'sharp'
 import { globSync } from 'node:fs'
 import { compileScenes } from './lib/scenes.js'
@@ -47,6 +48,11 @@ function headings(content) {
 const dates = new Intl.DateTimeFormat('en-GB', { day:'2-digit', month:'short', year:'numeric', timeZone:'UTC' })
 export default function(config) {
   config.setLibrary('md', markdown)
+  config.addGlobalData('draftPreview', preview)
+  const now = new Date()
+  config.addPreprocessor('publication', 'md', data => {
+    if (!preview && data.layout === 'post' && !publishable(data, now)) return false
+  })
   config.addLayoutAlias('post','article.njk')
   config.addCollection('writing', c => c.getFilteredByGlob('src/posts/*.md').reverse())
   config.addFilter('prettyDate', date => dates.format(date))
@@ -112,5 +118,5 @@ export default function(config) {
   config.on('eleventy.after',compileScenes)
   config.on('eleventy.after',makeAssets)
   config.on('eleventy.after',paintings)
-  return {dir:{input:'src',output:'_site'},markdownTemplateEngine:false,templateFormats:['md','njk']}
+  return {dir:{input:'src',output:outputDir},markdownTemplateEngine:false,templateFormats:['md','njk']}
 }

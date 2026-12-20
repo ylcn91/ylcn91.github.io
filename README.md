@@ -7,7 +7,7 @@ Personal site of Yalçın Doksanbir. Built with Eleventy, Markdown and local web
 Use Node 24 and run `npm ci` after cloning.
 
 - `npm start` builds the site and starts the local preview at http://127.0.0.1:8174/.
-- `npm run dev` starts Eleventy with automatic rebuilds.
+- `npm run dev` previews all posts with automatic rebuilds. For a static preview including drafts, use `npm run build:drafts` and `npm run preview:drafts`. Both preview modes use `.cache/preview/` and mark pages `noindex`.
 - `npm test` builds the site and checks internal links, legacy fragments, metadata, the archive, sitemap and Atom feed.
 - `npm run preview` serves the latest build on [127.0.0.1:8174](http://127.0.0.1:8174). Rebuild after editing if you use this static preview.
 
@@ -23,6 +23,8 @@ description: "A short standalone introduction to the essay."
 tags: [engineering]
 ---
 ```
+
+Set `draft: true` while reviewing. Remove it and confirm the date when ready. Production builds exclude drafts and posts dated after the build time (UTC). Changing a date alone never publishes a draft. A release still requires a manual build and deployment. The output directory is regenerated on each full build. Preview files and the Markdown source remain readable to anyone with access to them, including readers of a public Git repository.
 
 Use level-two headings for sections. The filename supplies the publication date and the permanent address `/my-title.html`. The archive, section index, reading time, share images and feed are generated. Keep published slugs stable. Put illustrations under `src/assets/images` and use paths beginning with `/assets/images/`. The home selection is in `src/_data/picks.json`.
 

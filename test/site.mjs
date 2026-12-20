@@ -146,7 +146,21 @@ for(const [slug,names] of Object.entries(illustrations)){
     assert.ok(figure.find('figcaption').text().length>24)
   }
 }
-const expected = readdirSync('src/posts').filter(n=>n.endsWith('.md')).length
+const posts = readdirSync('src/posts').filter(n=>n.endsWith('.md'))
+const today = new Date().toISOString().slice(0,10)
+const expected = posts.filter(name=>{
+  const front = readFileSync('src/posts/'+name,'utf8').split('---')[1]
+  const date = front.match(/^date: (\d{4}-\d{2}-\d{2})/m)?.[1] ?? name.slice(0,10)
+  const visible = !/^draft: true$/m.test(front) && date <= today
+  const slug = name.slice(11,-3)
+  assert.equal(existsSync('_site/'+slug+'.html'),visible,slug+' publication')
+  assert.equal(existsSync('_site/media/'+slug+'.png'),visible,slug+' card')
+  for(const file of ['/archive.html','/feed.xml','/sitemap.xml']){
+    assert.equal(read(file).includes('/'+slug+'.html'),visible,slug+' in '+file)
+  }
+  if(!visible) assert(!read('/index.html').includes('/'+slug+'.html'),slug+' on front page')
+  return visible
+}).length
 const xml = name => load(read(name),{xmlMode:true})
 const feed = xml('/feed.xml')
 const sitemap = xml('/sitemap.xml')
