@@ -61,7 +61,9 @@ The build creates identical Markdown directories at `/llms.txt` and `/llms.md`, 
 
 ## Engineering questions
 
-`src/_data/questions.json` pairs a reader's question with a short answer, keyed by the article slug. The section must be an existing level-two heading ID in that article. Use a unique section ID for each entry. The server-rendered `/questions/` page links directly to the evidence. Only posts present in that build contribute answers. Include sample size, conditions and observed limits in the answer itself. Label proposals and synthetic experiments explicitly.
+The blog answers reader questions in the articles themselves. It has no separate public question page. `src/_data/questions.json` contains sample English queries, short editorial answers and source anchors. Each test fixture includes a short verbatim excerpt from the corresponding section in the generated Markdown. This checks source drift, not the truth of every claim.
+
+The prompt, answer and section ID for each visible article are **public** in `/articles.json` and available through WebMCP. The evidence fixture stays out of the JSON export. Multiple distinct questions can cite one section. Include sample size, conditions and observed limits in the answer. Label proposals and synthetic experiments explicitly.
 
 For a manual check after publishing, ask the questions without suggesting the site. Compare the returned answer and source, including the section, with the entries in `/articles.json`. Record the product, date, citation and any missing limitation separately from search impressions. The local checks verify the available answers and links, not rankings or third-party citations.
 

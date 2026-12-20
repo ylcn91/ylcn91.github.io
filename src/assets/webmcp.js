@@ -2,7 +2,7 @@
 // Neither the query nor a caller-supplied URL is ever sent to a server.
 const words = text => (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
   .map(word=>word.length>4 && !word.endsWith('ss') ? word.replace(/s$/,'') : word)
-const stop = new Set('a an and are as at by can do did does for from how i in is it of on or the to was were what when where which who why with you your they that this have has their there my'.split(' '))
+const stop = new Set('a an and are as at by can do did does for from how i in is it of on or the to was were what when where which who why with you your they that this have has their there my across about into after before through'.split(' '))
 
 function rank(query, items, describe, minMatches=1) {
   if (typeof query !== 'string' || query.length>240) throw new Error('Expected a query of up to 240 characters.')
@@ -18,9 +18,11 @@ function rank(query, items, describe, minMatches=1) {
     const count=docs.filter(d=>d.head.has(w)||d.rest.has(w)).length
     return Math.log((1+docs.length)/(1+count))+1
   })
+  // Reject vague overlaps such as two common words in a long question.
+  const required=minMatches===1 ? 1 : Math.min(terms.length,Math.max(minMatches,Math.ceil(terms.length*0.5)))
   return docs.map(({item,head,rest})=>{
     const hits=terms.filter(w=>head.has(w)||rest.has(w))
-    if(hits.length<Math.min(terms.length,minMatches))return {score:0,item}
+    if(hits.length<required)return {score:0,item}
     const score=terms.reduce((sum,w,i)=>sum+weights[i]*(head.has(w)?2:rest.has(w)?1:0),0)
     return {score,item}
   }).filter(hit=>hit.score>0).sort((a,b)=>b.score-a.score).map(hit=>hit.item)

@@ -180,7 +180,7 @@ const feed = xml('/feed.xml')
 const sitemap = xml('/sitemap.xml')
 assert.equal(feed('entry').length,expected)
 assert.equal(page('/archive.html')('.row').length,expected)
-assert.equal(sitemap('loc').length,expected+5)
+assert.equal(sitemap('loc').length,expected+4)
 for (const node of sitemap('loc').toArray()){
   const path = new URL(sitemap(node).text()).pathname
   check(existsSync('_site'+resolve(path)),path+' sitemap')

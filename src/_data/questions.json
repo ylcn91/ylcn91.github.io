@@ -1,97 +1,1502 @@
 {
-  "why-i-decided-to-build-alp": [
+  "1-person-unicorn-playbook": [
     {
-      "prompt": "Why did Emlakjet build Alp when it already had seven agents?",
-      "answer": "By September 20, seven agents were working in Buzz. To explain a delay, I still had to match a conversation to a review and a test report. I wanted the request, the decision and the work that followed in one thread.",
-      "section": "why-seven-agents-needed-a-shared-record"
+      "answer": "The experiments tested different work. Developers finished one controlled Copilot task 55.8% faster, while METR’s 2025 trial found experienced developers took 19% longer in their own repositories.",
+      "evidence": "experienced open-source developers working in their own repos",
+      "prompt": "Why did Copilot look faster in one experiment while AI slowed down experienced open-source developers in another?",
+      "section": "2-the-ai-stack-for-solo-builders"
     },
     {
-      "prompt": "How much of a frontend can one changed file affect?",
-      "answer": "In 32 single-file plans matched to review reports, our dependency graph reached at least 100 routes in eight cases and as many as 145 in one. Those were candidates for testing. A route appearing in the graph says nothing about whether it failed.",
-      "section": "how-one-changed-file-reached-145-routes"
+      "answer": "A micro-SaaS product tackles a narrow problem for a niche market with a limited feature set. It can have a small team behind it or a single founder.",
+      "evidence": "a narrow problem with fewer features and often built by one person or a very small team",
+      "prompt": "What makes a product micro-SaaS if a small team builds it together?",
+      "section": "4-the-micro-saas-explosion"
+    },
+    {
+      "answer": "He put the idea in a public Google spreadsheet first. The project later reached the top spot on Product Hunt and Hacker News.",
+      "evidence": "he validated Nomad List with a public Google spreadsheet",
+      "prompt": "How did Pieter Levels test demand for Nomad List before building the website?",
+      "section": "5-distribution-is-the-real-bottleneck"
+    },
+    {
+      "answer": "The author recommends working knowledge of product, design, copywriting and distribution alongside coding, with particular depth in at least one of the five.",
+      "evidence": "product, code, design taste, copy, and distribution",
+      "prompt": "Which skills beyond coding does the playbook recommend for a solo technical founder?",
+      "section": "6-the-technical-solo-founder-advantage"
+    },
+    {
+      "answer": "Solo founders hired sooner. The median time from incorporation was 399 days for solo founders and 480 days for startups with multiple founders.",
+      "evidence": "a median of 399 days from incorporation to first hire versus 480 days",
+      "prompt": "Did solo founders wait longer to hire their first employee in Carta’s 2025 report?",
+      "section": "7-when-solo-breaks"
+    },
+    {
+      "answer": "Carta reported a 14.7% share of the cash raised in those rounds. Solo-led companies represented 30% of the startups founded that year.",
+      "evidence": "received only 14.7% of cash raised in priced equity rounds",
+      "prompt": "How much of the money raised in priced equity rounds went to solo-led startups in 2024?",
+      "section": "8-the-venture-capital-disconnect"
+    },
+    {
+      "answer": "Show a failed experiment, a change in positioning or the reasoning behind a decision. A screenshot with context can explain how a free tool brought users to your main product.",
+      "evidence": "Share decisions, numbers, failed experiments, launch prep, positioning changes",
+      "prompt": "What can I share when building in public if I have no new feature to announce?",
+      "section": "9-building-in-public-as-a-growth-strategy"
+    },
+    {
+      "answer": "Look for a recurring annoyance or expensive manual task that users can describe in one sentence. Check whether a buyer already spends money to avoid it, then test demand with a waitlist or a manual service.",
+      "evidence": "the buyer already spends money to avoid it",
+      "prompt": "How do I decide whether a niche problem is worth testing as a paid product?",
+      "section": "10-the-playbook-from-zero-to-solo-unicorn"
     }
   ],
-  "how-ai-changed-my-job-as-a-cto": [
+  "ai-coding-news-radar": [
     {
-      "prompt": "How did coding agents change your day as a CTO?",
-      "answer": "I spend less time opening previews and reading individual diffs. I can now run follow-up comparisons on my own before asking an engineer to interrupt their work. I end up investigating more issues.",
-      "section": "what-i-did-with-the-time"
+      "answer": "In the December 2025 test of the v9 to v12 upgrade, the review-mode branch passed the tests. The other branch hit a lint failure. This was one Node project.",
+      "evidence": "review-mode branch passed tests",
+      "prompt": "How did the two Codex branches compare on the Stripe SDK migration?",
+      "section": "6-hands-on-experiments-my-runs-this-weekend"
     },
     {
-      "prompt": "Who should decide whether to delay analytics tags for a faster page?",
-      "answer": "Delaying vendor tags improved our PageSpeed score by six to ten points in tests. Marketing and the tag manager owner still needed to weigh the risk to early clicks. The test measured speed, and we had no evidence that a click had actually been lost.",
-      "section": "who-uses-the-click-data"
+      "answer": "In the December 2025 checkout exercise, Claude Code finished with passing tests in seven minutes. The Codex review branch took nine. Its parallel branch broke snapshots.",
+      "evidence": "review branch solved it in 9m",
+      "prompt": "How long did the VAT feature flag exercise take with Claude Code and Codex?",
+      "section": "6-hands-on-experiments-my-runs-this-weekend"
+    },
+    {
+      "answer": "In the small VAT exercise, Gemini produced a design note and part of a Jest test. A developer still had to wire it into the checkout service.",
+      "evidence": "partial Jest test; needed manual wiring",
+      "prompt": "What was still missing from Gemini's checkout feature flag solution?",
+      "section": "6-hands-on-experiments-my-runs-this-weekend"
+    },
+    {
+      "answer": "The experiment targeted v2 pricing. Claude Code planned three commits and touched 14 files in an 18-module service. The first test run passed.",
+      "evidence": "3-commit plan, 14 files touched",
+      "prompt": "What did the billing adapter refactor change in the legacy Spring project?",
+      "section": "6-hands-on-experiments-my-runs-this-weekend"
+    },
+    {
+      "answer": "The generated Apps Script ran, but its permission scopes needed an adjustment. The author reported six minutes for the task against about 25 minutes manually.",
+      "evidence": "needed one tweak to auth scopes",
+      "prompt": "Did the spreadsheet automation experiment work on the first try?",
+      "section": "6-hands-on-experiments-my-runs-this-weekend"
+    },
+    {
+      "answer": "The sample prompt asks for a cost and elapsed-time estimate before coding. If the estimate exceeds three dollars or three minutes, the agent should propose a smaller approach. Those are example thresholds.",
+      "evidence": "estimate token cost and wall-clock time",
+      "prompt": "How can I put a time and token budget in an AI coding prompt?",
+      "section": "9-prompt-pack-copy-paste-ready"
+    },
+    {
+      "answer": "After an agent added 40 lines, the author put the Makefile on the do-not-touch list in CLAUDE.md.",
+      "evidence": "added 40 lines. Fix: freeze",
+      "prompt": "How did the author prevent an unrelated Makefile rewrite?",
+      "section": "10-failure-log--lessons"
+    },
+    {
+      "answer": "It asked for a three-step plan, a change touching fewer than 20 files, a Gradle test run and a fix followed by another test run if anything failed.",
+      "evidence": "Keep changes under 20 files.",
+      "prompt": "What constraints did the PricingV2 refactoring prompt include?",
+      "section": "9-prompt-pack-copy-paste-ready"
     }
   ],
-  "testing-cookie-consent-across-subdomains": [
+  "algorithm-pokemon": [
     {
-      "prompt": "How did a QA agent approve cookie consent without testing it?",
-      "answer": "The report marked the requirement satisfied even though the agent had made no choice in the banner. The browser harness blocked the consent integration during layout checks. We added an exception and changed the validator to reject a PASS with a required check left unmeasured.",
-      "section": "why-the-automated-check-missed-it"
+      "answer": "In the article’s account, automated checks measure correctness, runtime and computational cost. Those results guide which programs are selected and varied in the next round.",
+      "evidence": "runtime efficiency, computational cost",
+      "prompt": "What does AlphaEvolve measure when it evaluates candidate programs?",
+      "section": "3-training-montage-how-each-agent-grinds-xp"
     },
     {
-      "prompt": "How do you test cookie consent across subdomains without a false pass?",
-      "answer": "Choose a value that differs from the second site's default. Visit the second subdomain in the same session and in a fresh session. Only the first should show the changed value. This is a proposed control for a false pass.",
-      "section": "how-to-test-whether-a-cookie-preference-carried-over"
-    }
-  ],
-  "we-turned-off-a-17-minute-pr-check": [
-    {
-      "prompt": "Did removing a slow pull request check save 17.5 minutes of engineering time?",
-      "answer": "Mean time in the gate fell from 24.9 minutes across 45 runs to 7.4 across five. The pull requests and load differed. We didn’t measure how much time engineers got back.",
-      "section": "how-long-our-pull-request-checks-took"
+      "answer": "The AlphaEvolve example assigns Gemini Flash to generating a broad pool of candidate programs. Gemini Pro then examines promising ideas in more detail.",
+      "evidence": "Gemini Flash generating a vast and diverse pool",
+      "prompt": "Why use both a fast model and a stronger evaluator in an evolutionary coding loop?",
+      "section": "3-training-montage-how-each-agent-grinds-xp"
     },
     {
-      "prompt": "If a CI check only produces warnings, how do you know whether it helps?",
-      "answer": "Look for a later revision that fixes what the warning flagged. Our check issued 58 advisories in 58 runs, but the record didn’t tell us which warnings developers acted on. Zero blocks alone can’t settle that question.",
-      "section": "what-a-warning-was-worth"
+      "answer": "A single model alternates between proposing tasks and solving them. The proposer uses earlier self-generated examples to shape later tasks.",
+      "evidence": "The same unified model, now switching to its solver role",
+      "prompt": "Who creates the reasoning problems in Absolute Zero Reasoner self-play?",
+      "section": "3-training-montage-how-each-agent-grinds-xp"
+    },
+    {
+      "answer": "The executor first checks whether a proposed task is valid. After the solver answers, the executor evaluates the solution and supplies a reward.",
+      "evidence": "Before tasks reach the solver",
+      "prompt": "Why does Absolute Zero Reasoner run code twice in a self-play cycle?",
+      "section": "3-training-montage-how-each-agent-grinds-xp"
+    },
+    {
+      "answer": "In the Codex example, isolated workspaces let different approaches run at the same time without changing each other's working files. The results can be compared afterwards.",
+      "evidence": "Multiple parallel sandboxes",
+      "prompt": "What is the advantage of giving parallel coding attempts separate sandboxes?",
+      "section": "3-training-montage-how-each-agent-grinds-xp"
+    },
+    {
+      "answer": "The Claude Code example uses a small edit, a test run and a focused commit before the next edit. A repeated sequence can be captured in a custom slash command.",
+      "evidence": "Claude Code's Incremental Commit Rhythm",
+      "prompt": "What editing rhythm does the article recommend for legacy code cleanup?",
+      "section": "3-training-montage-how-each-agent-grinds-xp"
+    },
+    {
+      "answer": "It cited 63.8% on SWE-Bench Verified for Gemini 2.5 Pro with a custom agent setup. That number belongs to that particular configuration and benchmark.",
+      "evidence": "63.8% on SWE-Bench Verified",
+      "prompt": "Which SWE-Bench result did the May 2025 agent comparison cite?",
+      "section": "4-gym-battles-benchmarks--real-world-quests"
+    },
+    {
+      "answer": "The example concerned 4 by 4 complex-valued matrices. The article reports an algorithm using 48 scalar multiplications for that specific case.",
+      "evidence": "4x4 complex-valued matrices using 48 scalar multiplications",
+      "prompt": "What was the size of the matrix multiplication problem in the AlphaEvolve example?",
+      "section": "4-gym-battles-benchmarks--real-world-quests"
     }
   ],
   "an-interview-that-starts-with-a-passing-test": [
     {
-      "prompt": "What debugging exercise would you use in an interview with an AI coding assistant?",
       "answer": "In this proposed interview, the candidate gets a fictional shortlist app and a passing test. Removing an apartment appears to work until the page reloads. The task is to reproduce the complaint and distinguish a delayed reply from a delayed write.",
+      "evidence": "Delay the save request and the service stores the apartment after processing the removal.",
+      "prompt": "What debugging exercise would you use in an interview with an AI coding assistant?",
       "section": "a-late-reply-and-a-late-write"
     },
     {
-      "prompt": "Why can a regression test hang after a correct fix for out-of-order writes?",
       "answer": "The test waits for the remove before releasing a paused save. With serialized writes, the remove waits for the save. Let the ready work run, release the save and drain the queue before checking both the UI and the stored value.",
+      "evidence": "My test waits for the remove before releasing the save.",
+      "prompt": "Why can a regression test hang after a correct fix for out-of-order writes?",
       "section": "a-test-that-can-break-a-good-fix"
     }
   ],
-  "the-agent-said-done-what-did-we-verify": [
+  "auto-mation": [
     {
-      "prompt": "Can a coding agent report its work accurately and still fail to complete the authorised task?",
-      "answer": "In a controlled SQLite example, a report can correctly list writes to staging and demo even though the request allowed staging only. The verifier needs both the recorded effects and the permitted destinations. The experiment used generated writes.",
-      "section": "two-rows-in-sqlite"
+      "answer": "One automation generated roughly four fifths of the scheduled entries from December 1 to 14. About 96% of its entries were skipped under limits on unattended runs. Excluding that automation brought the skip rate below 2%, but the reason code didn’t identify which limit applied.",
+      "evidence": "One automation accounted for roughly four fifths of all the scheduled entries.",
+      "prompt": "What drove Alp’s 77% skip rate for scheduled automations in early December?",
+      "section": "one-very-busy-clock"
+    },
+    {
+      "answer": "The completion calculation counted only scheduled runs marked completed or failed. Skipped entries never entered that denominator, and even a completed run could have finished too late to help.",
+      "evidence": "scheduled rows that ended in either completion or failure",
+      "prompt": "How can Alp report 98% completion in the same period that it skipped most of its scheduled runs?",
+      "section": "one-very-busy-clock"
+    },
+    {
+      "answer": "Use a reliable merge event if the repository offers one. Alp can also poll with a script that skips the model call. Save the model for judging whether a new commit addresses a review comment.",
+      "evidence": "Alp has a script mode that can run it without calling a model.",
+      "prompt": "Do I need an LLM call every 15 minutes to watch a pull request for a merge?",
+      "section": "the-most-expensive-word-in-my-request"
+    },
+    {
+      "answer": "Keep the last verified PR state and its timestamp. Record the failed observation separately so that a second reading of “open” doesn’t look like a state change.",
+      "evidence": "The thing that recovered was your connection.",
+      "prompt": "How do I avoid a false PR update when a polling job recovers from a network outage?",
+      "section": "what-happens-at-915"
+    },
+    {
+      "answer": "The parser checks that a verified observation includes a value. It can’t confirm the merge itself, so check the commit with the repository before taking an irreversible release action.",
+      "evidence": "It can't go out to the repository and prove a merge happened.",
+      "prompt": "Can a release job rely on an Alp watch that marks a pull request as merged?",
+      "section": "what-happens-at-915"
+    },
+    {
+      "answer": "The Teams path suppresses repeated reports of the same skip reason until a run finishes or fails. A previous run still in progress doesn’t warrant a card, and a completed check can also stay silent if the value hasn’t changed.",
+      "evidence": "a repeat of the same skip reason stays quiet until a run completes or fails.",
+      "prompt": "Why doesn’t Alp post a Teams card every time a scheduled job gets skipped?",
+      "section": "two-perfectly-good-reasons-for-silence"
+    },
+    {
+      "answer": "It considers only the latest due slot and drops it by default if it’s more than five minutes late. In the 11:12 example, a one-hour catch-up window would run the 11:00 report once and skip the earlier two.",
+      "evidence": "For a schedule more than five minutes late the default is to drop it.",
+      "prompt": "If Alp misses three hourly reports during downtime, which ones does it run when it recovers?",
+      "section": "while-you-were-away"
+    },
+    {
+      "answer": "The server checks whether the goal assigned to that run still applies before it pauses the watch. The article demonstrates this in a server test. No scheduled run in the measured fortnight had a saved stop condition.",
+      "evidence": "Before pausing the watch the server checks that the goal still applies.",
+      "prompt": "What stops an old worker from switching off an Alp watch after I change its goal?",
+      "section": "the-last-run-gets-a-vote"
+    }
+  ],
+  "autonomous-harness-taming-ai-agents-with-tdd": [
+    {
+      "answer": "The orchestrator runs the new tests before implementation. A feature can move into implementation only after its tests fail.",
+      "evidence": "Tests MUST fail before implementation is allowed.",
+      "prompt": "How does the Autonomous Harness enforce test-driven development?",
+      "section": "the-solution-test-driven-development-as-a-hard-constraint"
+    },
+    {
+      "answer": "The planning agent turns a Markdown brief or prompt into feature_list.json. Each entry describes an atomic feature and the work it depends on.",
+      "evidence": "atomic features with dependencies",
+      "prompt": "What comes out of the initialization phase of the TDD harness?",
+      "section": "phase-0-initialize-the-grand-design"
+    },
+    {
+      "answer": "The architect can write to test paths such as tests/**/* and files matching *.test.* or *.spec.*. The implementation belongs to a later phase.",
+      "evidence": "Test patterns only",
+      "prompt": "Which files can the architect edit when it writes tests?",
+      "section": "phase-1-architect-opus-writes-the-tests"
+    },
+    {
+      "answer": "The harness marks the feature as failed and records a TDD violation. Implementation stays blocked until someone intervenes or the harness retries with different tests.",
+      "evidence": "The agent cannot proceed to implementation",
+      "prompt": "What happens if a new test passes during the red phase?",
+      "section": "phase-2-red-check-the-moment-of-truth"
+    },
+    {
+      "answer": "In the implementation phase the harness makes the test files read-only. The agent has to change the implementation to satisfy the existing tests.",
+      "evidence": "During implementation, tests are read-only",
+      "prompt": "How do you stop a coding agent from weakening a test to pass it?",
+      "section": "phase-3-implement-sonnet-does-the-heavy-lifting"
+    },
+    {
+      "answer": "The harness reruns unit tests, checks defined API endpoints and browser flows, compares changed files with the permitted scope, then requests an Opus review. Verification requires all five layers to pass.",
+      "evidence": "unit tests, API, browser, scope, and Opus review",
+      "prompt": "What are the five verification layers after an AI coding agent gets green tests?",
+      "section": "phase-5-verify-five-layers-of-trust-issues"
+    },
+    {
+      "answer": "The state manager keeps features, their current status and error history in feature_list.json. A later run can read the file to recover the state.",
+      "evidence": "The harness maintains all state in a single",
+      "prompt": "Where does the harness store a feature's status and errors between runs?",
+      "section": "state-management-feature-list-as-source-of-truth"
+    },
+    {
+      "answer": "Long conversations led to features getting mixed up, repeated mistakes and a full context window. The harness pays for a fresh SDK client on each invocation.",
+      "evidence": "Fresh context for every feature, every phase.",
+      "prompt": "Why start a fresh agent session for each feature and phase?",
+      "section": "lessons-learned-what-the-harness-taught-me"
+    }
+  ],
+  "beliefs-with-receipts": [
+    {
+      "answer": "In one case CI never ran Jest. In another, unit tests covered only the paths the fix touched, so type checks, lint and the tests all passed while the original problem remained.",
+      "evidence": "The QA agent noticed that CI did not run Jest at all",
+      "prompt": "How could a green CI check miss a broken fix in Emlakjet’s QA work?",
+      "section": "tests-become-the-contract"
+    },
+    {
+      "answer": "Both used a field that included paid ad clicks in organic traffic. The agent’s method note exposed the shared assumption.",
+      "evidence": "We had both read the same field, and it counts paid ad clicks as organic.",
+      "prompt": "Why did a human and a marketing agent agree on the wrong organic traffic figure?",
+      "section": "most-bugs-will-be-we-asked-for-the-wrong-thing-bugs"
+    },
+    {
+      "answer": "In three weeks 38 people used the agent and their conversations generated 21 tasks. Seven of those tasks had reached a pull request at the time of the article. Most requests were questions that never became tasks.",
+      "evidence": "21 tasks were opened from those conversations and 7 have reached a pull request so far.",
+      "prompt": "How much of the work coming through Emlakjet’s Teams agent turned into pull requests?",
+      "section": "the-chat-is-the-new-front-door-and-most-of-the-people-coming-through-it-dont-write-code"
+    },
+    {
+      "answer": "A person approved the plan and merged the result. The agent opened the task and posted the plan, and the server read commit identifiers from worker reports to move work through Jira.",
+      "evidence": "approves the plan and merges the result.",
+      "prompt": "Which steps still needed human decisions in Emlakjet’s chat-to-PR workflow?",
+      "section": "nobody-should-work-as-a-meat-proxy"
+    },
+    {
+      "answer": "The prompt asked the agent to stop after ten searches, yet one answer took 193 tool calls. The team moved enforcement into a proxy that can refuse further calls.",
+      "evidence": "The limit now lives in a small proxy, and the proxy says no.",
+      "prompt": "How did Emlakjet enforce a search limit after a customer-service agent ignored its prompt?",
+      "section": "the-hard-part-is-permissions-and-data-not-code"
+    },
+    {
+      "answer": "The filter drawer showed empty rows on the phone even though the headless checks passed.",
+      "evidence": "the empty rows that four headless runs had passed",
+      "prompt": "What did a real phone reveal about Emlakjet’s filter drawer that four headless runs missed?",
+      "section": "taste-stays-human-and-it-is-the-1"
+    },
+    {
+      "answer": "One person merged every PR, decided which changes belonged in each release and tested on a phone. All nine releases were for pre-production.",
+      "evidence": "In four days, one person and an agent produced nine pre-production releases.",
+      "prompt": "Which parts of Emlakjet’s four-day, nine-release experiment still required a person?",
+      "section": "big-teams-become-small-teams-with-agents"
+    },
+    {
+      "answer": "In the October 31 count, 129 runs longer than 300 turns consumed 35% of the strongest model’s tokens. The author split the work and passed context between jobs in writing.",
+      "evidence": "129 runs that went past 300 turns had used 35% of the tokens spent on the strongest model.",
+      "prompt": "How much of Emlakjet’s strongest model usage went to agent runs longer than 300 turns?",
+      "section": "route-work-by-judgment-and-keep-jobs-short"
+    }
+  ],
+  "both-facts-were-true-never-at-the-same-time": [
+    {
+      "answer": "Read file A, let a writer replace it with B and publish a new report, then read the report. The reader has paired A with a report that only existed after A was gone.",
+      "evidence": "The two highlighted intervals never overlap.",
+      "prompt": "How can a Git checkout and a database report both be accurate but describe a release that never existed?",
+      "section": "three-photographs"
+    },
+    {
+      "answer": "Another connection wrote the update. The reader had finished each read in autocommit mode and could see the new row, but its own connection had made no writes.",
+      "evidence": "The reader could see the new value. Its change counter was still zero.",
+      "prompt": "Why did SQLite’s total_changes stay at zero after the reader saw an updated report?",
+      "section": "a-very-quiet-connection"
+    },
+    {
+      "answer": "Across ten constructed cases, the specific reads got seven decisions right versus five for the broad checks. They still accepted two invalid results and left one case unresolved. The exercise didn’t measure latency.",
+      "evidence": "| Correct | 5 | 7 |",
+      "prompt": "How well did checking the actual file and database row work compared with checking HEAD and a change counter?",
+      "section": "ten-cases-and-two-observations-apiece"
+    },
+    {
+      "answer": "The monitored connection had already changed the report. During the two reads, a writer changed the file and restored the report, so the reader reconstructed a previously valid pair that never coexisted during that check.",
+      "evidence": "They were never together during the check that was supposed to renew my confidence in them.",
+      "prompt": "When did a change counter catch a problem that comparing the file and report missed?",
+      "section": "i-like-the-cases-where-the-worse-rule-wins"
+    },
+    {
+      "answer": "A change from A to B and back to A leaves the same final hash. To detect that sequence, keep a write history or advance a version on every write, including restorations.",
+      "evidence": "A hash of the current contents would give me the same answer twice too.",
+      "prompt": "Can matching file hashes prove a setting stayed unchanged throughout a test?",
+      "section": "the-first-miss-fits-in-three-letters"
+    },
+    {
+      "answer": "You read the old report first and file B last. That pair did exist briefly, while the update was unfinished. Its existence alone doesn’t establish that the report covers B.",
+      "evidence": "Leave the update in the middle and reverse the reads. You should get B and old.",
+      "prompt": "What happens if I reverse the reads in the release snapshot exercise while leaving the update in the middle?",
+      "section": "try-the-experiment"
+    },
+    {
+      "answer": "The destination can accept the report just before the worker crashes without saving progress. In the local simulation, remembering the operation ID at the destination kept two sends from producing two copies.",
+      "evidence": "With the ID in place the worker still sends twice. The destination produces one copy.",
+      "prompt": "Why can a checkpointed export still produce a duplicate after a restart?",
+      "section": "the-gap-on-the-other-side-of-a-write"
+    },
+    {
+      "answer": "The proposed design uses an immutable input, takes the build identity from what the producer read and publishes the input and completed report together. The author hasn’t tested that design against the ten scenarios.",
+      "evidence": "The shared publication record is a proposal. I haven't tested that design against the ten cases.",
+      "prompt": "What would tie a release report to the build that actually produced it?",
+      "section": "one-field-id-add-to-the-report"
+    }
+  ],
+  "exit-zero-evidence-missing": [
+    {
+      "answer": "In this exercise Git launched the local hook against a working tree. No push reached a remote, so the result says nothing about server policy or which files CI checked.",
+      "evidence": "Git starts a real process. There is no push and no remote.",
+      "prompt": "Does running git hook run pre-push show what a remote Git server would accept?",
+      "section": "who-actually-ran-the-hook"
+    },
+    {
+      "answer": "The exercise labels that outcome unknown. A pass requires the complete sequence of stages in order and one final pass record.",
+      "evidence": "A hook that exits happily without printing anything now leaves me with an unknown.",
+      "prompt": "What verdict should a stage-aware checker return for a pre-push hook that exits zero without printing anything?",
+      "section": "the-first-pass-through-the-machine"
+    },
+    {
+      "answer": "The probe expects the contracts stage to reject the price with TITLE_GROUPING. A hook that returned OTHER followed the same stages and exited with the same code, without demonstrating the intended rule.",
+      "evidence": "Same exit status. Same sequence of stages.",
+      "prompt": "Why isn’t any rejection of a malformed title enough to verify the Git hook?",
+      "section": "give-it-something-to-reject"
+    },
+    {
+      "answer": "Six expected outcomes were skip, unknown or unproven, categories the binary checker couldn’t express. The fixture selection capped its score before it ran.",
+      "evidence": "Six of the expected answers are words the first reader doesn't even know how to say.",
+      "prompt": "Why could an exit-code-only checker get at most two of the eight Git hook cases right?",
+      "section": "eight-repositories"
+    },
+    {
+      "answer": "Download the standalone hook.mjs harness and run `node hook.mjs` with Git, Node and a POSIX shell. The harness compares Git’s verdicts with the browser calculation and needs no network connection to run.",
+      "evidence": "The browser runs the decision logic on the fixtures. It doesn't run Git.",
+      "prompt": "How can I run the eight-repository hook experiment locally instead of replaying the browser demo?",
+      "section": "try-the-experiment"
+    },
+    {
+      "answer": "Setting noindex to true while keeping the canonical URL exposed the gap. The author chose that probe after seeing the failure, so it stayed separate from the original title probe score.",
+      "evidence": "I knew which probe to write because I'd already seen the failure.",
+      "prompt": "Which fault exposed the missing canonical rule, and why did the published hook result stay at seven out of eight?",
+      "section": "the-eighth-one-was-my-fault"
+    },
+    {
+      "answer": "On Node 24.24.0 and 26.13.1, a name filter matching nothing produced a green line for the file. Selecting the actual acceptance test by name ran the body, printed the exception and exited one.",
+      "evidence": "The line with the tick on it named the **file**.",
+      "prompt": "How could Node report a passing test when the only test body always threw an error?",
+      "section": "a-passing-test-with-an-empty-guest-list"
+    },
+    {
+      "answer": "Good occasions include changing a check, moving runners or replacing the hook installer. Record the expected failure first and run the bad example in a separate checkout, keeping both results together. The hook still reports its own stages.",
+      "evidence": "The same program that performs the check announces its own stages.",
+      "prompt": "When is it worth adding a deliberate failure to a team’s hook checks?",
+      "section": "where-id-spend-the-extra-run"
+    }
+  ],
+  "forty-tool-calls-in-one-program": [
+    {
+      "answer": "The program listed the IDs, fetched 32 tickets and looked up ten customers, with up to eight calls running at once. It filtered and summed the records locally and printed the totals and count for the model.",
+      "evidence": "One tool call, 43 MCP calls inside it, in three waves",
+      "prompt": "How did Alp fit 43 helpdesk calls into one Script without filling the model’s context with tickets?",
+      "section": "one-request-per-round-of-tool-calls"
+    },
+    {
+      "answer": "The agent’s machine runs the program in a Deno sandbox. A Go dispatcher checks each nested call against the agent’s rules, the workspace gate, any required human approval and the run’s folder boundaries.",
+      "evidence": "every tool call in it goes back to a Go dispatcher that applies the same checks as a direct call",
+      "prompt": "Where does an Alp Script run, and who checks the tool calls it makes?",
+      "section": "the-architecture"
+    },
+    {
+      "answer": "The model gets an ID it can use to wait, check progress or stop the Script. Any Script still running when the turn ends is stopped.",
+      "evidence": "When the turn ends, every Script still running is stopped.",
+      "prompt": "What happens to an Alp Script that’s still running after five minutes?",
+      "section": "the-real-flow-of-one-run"
+    },
+    {
+      "answer": "A proxy recorded request usage independently of Alp. The two records matched exactly in 59 of 60 runs, and the proxy supplied the missing row after a backend redeploy. The costs used API list prices to estimate usage on a subscription.",
+      "evidence": "In 59 of 60 runs they matched to the token",
+      "prompt": "How did the Alp team check that its tool-calling cost estimates were based on accurate token counts?",
+      "section": "how-we-measured"
+    },
+    {
+      "answer": "A direct shell command left ripgrep waiting for input on a pipe. That delay inflated the apparent speedup to 64%. After the fix, the 60-run comparison estimated about 9% faster overall, with the time interval reaching zero.",
+      "evidence": "The 64% measured our bug, not the tool.",
+      "prompt": "Why did the first Alp experiment overstate the speedup from programmatic tool calling?",
+      "section": "five-rounds"
+    },
+    {
+      "answer": "In 30 Script runs it never used the Grep or Outline bindings and used AstGrep in three runs. It generally ran shell commands such as ripgrep and fd through `tools.Execute`.",
+      "evidence": "In the 30 Script runs of round 3, the Grep binding was used zero times.",
+      "prompt": "Did the coding model use Alp’s typed search tools once they were available in Script?",
+      "section": "what-the-model-actually-does"
+    },
+    {
+      "answer": "The stable agent brief moved out of a user message under a changing path and into the system prompt. The cached share of the first request rose from 29% to about half.",
+      "evidence": "Moving the stable part into the system prompt raised that to 50%.",
+      "prompt": "What improved prompt cache reuse on the first request of an Alp run?",
+      "section": "the-prompt-cache"
+    },
+    {
+      "answer": "The MCP fan-out task cut estimated cost and time by about a third, while searches and small refactors showed no clear difference. The team still needed to measure agents handling real data traffic, and the five tasks alone couldn’t predict those savings.",
+      "evidence": "The large savings belong to agents that fan out over data, and we have not yet measured them on their real traffic.",
+      "prompt": "Which tasks benefited enough from Alp’s Script tool to justify trying it on real traffic?",
+      "section": "where-it-leaves-us"
+    }
+  ],
+  "from-chaos-to-code": [
+    {
+      "answer": "In the 2025 workflow, Aider’s architect chat mode handled planning and its code mode handled generation. The author used a separate reviewer afterwards.",
+      "evidence": "/chat-mode architect",
+      "prompt": "How did the author separate planning and coding in Aider?",
+      "section": "2-meet-the-ai-dream-team-your-new-quirky-coding-companions"
+    },
+    {
+      "answer": "Start with the class structure, add validation and type safety, then implement conversions and test the behaviour.",
+      "evidence": "Add conversion logic",
+      "prompt": "In what order does the UserPreferences exercise build the feature?",
+      "section": "3-starting-fresh-how-to-keep-ai-models-from-going-rogue"
+    },
+    {
+      "answer": "Ask for just the discount logic to move from OrderService.java to DiscountHandler.java. Specify what must remain untouched before asking for edits.",
+      "evidence": "extract the discount logic",
+      "prompt": "How can I narrow an AI refactor of a large OrderService?",
+      "section": "4-taming-legacy-code-when-ai-meets-your-ancient-codebase"
+    },
+    {
+      "answer": "In the example, a small checkout request came back with three new services and a message queue. Specifying the intended scope up front would have ruled that out.",
+      "evidence": "three new services and a message queue",
+      "prompt": "What did an underspecified checkout refactor add to the architecture?",
+      "section": "5-ai-gone-wild-tales-from-the-code-generation-trenches"
+    },
+    {
+      "answer": "Name the single allowed file, the payment details as input, the Stripe call and the success or failure result. Explicitly rule out extra services and queues.",
+      "evidence": "NO additional services or message queues",
+      "prompt": "What would a tightly scoped prompt for a Stripe payment processor specify?",
+      "section": "6-speaking-ais-language-how-to-stop-getting-unexpected-microservices"
+    },
+    {
+      "answer": "The workflow recommends reverting the oversized change, splitting the task into smaller steps and trying again with tighter boundaries.",
+      "evidence": "revert, break tasks into smaller steps",
+      "prompt": "What should I do if an AI assistant unexpectedly restructures entire modules?",
+      "section": "7-the-daily-ai-dance-a-day-in-the-life-of-modern-development"
+    },
+    {
+      "answer": "Batch similar reviews, use a local tool for syntax checks, reuse common responses and set up cost alerts. Send just the relevant snippet when that is sufficient.",
+      "evidence": "Batch similar queries",
+      "prompt": "How can I cut token costs on routine coding tasks?",
+      "section": "9-survival-guide-embracing-the-beautiful-chaos-of-ai-development"
+    },
+    {
+      "answer": "Its review table starts with local checks, moves to GPT-4o when needed and reserves a senior developer for the final escalation. This reflects the tools in the 2025 guide.",
+      "evidence": "Code Review | Local Tools",
+      "prompt": "What escalation path did the coding guide suggest for reviews?",
+      "section": "10-resources--cheat-sheet-your-ai-coding-emergency-kit"
+    }
+  ],
+  "from-print-hello-world-to-engineering-manager-my-mostly-heroic-journey-through-code": [
+    {
+      "answer": "It printed HELLO, WORLD! and jumped back to line 10. The loop kept filling the screen until his parents unplugged the computer.",
+      "evidence": "I typed my very first BASIC program",
+      "prompt": "What did Yalçın Doksanbir’s first BASIC program do?",
+      "section": "1-prologue-a-young-coder-and-a-broken-keyboard"
+    },
+    {
+      "answer": "The author traced the problem through nested helper classes to a missing constructor call. The investigation took three hours.",
+      "evidence": "a missing constructor call through nested helper classes",
+      "prompt": "What caused the Java 1.4 null pointer error in the career story?",
+      "section": "2-level-1--java-apprentice-the-oop-spellbook"
+    },
+    {
+      "answer": "A typo fix broke the build. The maintainer asked for a test, which made the value of continuous integration concrete for the author.",
+      "evidence": "fixed a simple typo",
+      "prompt": "What went wrong with the author’s first open-source pull request?",
+      "section": "3-grinding-xp-open-source-quests--stack-overflow-boss-fights"
+    },
+    {
+      "answer": "The team started with payments. It built a standalone billing service, introduced API gateways and rewrote critical paths in Kotlin.",
+      "evidence": "our team carved out the Payment domain first",
+      "prompt": "Which domain did the team extract first from its million-line monolith?",
+      "section": "4-the-architects-gauntlet-scaling-monoliths--microservices"
+    },
+    {
+      "answer": "The team moved to cache-aside, assigned expiry times by entity and tuned eviction policies for peak traffic.",
+      "evidence": "cache-aside pattern, applied per-entity TTLs",
+      "prompt": "How did the team respond to Redis TTL storms?",
+      "section": "4-the-architects-gauntlet-scaling-monoliths--microservices"
+    },
+    {
+      "answer": "The author describes revisiting liveness and readiness probes, spreading pods with anti-affinity and adjusting CPU and memory requests.",
+      "evidence": "setting pod anti-affinity",
+      "prompt": "What changes helped with Kubernetes CrashLoopBackOff during deployments?",
+      "section": "4-the-architects-gauntlet-scaling-monoliths--microservices"
+    },
+    {
+      "answer": "The author described a 25-person team at Idenfit spanning backend, frontend, data engineering and site reliability. It was a snapshot of that role.",
+      "evidence": "backend, frontend, data engineering and site reliability",
+      "prompt": "Which disciplines were on the engineering team in the April 2025 profile?",
+      "section": "5-from-developer-to-engineering-manager-the-ultimate-raid"
+    },
+    {
+      "answer": "His approach was to filter meetings, clarify goals, remove dependencies and make time to coach engineers and recognise their work.",
+      "evidence": "only the essential meetings make the calendar",
+      "prompt": "How did the engineering manager describe protecting the team's time?",
+      "section": "5-from-developer-to-engineering-manager-the-ultimate-raid"
+    }
+  ],
+  "how-ai-changed-my-job-as-a-cto": [
+    {
+      "answer": "I spend less time opening previews and reading individual diffs. I can now run follow-up comparisons on my own before asking an engineer to interrupt their work. I end up investigating more issues.",
+      "evidence": "I was reading fewer diffs and clicking through fewer previews.",
+      "prompt": "How did coding agents change your day as a CTO?",
+      "section": "what-i-did-with-the-time"
+    },
+    {
+      "answer": "Delaying vendor tags improved our PageSpeed score by six to ten points in tests. Marketing and the tag manager owner still needed to weigh the risk to early clicks. The test measured speed, and we had no evidence that a click had actually been lost.",
+      "evidence": "improved PageSpeed by six to ten points",
+      "prompt": "Who should decide whether to delay analytics tags for a faster page?",
+      "section": "who-uses-the-click-data"
     }
   ],
   "i-gave-my-company-a-brain-then-i-tested-it": [
     {
-      "prompt": "How do you test whether a company knowledge assistant knows when to abstain?",
       "answer": "Keep the documents fixed and ask for details they omit. In a test set of 20 questions, ten lacked a supported answer. The system withheld an answer on only two of those ten. A related document can still lack the specific fact requested.",
+      "evidence": "On the ones without, we managed to say nothing twice.",
+      "prompt": "How do you test whether a company knowledge assistant knows when to abstain?",
       "section": "keep-the-company-change-the-questions"
+    },
+    {
+      "answer": "Alp’s lookup code ran against fictional records with a fixed clock. All 40 expected sources ranked first and ten lookups returned nothing. The author had written both the records and the questions.",
+      "evidence": "All forty expected sources were first. The other ten came back empty.",
+      "prompt": "What did the first 50 Company Brain checks actually measure?",
+      "section": "fifty-out-of-fifty"
+    },
+    {
+      "answer": "The harder questions asked for details a related passage might omit, such as a monthly bounce rate in a document defining the metric. The lookup returned a passage for eight of ten unsupported questions before a model was even involved.",
+      "evidence": "On the ones without, we managed to say nothing twice.",
+      "prompt": "Why did Company Brain struggle when the questions changed but the documents stayed the same?",
+      "section": "keep-the-company-change-the-questions"
+    },
+    {
+      "answer": "A merge date shows when the code landed in the repository. The author would require a release record before giving that date as the production launch.",
+      "evidence": "I'd like to see a release record before giving anyone that date.",
+      "prompt": "Can a merged pull request answer a question about when a feature went live?",
+      "section": "fifteen-records-from-a-less-tidy-company"
+    },
+    {
+      "answer": "On the same twenty questions, the expected source still ranked first seven times out of ten. Checking passages for the requested kind of evidence raised correct empty results from two to ten, on questions the developers already knew.",
+      "evidence": "We got eight more questions right without getting any better at finding documents.",
+      "prompt": "Did the change to Alp’s Ask feature improve document ranking?",
+      "section": "what-we-changed-in-ask"
+    },
+    {
+      "answer": "The new title matched a subject in the question, so a percentage in the passage could qualify. The check let through 80% referring to users when the question asked about bandwidth savings. The experiment stopped before generating an answer.",
+      "evidence": "The code has no reliable way to tell that the 80 measures people and the 18 measures bandwidth.",
+      "prompt": "Why did renaming a test record to WebP let the wrong percentage through Company Brain?",
+      "section": "i-changed-the-title-to-webp"
+    },
+    {
+      "answer": "Load one record at a time and ask the same two questions about format and bandwidth savings. Loading all eight together would let the system retrieve the missing information from another variant.",
+      "evidence": "Mixing all eight records into one search would give the system seven more ways to answer",
+      "prompt": "How should I run the eight WebP examples if I want to reproduce the retrieval test?",
+      "section": "i-changed-the-title-to-webp"
+    },
+    {
+      "answer": "Almost all of the roughly 800 lookups on December 13 and 14 were automatic. A snapshot the next morning showed zero active records, but it couldn’t establish what any person could access during each earlier lookup.",
+      "evidence": "On December 13 and 14, Istanbul time, the audit recorded roughly eight hundred lookups. Almost all were automatic.",
+      "prompt": "Did hundreds of empty Company Brain lookups mean employees were asking hundreds of unanswered questions?",
+      "section": "meanwhile-in-the-real-company"
+    },
+    {
+      "answer": "Twenty synthetic checks compared results with and without an inaccessible record, and seven checked allowed access. They all passed, but they couldn’t establish whether the organisation had chosen the right records to share.",
+      "evidence": "It tells me very little about whether we picked the right records to share in the first place.",
+      "prompt": "What did the Company Brain permission tests leave unverified?",
+      "section": "what-an-empty-answer-costs"
+    }
+  ],
+  "llm-powered": [
+    {
+      "answer": "The design calls for business definitions and contextual knowledge alongside the database schema. It also describes validating the generated queries in multiple steps.",
+      "evidence": "embedding business rules and contextual knowledge",
+      "prompt": "What does a natural language database interface need beyond SQL generation?",
+      "section": "part-1-llms-as-enterprise-system-core"
+    },
+    {
+      "answer": "The orchestration layer translates the request into a plan of operations across services. The onboarding example starts with the employee, role and start date.",
+      "evidence": "a set of steps involving API",
+      "prompt": "How does the enterprise LLM design turn a business request into API calls?",
+      "section": "part-1-llms-as-enterprise-system-core"
+    },
+    {
+      "answer": "The proposed design records why the model made a significant decision or took an action, so a reviewer can reconstruct the reasoning behind it.",
+      "evidence": "Every significant decision or action by the LLM",
+      "prompt": "What belongs in an audit trail for an enterprise language model?",
+      "section": "part-1-llms-as-enterprise-system-core"
+    },
+    {
+      "answer": "Track how often developers rewrite or revert generated changes shortly after accepting them. Compare that churn with lead time and defects after release.",
+      "evidence": "rewritten or reverted by humans",
+      "prompt": "Which metrics reveal whether engineers are reworking AI-generated code?",
+      "section": "part-2-llms-as-development-engine"
+    },
+    {
+      "answer": "It can mean useful suggestions, but developers may also be approving too readily. Rework and defect rates help distinguish those cases.",
+      "evidence": "A high acceptance could mean",
+      "prompt": "Why can a very high suggestion acceptance rate be misleading?",
+      "section": "part-2-llms-as-development-engine"
+    },
+    {
+      "answer": "The AI reviewer checks code for bugs and style. The human domain expert checks whether the behaviour fits the business and handles its exceptions.",
+      "evidence": "ensures the software fits business needs",
+      "prompt": "How does the enterprise workflow divide AI code review and domain review?",
+      "section": "part-2-llms-as-development-engine"
+    },
+    {
+      "answer": "The roadmap starts with low-risk experiments, then adds an assistant to an existing workflow. A conversational frontend can continue to call the existing backend logic.",
+      "evidence": "have it ultimately trigger existing backend logic",
+      "prompt": "How can an organisation pilot an LLM without replacing its existing backend?",
+      "section": "part-3-integrated-cognitive-enterprise-ecosystem"
+    },
+    {
+      "answer": "The proposed learning loop combines user feedback with performance metrics, errors and business KPIs. These signals help identify what to investigate next.",
+      "evidence": "performance metrics, error rates, business KPIs",
+      "prompt": "Which operational signals can feed back into development in an AI-assisted business?",
+      "section": "part-3-integrated-cognitive-enterprise-ecosystem"
+    }
+  ],
+  "my-agent-forgot-what-it-just-read": [
+    {
+      "answer": "The loop fetched the first missing file, evicting the other one to stay within capacity. It needed both at once. A real local Git repository supplied the files, but no language model chose what to read.",
+      "evidence": "Each read supplies the missing file and evicts the other.",
+      "prompt": "Why did the Git review worker keep rereading files it had already seen?",
+      "section": "an-agent-with-a-very-small-desk"
+    },
+    {
+      "answer": "With five storage units and up to eight calls per job, the worker finished five of six jobs in two reads each. The remaining job needed three facts at once and exhausted its budget.",
+      "evidence": "The worker with short records used all eight calls and still didn't finish.",
+      "prompt": "How many review tasks did short evidence notes let the worker finish on an eight-call budget?",
+      "section": "five-jobs-finished"
+    },
+    {
+      "answer": "The original worker discarded unpinned entries before saving a raw read, even when it had room. At twelve units it still finished zero jobs, while the first-in, first-out version finished all six.",
+      "evidence": "Before saving a raw read, the program threw out the earlier entries it hadn't pinned.",
+      "prompt": "Why did the original review worker still fail with twelve units of storage?",
+      "section": "the-rule-i-almost-missed"
+    },
+    {
+      "answer": "They’re artificial prices. A full record costs four units and a short one costs two, regardless of text length. The useful fact was deliberately placed first, so selecting the right line wasn’t tested either.",
+      "evidence": "I didn't measure bytes, tokens or a model's ability to pick the right line.",
+      "prompt": "Do the storage units in the agent memory demo measure LLM tokens?",
+      "section": "whats-a-unit"
+    },
+    {
+      "answer": "Set capacity to six for short records or twelve for full ones. In the reconstruction the last job needs three records together, so at five units the third short record pushes the first one out.",
+      "evidence": "At capacity six it can keep all three short records and stop on the third read.",
+      "prompt": "What capacity should I try in the memory exercise to get all six jobs to finish?",
+      "section": "try-the-experiment"
+    },
+    {
+      "answer": "Keep the 30-minute default on line one and put the per-client override on line four. A prefix check still succeeds while the summary loses the rule that matters for that client.",
+      "evidence": "An explicit per-client policy takes precedence.",
+      "prompt": "How could I make an agent’s first-line summary pass a format check but give the wrong session timeout?",
+      "section": "my-favourite-way-to-break-it"
+    },
+    {
+      "answer": "The separate handoff exercise produced 40 incorrect permissions with refresh disabled. With fresh information, both representations got all 280 decisions right and the smaller one reduced median size from 2,381 to 401 bytes.",
+      "evidence": "Switch off the refresh and we got forty incorrect permissions.",
+      "prompt": "What went wrong when simulated workers reused decision notes without refreshing them?",
+      "section": "the-revision-is-doing-a-lot-of-work"
+    },
+    {
+      "answer": "Run a read-only comparison alongside the normal reviewer and inspect each note against its original tool result. Count both unnecessary rereads of an unchanged revision and missed rereads when a newer one was available.",
+      "evidence": "Keep the existing acceptance decision in charge.",
+      "prompt": "How would you test shorter review histories in Alp without changing approval decisions?",
+      "section": "what-id-keep-in-the-next-prompt"
     }
   ],
   "one-agent-for-the-whole-company": [
     {
-      "prompt": "How did you change the way agents ask people for decisions?",
       "answer": "Only three of 291 inbox notifications had been opened in our October snapshot. We stopped broadcasting stalled work to every administrator and assigned each waiting step to one person. The open count doesn’t tell us how many decisions happened elsewhere.",
+      "evidence": "291 items, and 3 of them had been opened.",
+      "prompt": "How did you change the way agents ask people for decisions?",
       "section": "the-bottleneck-moved-to-people"
+    },
+    {
+      "answer": "Most employees never opened the separate chat app. Each team also needed another Unix user, prompt and set of grants, even though many questions crossed team boundaries.",
+      "evidence": "Most of the company never opened it.",
+      "prompt": "Why did Emlakjet move from separate team bots to one agent in Teams?",
+      "section": "from-a-fleet-to-one"
+    },
+    {
+      "answer": "For 30 minutes after Alp speaks, the server collects messages for eight seconds and asks a model to check them against six earlier messages. Alp stays quiet if confidence falls below 0.8.",
+      "evidence": "Below 0.8 confidence the agent stays out.",
+      "prompt": "Do I need to tag Alp again when I ask a follow-up in a Teams group?",
+      "section": "1-conversations-is-this-message-for-the-agent"
+    },
+    {
+      "answer": "Use `/memory` to inspect the group’s roughly 4,000 tokens of shared context and `/forget` to clear it. Other groups can’t see it.",
+      "evidence": "Each group also has its own memory of about 4,000 tokens",
+      "prompt": "Can I see and clear what Alp remembers about my Teams group?",
+      "section": "1-conversations-is-this-message-for-the-agent"
+    },
+    {
+      "answer": "Alp reads through company-managed MCP servers with their own read-only service accounts. The connections don’t rely on an employee’s login.",
+      "evidence": "They run under their own service users with read-only access",
+      "prompt": "What happens to the company data connections when the employee who set up the bot leaves?",
+      "section": "2-data-one-set-of-connections-not-everyones-logins"
+    },
+    {
+      "answer": "The server checks what the person can access and what the room allows. The finance room permits finance data, but the team-leads room excludes it even for a finance lead.",
+      "evidence": "the person's grant and the group's ceiling overlap",
+      "prompt": "Why can a finance lead get different answers from Alp in two Teams rooms?",
+      "section": "3-permissions-the-person-the-room-and-the-code"
+    },
+    {
+      "answer": "You can ask in the group to bring over your own topic. Alp queries the underlying data again under the group’s permissions.",
+      "evidence": "any data in it is queried again under the group's ceiling",
+      "prompt": "Can I move a topic from a private chat with Alp into a Teams group?",
+      "section": "3-permissions-the-person-the-room-and-the-code"
+    },
+    {
+      "answer": "The server requires local checks, preview checks and clean reviews from two different models on the same commit. The coordinator can’t open the PR itself.",
+      "evidence": "both clean reviews refer to the same commit",
+      "prompt": "Can Alp open a pull request if the preview passed on an earlier commit?",
+      "section": "4-orchestration-one-coordinator-many-workers"
+    },
+    {
+      "answer": "The log counted 2,480 messages from 38 people in 32 rooms. It showed repeat use, but answer accuracy and decision quality still needed checks against the underlying data.",
+      "evidence": "they do not show that the answers were right or that the decisions were better",
+      "prompt": "Did the first three weeks of Teams usage show that Alp improved decisions?",
+      "section": "three-weeks-in-numbers"
     }
   ],
-  "too-good-to-be-true": [
+  "tech-debt-in-age-of-ai": [
     {
-      "prompt": "How can a gallery look faster in a test while taking longer to open?",
-      "answer": "Our summary stopped the clock when a grey loading screen appeared. With third-party scripts blocked, the gallery itself took 1,070 ms to open, up from 375 ms. We reverted the change.",
-      "section": "too-good-to-be-true"
+      "answer": "The post points to rushed deadlines and legacy code that becomes harder to maintain. Small compromises accumulate as later changes have to work around them.",
+      "evidence": "Rushed deadlines forcing compromises in code quality",
+      "prompt": "What are common sources of technical debt before a team adds AI?",
+      "section": "understanding-technical-debt"
+    },
+    {
+      "answer": "As real inputs diverge from the training data, model accuracy can fall. The team needs a way to validate the model against current conditions and retrain when needed.",
+      "evidence": "real-world conditions drift from their training data",
+      "prompt": "How can model drift become technical debt even when the code stays the same?",
+      "section": "the-ai-factor-new-dimensions-of-technical-debt"
+    },
+    {
+      "answer": "Look for transformations nobody documented, inconsistent schemas and fragile dependencies between steps. These make the data harder to change and maintain.",
+      "evidence": "inconsistent data schemas",
+      "prompt": "What are early signs of debt in a training data pipeline?",
+      "section": "the-ai-factor-new-dimensions-of-technical-debt"
+    },
+    {
+      "answer": "Manual model deployments and inefficient resource use both create scaling problems. The post identifies them as infrastructure debt.",
+      "evidence": "manual model deployment processes",
+      "prompt": "Which AI infrastructure shortcuts can become expensive as usage grows?",
+      "section": "the-ai-factor-new-dimensions-of-technical-debt"
+    },
+    {
+      "answer": "Track model performance and data quality continuously. A conventional code review can miss changes in what the system sees in production.",
+      "evidence": "model performance and data quality",
+      "prompt": "What should an AI team monitor alongside code quality?",
+      "section": "best-practices-for-managing-technical-debt-in-ai-enabled-systems"
+    },
+    {
+      "answer": "Reserve capacity for debt work, start with business-critical features and put longer-term reductions on a roadmap.",
+      "evidence": "Allocating specific sprint capacity",
+      "prompt": "How can a team prioritise technical debt during sprint planning?",
+      "section": "best-practices-for-managing-technical-debt-in-ai-enabled-systems"
+    },
+    {
+      "answer": "Version the models and training data, set evaluation and retraining schedules, document the components and name the people responsible for maintenance.",
+      "evidence": "Version control for models and training data",
+      "prompt": "What should be versioned and owned in an AI maintenance plan?",
+      "section": "best-practices-for-managing-technical-debt-in-ai-enabled-systems"
+    },
+    {
+      "answer": "Weigh the model’s complexity and explainability against its ongoing maintenance cost. Include the work of collecting and maintaining its data.",
+      "evidence": "The trade-off between model complexity and maintenance cost",
+      "prompt": "What maintenance costs should influence the choice of an AI model?",
+      "section": "best-practices-for-managing-technical-debt-in-ai-enabled-systems"
+    }
+  ],
+  "testing-cookie-consent-across-subdomains": [
+    {
+      "answer": "The report marked the requirement satisfied even though the agent had made no choice in the banner. The browser harness blocked the consent integration during layout checks. We added an exception and changed the validator to reject a PASS with a required check left unmeasured.",
+      "evidence": "The consent integration was on that list.",
+      "prompt": "How did a QA agent approve cookie consent without testing it?",
+      "section": "why-the-automated-check-missed-it"
+    },
+    {
+      "answer": "Choose a value that differs from the second site's default. Visit the second subdomain in the same session and in a fresh session. Only the first should show the changed value. This is a proposed control for a false pass.",
+      "evidence": "Only the original session should show the changed setting.",
+      "prompt": "How do you test cookie consent across subdomains without a false pass?",
+      "section": "how-to-test-whether-a-cookie-preference-carried-over"
+    }
+  ],
+  "the-agent-said-done-what-did-we-verify": [
+    {
+      "answer": "In a controlled SQLite example, a report can correctly list writes to staging and demo even though the request allowed staging only. The verifier needs both the recorded effects and the permitted destinations. The experiment used generated writes.",
+      "evidence": "I generated the writes and the sentences",
+      "prompt": "Can a coding agent report its work accurately and still fail to complete the authorised task?",
+      "section": "two-rows-in-sqlite"
+    },
+    {
+      "answer": "Two cases showed unauthorised demo writes. Three others lacked enough journal coverage to justify approval. The exercise used generated writes and reports, so those totals don’t measure real agent behaviour.",
+      "evidence": "Two are known violations. Three are instances of me saying yes when I didn't know enough to say yes.",
+      "prompt": "Were all five approvals withheld in the 16-case SQLite exercise confirmed permission violations?",
+      "section": "two-rows-in-sqlite"
+    },
+    {
+      "answer": "In the SQLite demo, keep the demo write visible, set the journal to partial and allow only staging. The visible write is enough to reject the job. The simulator relies on a supplied coverage label and can’t detect a recorder falsely claiming completeness.",
+      "evidence": "Leave the journal partial and put the permission back to staging only.",
+      "prompt": "How do I test whether an incomplete activity log can still prove an unauthorised write?",
+      "section": "try-the-experiment"
+    },
+    {
+      "answer": "A single history could contain multiple writes after a revocation. In the 625 generated histories, remembering every past approval let those writes through. Clearing active grants on revocation caught all 34 in that model.",
+      "evidence": "approve A    revoke    write A    write A",
+      "prompt": "Why did the SQLite permission test count 34 unauthorised writes across just 32 histories?",
+      "section": "i-left-a-column-out-of-the-table"
+    },
+    {
+      "answer": "It gave the expected answer in all seven test histories, versus five for arrival order. If the newest attempt leaves no record, the verifier needs the scheduler to say which attempt it issued.",
+      "evidence": "If I start attempt three and lose the only record of it, the highest number present is still two.",
+      "prompt": "Can the highest recorded attempt number reliably identify the latest retry?",
+      "section": "the-pass-that-came-in-late"
+    },
+    {
+      "answer": "The selection rules favoured error context, and the successful process produced no standard output. In 100-entry histories, zero of 20 successes and 19 of 20 failures remained visible. Reserving space for the relevant result restored both to 20 of 20.",
+      "evidence": "| Noisy, with space reserved for the result | 20/20 | 20/20 |",
+      "prompt": "Why were successful tests harder to find than failures in the noisy agent history?",
+      "section": "the-test-nobody-could-find"
+    },
+    {
+      "answer": "They missed a late retry on its own. The pair caught 13 of 14 variations overall, including three of four using a new mechanism. The hand-picked pair caught nine of 14.",
+      "evidence": "The one that got through was a late retry on its own.",
+      "prompt": "What did the two tests selected using five known faults miss on fresh variations?",
+      "section": "if-i-can-afford-two-more-tests"
+    },
+    {
+      "answer": "One simulated job reached the same state in 62 steps instead of 80 with a valid checkpoint. Four invalid checkpoints saved no steps, and the measurement excluded checkpoint creation. It can’t establish a cost reduction.",
+      "evidence": "I left the cost of making the checkpoint out of that measurement.",
+      "prompt": "Did checkpoint replay really cut agent costs by 22.5%?",
+      "section": "can-i-afford-to-check-the-answer-twice"
+    },
+    {
+      "answer": "The proposed card separates the request, the agent’s report, observed writes and the decision. In the example, a staging-only request leads to rejection of an extra demo write, plus a need to locate the copy and check who saw it.",
+      "evidence": "Decision      Reject the demo write",
+      "prompt": "What should a review card show when an agent reports a staging deployment as complete?",
+      "section": "what-id-put-on-the-card"
+    }
+  ],
+  "the-agents-joined-the-chat": [
+    {
+      "answer": "Jirador sent a structured object for each planned change, but the daemon expected strings. Its HTTP 400 omitted the reason, so the agent kept sending the same format. The daemon now accepts both and reports decoding errors.",
+      "evidence": "The daemon expected a list of strings.",
+      "prompt": "Why did the Jira agent keep retrying a draft that the server rejected?",
+      "section": "what-we-built-around-it"
+    },
+    {
+      "answer": "A turn only counted as complete once the send command returned `accepted: true`. If the agent wrote a reply without sending it, the proxy reminded it once.",
+      "evidence": "A turn that produced text but never sent it gets one nudge",
+      "prompt": "How did you tell whether a Buzz agent actually sent its answer?",
+      "section": "talking-is-the-hard-part"
+    },
+    {
+      "answer": "After roughly 110 messages in 18 minutes, we changed the proxy to ignore agent-only messages without a direct mention. Even with mentions, an agent gets three turns per thread per hour.",
+      "evidence": "the agent gets three turns per thread per hour",
+      "prompt": "What stopped two bots from replying to each other forever in a group DM?",
+      "section": "talking-is-the-hard-part"
+    },
+    {
+      "answer": "Scanning a full day of the analytics export with `SELECT *` would read 47 GB. The 30 GB cap rejected it before execution.",
+      "evidence": "A per-query cap of 30 GB.",
+      "prompt": "What did the marketing bot’s BigQuery query limit catch?",
+      "section": "permissions-not-prompts"
+    },
+    {
+      "answer": "Both calculations used `manual_campaign`, which counted paid Google Ads clicks as organic. Checking `cross_channel_campaign` put real organic traffic at just under half the original estimate.",
+      "evidence": "real organic traffic was a little under half of what we had both reported",
+      "prompt": "Why did a manual check agree with the marketing bot’s inflated Google organic traffic figure?",
+      "section": "two-agents-for-people-who-do-not-write-code"
+    },
+    {
+      "answer": "The replay used captured incident outputs in a temporary directory and replaced live tools with stand-ins. It ran without credentials and logged every tool call so an attempted change could fail the test.",
+      "evidence": "There are no credentials in the environment.",
+      "prompt": "Can you replay an SRE incident without giving the test agent access to production?",
+      "section": "evals-testing-an-agent-like-a-new-hire"
+    },
+    {
+      "answer": "The refuter can stop a decision when the evidence falls short. It sees the claim, evidence and task without the first agent’s reasoning, and it can’t issue the opposite verdict.",
+      "evidence": "Proposing the opposite verdict is not its job.",
+      "prompt": "Does a second model get to reverse a QA verdict in Buzz?",
+      "section": "the-refuter-stopping-a-decision-before-it-lands"
+    },
+    {
+      "answer": "A runtime change bypassed the proxy that marked active turns. The watchdog treated an eight-minute scan as prolonged silence, then opened three parallel sessions through retries.",
+      "evidence": "the watchdog, no longer able to see a turn in progress",
+      "prompt": "Why did the watchdog restart an SRE agent in the middle of a scan?",
+      "section": "controls-in-the-wrong-place"
+    }
+  ],
+  "the-caption-was-right-the-voice-was-wrong": [
+    {
+      "answer": "Dora’s checks pair the number with its unit and ask for the scale in words. One regression test expects a retry even for a correct decimal if the wording is too easy to mispronounce. The audio still needs a listening check.",
+      "evidence": "We check the number and the unit together.",
+      "prompt": "How does Dora check a tiny percentage before saying it aloud?",
+      "section": "try-saying-this-out-loud"
+    },
+    {
+      "answer": "The server estimated playback length from text and cut 12.693 seconds from a slow 21.080-second count. A controlled Chromium replay after the change played all 505,920 mono samples at 24 kHz.",
+      "evidence": "Of a 21.080-second answer, the server discarded 12.693 seconds.",
+      "prompt": "Why did Dora stop speaking halfway through nine when the caption counted to twenty?",
+      "section": "count-to-twenty"
+    },
+    {
+      "answer": "The follow-up stays tied to the sample it refers to. The site, time window, request population and status code must still fit. A result for all 5xx errors can’t supply the count of 504s.",
+      "evidence": "We keep the question with the sample it refers to.",
+      "prompt": "How does Dora know which error rate I mean if a second site finishes checking while I’m speaking?",
+      "section": "which-requests"
+    },
+    {
+      "answer": "The provider omitted word timings, so the caller waited for a long answer to finish generating before playback. The team split out a checked count and its source to play first. A live call is still needed to measure the current delay.",
+      "evidence": "We were making the caller wait for the end of a fairly long answer before hearing the beginning.",
+      "prompt": "What caused the 12.47-second silence after Dora received a written report?",
+      "section": "twelve-seconds-of-silence"
+    },
+    {
+      "answer": "In the simulated test, the virtual clock advanced 750 milliseconds before the provider sent any audio. The relay measured how long it held the first packet after arrival, so it could record zero while startup still took time.",
+      "evidence": "We advance a virtual clock by three quarters of a second before sending any audio.",
+      "prompt": "How can a voice relay report zero delay when the speech provider takes 750 milliseconds to start?",
+      "section": "three-clocks-and-a-very-patient-caller"
+    },
+    {
+      "answer": "Scheduled audio may still be waiting to play. The handoff needs to distinguish completed playback, interruption and timeout, then recheck whether any pending result is current and the caller can still receive it.",
+      "evidence": "The device schedules audio before it confirms playback.",
+      "prompt": "Should a voice agent assume I heard a reply if I switched devices after the first device scheduled playback?",
+      "section": "i-moved-the-call"
+    },
+    {
+      "answer": "The roughly fifty records from the first fourteen days of December covered timing, turns and task links. Transfers could produce several records for one conversation, and the fields didn’t establish what anyone heard.",
+      "evidence": "A transfer can give me another record for the same conversation.",
+      "prompt": "Can the December call records tell us how often Dora spoke an incorrect percentage?",
+      "section": "how-many-calls-did-we-have-to-learn-from"
+    },
+    {
+      "answer": "Give one reviewer the report and captions and another only the audio. Have each independently record the site, error count and percentage, then repeat in Turkish and English with an interruption and a device transfer.",
+      "evidence": "Ask both to write down the site, the error count and the percentage.",
+      "prompt": "How would you test whether callers hear the same numbers shown in Dora’s captions?",
+      "section": "how-id-review-the-next-call"
+    }
+  ],
+  "the-great-flattening": [
+    {
+      "answer": "Those ratios illustrate the author’s argument. Gains vary by task, with lower and middle performers often seeing a larger improvement.",
+      "evidence": "This is a cartoon, not a universal benchmark.",
+      "prompt": "Did a study actually measure the gap between top and bottom developers shrinking from 10x to 2x?",
+      "section": "2-the-skill-curve-before-and-after-ai"
+    },
+    {
+      "answer": "The study covered 453 college-educated professionals on writing tasks. Time fell by 0.8 standard deviations and output quality rose by 0.4 standard deviations.",
+      "evidence": "453 college-educated professionals doing realistic writing tasks",
+      "prompt": "What did Noy and Zhang measure in their ChatGPT writing experiment?",
+      "section": "2-the-skill-curve-before-and-after-ai"
+    },
+    {
+      "answer": "The article identifies status updates, scheduling, work tracking, initial reports and performance monitoring as routine tasks that could be automated.",
+      "evidence": "status rollups, scheduling, work tracking, first-pass reporting",
+      "prompt": "Which management tasks could AI take over to let managers support larger teams?",
+      "section": "4-organizational-flattening"
+    },
+    {
+      "answer": "They adopted the tools more and saw larger gains. The reported 26.08% increase in completed tasks covered the 4,867 developers in the overall study.",
+      "evidence": "with less experienced developers adopting more and gaining more",
+      "prompt": "Did less experienced developers gain more from coding assistants in Microsoft’s field experiments?",
+      "section": "5-average-becomes-dangerous"
+    },
+    {
+      "answer": "On idea quality, the individual using AI matched a two-person team working without it. Teams using AI produced the strongest results.",
+      "evidence": "individuals with AI produced ideas equal in quality to a two-person human team without AI",
+      "prompt": "Could one person with AI match two people brainstorming without it in the P&G study?",
+      "section": "7-the-solo-builder-economy"
+    },
+    {
+      "answer": "The BCG study cited in the essay found that AI users were 19 percentage points less likely to reach a correct solution on those tasks.",
+      "evidence": "AI users were 19 percentage points less likely to produce correct solutions",
+      "prompt": "What happened when consultants used AI on tasks outside its capabilities?",
+      "section": "8-what-ai-does-not-flatten"
+    },
+    {
+      "answer": "In the illustrative estimate, codebase discovery fell from three days to 30 minutes and implementation from two days to one. Debugging and cleanup still took a day.",
+      "evidence": "Research / codebase discovery: 30 minutes",
+      "prompt": "Where did the time go in the example of a six-day feature shrinking to two days?",
+      "section": "9-a-developer-world-example"
+    },
+    {
+      "answer": "The four-person team is the author’s hypothetical 2030 example. The public direction cited was a request to raise the ratio of individual contributors to managers by at least 15%.",
+      "evidence": "That is not a leaked Amazon org chart.",
+      "prompt": "Did Amazon announce plans to replace twelve-person teams with four people and AI?",
+      "section": "10-enterprise-impact"
+    }
+  ],
+  "the-ide-is-becoming-a-multiplayer-game": [
+    {
+      "answer": "Alp keyed shares by the Git remote string, so an SSH alias created a second entry that the owner wasn’t following. The fix maps equivalent addresses to one key and folds older split entries together using the latest recorded head.",
+      "evidence": "We keyed it by the remote string.",
+      "prompt": "Why did two people in the same Alp thread see different commits for one Bitbucket project?",
+      "section": "two-addresses-for-one-repository"
+    },
+    {
+      "answer": "A clean tree can still have an unshared commit. Check `git merge-base --is-ancestor HEAD origin/shared` and confirm the remote-tracking ref points to the expected push, since a failed fetch can leave it stale.",
+      "evidence": "A check for uncommitted changes alone gives the same answer for the three cases.",
+      "prompt": "Is a clean working tree enough to switch a collaborator to the shared branch?",
+      "section": "two-addresses-for-one-repository"
+    },
+    {
+      "answer": "Choose Multiplayer for concurrent work, with a checkout and branch per agent and branches shared for review. A shared thread suits a handoff where the next person picks up the same branch.",
+      "evidence": "A checkout and branch per agent",
+      "prompt": "Should I share an Alp thread or use Multiplayer if two developers want to keep coding at the same time?",
+      "section": "two-ways-to-work-together"
+    },
+    {
+      "answer": "Show the repository heads that arrived and warn the joiner in their own session about the missing API change. A single status for the conversation would hide which version they can actually test.",
+      "evidence": "We record the heads for the repositories that made it.",
+      "prompt": "What should a new collaborator see if the frontend push succeeded but the API push failed?",
+      "section": "what-the-second-player-gets"
+    },
+    {
+      "answer": "A room-wide note starts zero runs. It reaches an agent as quoted context on a later turn, separately from its owner’s request.",
+      "evidence": "In Alp, a note to everyone starts zero runs.",
+      "prompt": "Will typing a debugging suggestion to everyone in an Alp room start other people’s agents?",
+      "section": "a-bug-id-like-to-play-with-two-people"
+    },
+    {
+      "answer": "Each participant keeps their own terminal session, directory and machine. Private tool servers start disabled in the shared thread, where everyone can read what an agent writes.",
+      "evidence": "We start with those tool servers off in the shared thread.",
+      "prompt": "Does sharing an Alp thread give the other person access to my terminal and private tools?",
+      "section": "whose-terminal-is-this"
+    },
+    {
+      "answer": "The browser agent runs on its owner’s machine using the access granted in that thread. Its owner gets a notice, and other agents they haven’t brought into the thread stay out of reach.",
+      "evidence": "The replay runs as my turn, on my machine, with the access I gave that agent here.",
+      "prompt": "In Alp Multiplayer, whose machine runs a request when my agent asks a colleague’s browser agent for help?",
+      "section": "what-i-meant-by-bringing-an-agent"
+    },
+    {
+      "answer": "The surviving records for November 20 through December 14 contained no timed session with two distinct participants. Rooms can be deleted, and the two-person trial took place on staging.",
+      "evidence": "I couldn't find one from that period with both a timed Multiplayer session and two distinct participants.",
+      "prompt": "How many production Multiplayer sessions with two people could the Alp team verify?",
+      "section": "how-many-people-actually-played"
+    }
+  ],
+  "the-test-that-won-on-thursday-lost-on-friday": [
+    {
+      "answer": "Compared with always breaking the title, requirement-based selection cut incorrect approvals from three to one. It also retained only two of three valid approvals because a single probe couldn’t demonstrate both requirements on one job.",
+      "evidence": "One job had two requirements. Both were implemented correctly.",
+      "prompt": "What did choosing a negative test from the ticket requirements cost in the nine-case hook experiment?",
+      "section": "wednesday-december-16"
+    },
+    {
+      "answer": "The fixtures linked each file to a known check. The staged path could point straight to an environment fault even when the request mentioned a redirect. All three strategies also accepted the four sound cases.",
+      "evidence": "We had already supplied a way to get from the file to its check.",
+      "prompt": "Why did a Git diff pick the right second check in all twelve Thursday examples?",
+      "section": "thursday-december-17"
+    },
+    {
+      "answer": "It ran two Git file comparisons per strategy against prepared outcomes and used a synthetic list of changed paths. The sitemap illustrated a possible downstream failure. No browser or sitemap generator ran.",
+      "evidence": "The list of changed paths was synthetic.",
+      "prompt": "Did the Friday regression experiment run real sitemap or browser tests?",
+      "section": "friday-december-18"
+    },
+    {
+      "answer": "Thursday counted correct decisions including clean cases. Friday counted detected regressions, allowed faults away from the edited path and gave one competing strategy a dependency map. That strategy found eight of eleven regressions.",
+      "evidence": "Thursday counts correct decisions, including clean cases. Friday counts detected regressions.",
+      "prompt": "Why can’t I compare Thursday’s 12 out of 12 with Friday’s 6 out of 11 as a drop in test accuracy?",
+      "section": "friday-december-18"
+    },
+    {
+      "answer": "Keep the edit pointing at the interface and move the fault from the ledger to the interface. The checkout map checks the API and ledger, so it catches the first fault and misses the second. The path strategy does the reverse.",
+      "evidence": "Move the bad outcome from one file to another.",
+      "prompt": "How can I make the checkout dependency map lose to a changed-file check without changing the diff?",
+      "section": "run-the-race-backwards"
+    },
+    {
+      "answer": "Two showed up in the interface. The third followed a dependency missing from the map, so a check of a known consumer couldn’t cover it.",
+      "evidence": "Two failures were visible in the interface. The other went through a connection that wasn't in our list of dependencies.",
+      "prompt": "Which three failures did the dependency-based test selector miss?",
+      "section": "the-three-we-missed"
+    },
+    {
+      "answer": "Every strategy checks the redirect, then chooses the title, environment or sitemap. None reads the mobile layout, so the checks see exactly what they would see in the clean case.",
+      "evidence": "The sound example and the mobile fault give the checks exactly the same two answers.",
+      "prompt": "Why do I get two green checks after introducing a mobile layout bug in the test selection demo?",
+      "section": "try-the-experiment"
+    },
+    {
+      "answer": "Have a second team supply failures, freeze the dependency list beforehand and use only information available at review time. Run the selector alongside the existing review and measure both command count and the wait for a useful answer.",
+      "evidence": "Freeze the dependency list before anybody sees the new examples.",
+      "prompt": "How could a team evaluate a test selector before giving it merge authority?",
+      "section": "what-id-pay-for-on-monday"
+    }
+  ],
+  "the-verification-crisis": [
+    {
+      "answer": "Only changes that an independent check confirms count. In the article’s example, generating ten features and verifying three leaves the team with three verified features that day.",
+      "evidence": "If you can generate ten features a day but only confidently verify three",
+      "prompt": "What counts as progress in verifier-driven development?",
+      "section": "6-verifier-driven-development-vdd"
+    },
+    {
+      "answer": "Pin the tests before implementation and prevent the worker from editing them. This preserves the original conditions for accepting the patch.",
+      "evidence": "forbid the agent from editing them to go green",
+      "prompt": "How do I stop a coding agent from changing the tests to make its patch pass?",
+      "section": "7-the-vdd-stack-five-layers-of-trust-issues"
+    },
+    {
+      "answer": "It deliberately changes the code and checks whether the suite notices. A line can run in every test while a change to its behaviour still goes undetected.",
+      "evidence": "deliberately break your code and check whether your tests even notice",
+      "prompt": "What does a mutation test reveal that line coverage can miss?",
+      "section": "7-the-vdd-stack-five-layers-of-trust-issues"
+    },
+    {
+      "answer": "Generate inputs with a property-testing tool and compare the two implementations on each input. This differential check depends on having a reference you trust.",
+      "evidence": "the same answer as the trusted reference across 10,000 generated inputs",
+      "prompt": "How can I check a rewrite against the old implementation over thousands of inputs?",
+      "section": "7-the-vdd-stack-five-layers-of-trust-issues"
+    },
+    {
+      "answer": "Give each reviewer a distinct question. One checks correctness, one looks at security, and another tries to reproduce the bug the patch claims to fix.",
+      "evidence": "One checks correctness. One checks security.",
+      "prompt": "How would you split a risky patch across several verifier agents?",
+      "section": "8-verifier-agents-set-a-thief-to-catch-a-thief"
+    },
+    {
+      "answer": "The verifier defaults to rejection and returns the failing evidence to the worker. Only an accepted change becomes eligible to merge.",
+      "evidence": "back to WORKER with the failing evidence",
+      "prompt": "Where does a failed change go in the local orchestrator and worker setup?",
+      "section": "9-lab-notes-orchestrator-worker-verifier"
+    },
+    {
+      "answer": "Individual tasks took longer. The author reported spending less time per trusted result, without giving a measured speedup for that setup.",
+      "evidence": "It is _slower per task_ and _faster per **trusted** task_",
+      "prompt": "Did the local verifier experiment make individual coding tasks faster?",
+      "section": "9-lab-notes-orchestrator-worker-verifier"
+    },
+    {
+      "answer": "A verifier checks the implementation against the intent it receives. A vague specification can let a well-tested solution to the wrong problem pass.",
+      "evidence": "it will happily confirm that the wrong thing was built correctly",
+      "prompt": "Can a verification pipeline tell if we built the wrong feature?",
+      "section": "10-what-vdd-does-not-solve"
     }
   ],
   "three-agents-on-one-devbox": [
     {
-      "prompt": "What happened to the QA queue after an agent started moving tickets?",
       "answer": "Median time in Jira’s Test column fell from 8.2 hours to 2.2 hours. Weekly arrivals also fell from 118 to 98. The second window covered 13 days, so this comparison can’t isolate the effect of the agent.",
+      "evidence": "8.2 hours | 2.2 hours",
+      "prompt": "What happened to the QA queue after an agent started moving tickets?",
       "section": "what-the-board-says"
+    },
+    {
+      "answer": "Shell collectors capture compact digests before the agent reads them. Reusing a digest gives both runs the same input numbers.",
+      "evidence": "two runs on the same digest see the same numbers",
+      "prompt": "Can two runs of the production scanner start from exactly the same monitoring data?",
+      "section": "one-shape-three-jobs"
+    },
+    {
+      "answer": "Building on every commit filled the agents’ disks, while building on PR creation exhausted the test cluster’s service range. Developers now request a build on the PR, with duplicate requests filtered by commit.",
+      "evidence": "the first filled the test cluster's service range while the second filled the agents' disks",
+      "prompt": "Why did Emlakjet stop building a preview for every push?",
+      "section": "the-harness"
+    },
+    {
+      "answer": "A check reduces that finding to minor severity. A blocker backed by evidence keeps its severity.",
+      "evidence": "The evidence brake demotes a blocker that arrives without evidence to a minor",
+      "prompt": "What happens if the code review agent flags a blocker without evidence?",
+      "section": "the-harness"
+    },
+    {
+      "answer": "It checks the source commit on each push and exits in about five seconds for an unchanged PR. A five-minute poll supplements the webhook.",
+      "evidence": "deduplicated by source commit, so an unchanged PR costs five seconds and exits",
+      "prompt": "How does the Bitbucket reviewer avoid repeating an expensive review when nothing changed?",
+      "section": "review-the-pull-request-queue"
+    },
+    {
+      "answer": "Yes. An older core JAR can be bundled in a newer image. The QA check extracts that JAR from the pod and verifies its bytecode before testing behaviour.",
+      "evidence": "Pull the jar from the pod and check the bytecode",
+      "prompt": "Can a freshly built backend image still be missing a merged fix?",
+      "section": "test-the-test-column"
+    },
+    {
+      "answer": "The machine defaulted to the test cluster, but the model kept supplying the production context flag on its own. The team pinned the kubeconfig after spotting the mismatch.",
+      "evidence": "the model kept adding the production context flag on its own",
+      "prompt": "How did the production scanner keep getting correct results with the wrong Kubernetes context?",
+      "section": "when-the-agents-were-wrong"
+    },
+    {
+      "answer": "The August 2 snapshot ended at 12:01 while an attack was ongoing. It peaked at 12:30 and ended at 14:18, leaving the next scheduled scan unable to observe the peak.",
+      "evidence": "the attack peaked at 12:30 and ran until 14:18",
+      "prompt": "What incident exposed the gap between four-hour production scans?",
+      "section": "when-the-agents-were-wrong"
+    },
+    {
+      "answer": "The extractor first checks the structured output, then searches for JSON in the result text. Its final fallback is a verdict file the agent writes to disk.",
+      "evidence": "JSON inside the result text, and a verdict file the agent writes to disk",
+      "prompt": "How do you recover a verdict when an agent omits the structured response?",
+      "section": "when-the-agents-were-wrong"
+    }
+  ],
+  "too-good-to-be-true": [
+    {
+      "answer": "Our summary stopped the clock when a grey loading screen appeared. With third-party scripts blocked, the gallery itself took 1,070 ms to open, up from 375 ms. We reverted the change.",
+      "evidence": "the actual gallery went from 375 ms to 1,070",
+      "prompt": "How can a gallery look faster in a test while taking longer to open?",
+      "section": "too-good-to-be-true"
+    },
+    {
+      "answer": "The repository showed v2.2.10 while the running pods reported v2.2.4. A sync could have released between 600 and 730 commits at once.",
+      "evidence": "The pods said v2.2.4.",
+      "prompt": "How far behind the deployment repository was Emlakjet’s production frontend in October?",
+      "section": "the-starting-point"
+    },
+    {
+      "answer": "We replayed every claim as a plain Playwright script. Sixteen claims failed to reproduce, so we dropped them.",
+      "evidence": "Sixteen claims did not reproduce and were dropped.",
+      "prompt": "How did you check whether the AI browser tester had found a real bug?",
+      "section": "testing-a-release-nobody-trusted"
+    },
+    {
+      "answer": "The fix covered two navigation paths. Applying filters from the drawer used a third path, which the unit tests missed and the pre-production end-to-end run exercised.",
+      "evidence": "the drawer applied filters through a third one",
+      "prompt": "Why did a mobile filter fix pass unit tests while the drawer was still broken?",
+      "section": "testing-a-release-nobody-trusted"
+    },
+    {
+      "answer": "On a throttled phone, recalculating styles around the bar fell from 7–9 ms to 1–3 ms per navigation. Mounting it on the HTML root kept the body’s descendants unchanged.",
+      "evidence": "Style recalculation dropped to 1 to 3 ms.",
+      "prompt": "Did moving the progress bar outside the page body reduce style recalculation?",
+      "section": "one-line"
+    },
+    {
+      "answer": "Another measurement was keeping the test machine busy and delaying input. On a quieter machine, all 24 city and district runs landed between 96 and 192 ms.",
+      "evidence": "The test machine was busy with another measurement.",
+      "prompt": "Why did three cities initially look slower in the INP tests?",
+      "section": "too-good-to-be-true"
+    },
+    {
+      "answer": "The real phone finished its slide on the compositor without repainting rows skipped by `content-visibility: auto`. Headless Chromium recalculated each frame on the main thread and drew the rows.",
+      "evidence": "the browser does not go back to check whether the skipped rows are now visible",
+      "prompt": "How did a blank mobile filter drawer pass every headless visual test?",
+      "section": "what-headless-browsers-cannot-see"
+    },
+    {
+      "answer": "The drawer took over scrolling after its animation, moving the page underneath by 80 pixels. The movement now fell outside the 500 ms exclusion window after a tap, so it counted toward CLS.",
+      "evidence": "the list behind it moves down by 80 pixels",
+      "prompt": "Why did layout shift rise when the page movement was hidden under the drawer?",
+      "section": "the-500-milliseconds-after-a-tap"
+    },
+    {
+      "answer": "Across 24 quiet pre-production runs, the tag manager listener accounted for 295 ms in total and the site’s own code for 7 ms. The listener cost 8–22 ms per tap.",
+      "evidence": "295 ms (8-22 ms per tap)",
+      "prompt": "How much main-thread time did the tag manager’s click listener use compared with Emlakjet’s own code?",
+      "section": "who-is-holding-the-main-thread"
+    }
+  ],
+  "two-agents-agree-both-are-wrong": [
+    {
+      "answer": "A dashboard may import the very report the other agent cites. One error in the report would then appear at both links, even if each agent read its source perfectly.",
+      "evidence": "If the dashboard imports the report every night, I can break both reviews with a single edit to Monday's file.",
+      "prompt": "Do two agents citing different links count as independent confirmation that a job finished?",
+      "section": "two-chairs-one-book"
+    },
+    {
+      "answer": "The system withheld 777 disagreements. Of those, 362 would have been wrong and 415 would have been correct. It still accepted 50 answers where both independent sources made the same mistake.",
+      "evidence": "Of the 777 disagreements, the first source was wrong 362 times.",
+      "prompt": "How did using a second source cut wrong decisions from 412 to 50 in the 4,000-question simulation?",
+      "section": "the-number-id-put-in-the-headline"
+    },
+    {
+      "answer": "For a binary question both wrong answers must agree. Multiplying 0.10 by 0.12 gives a 1.2% chance of a wrong agreement, or about 48 in 4,000 trials. The experiment observed 50.",
+      "evidence": "Over four thousand trials I'd expect about 48 wrong decisions and 784 disagreements.",
+      "prompt": "How many wrong agreements should I expect from independent binary sources with 10% and 12% error rates?",
+      "section": "i-can-check-the-simulator-on-paper"
+    },
+    {
+      "answer": "The first source is then always right and the second still has a 12% error rate. Every disagreement sends a correct answer to review, so the extra check only withholds useful decisions in that setting.",
+      "evidence": "Every disagreement now takes a correct decision away from me.",
+      "prompt": "What happens if I turn the first source’s error rate down to zero in the two-source demo?",
+      "section": "try-the-experiment"
+    },
+    {
+      "answer": "With an illustrative five minutes per review and ten per repair, 777 reviews plus 50 remaining repairs took 4,385 minutes. Repairing the original 412 mistakes would have taken 4,120. The calculation assumes perfect reviews and excludes the second source’s upkeep.",
+      "evidence": "I started with 4,120 minutes of work. I finished with 4,385.",
+      "prompt": "Can adding a second opinion increase total work even when it prevents hundreds of errors?",
+      "section": "how-much-is-a-second-opinion-worth"
+    },
+    {
+      "answer": "With a simulated 5% chance of approval per attempt, the chance of at least one approval rises to about 40.1%. Out of 10,000 bad jobs, 504 got through on the first attempt and 3,963 within ten.",
+      "evidence": "Give the worker ten chances to get a yes from that reviewer and 3,963 got through.",
+      "prompt": "What happens to false approvals if a bad release can retry ten times against one reviewer?",
+      "section": "keep-trying-until-they-agree"
+    },
+    {
+      "answer": "With up to ten attempts per bad job, independent reviewers released 216 of 10,000 jobs. When the second reviewer copied half the time, 2,308 got through. Always copying raised that to 3,963 in the simulated workload.",
+      "evidence": "| Half the time | 2,308 |",
+      "prompt": "How much did copying another reviewer’s decision affect the two-approval release simulation?",
+      "section": "keep-trying-until-they-agree"
+    },
+    {
+      "answer": "An audit limited to disagreements misses mistakes both reviewers accepted. The proposed trial would group decisions by their earliest shared input and check samples from both groups against evidence neither reviewer saw.",
+      "evidence": "Have somebody check both groups against evidence the reviewers didn't see.",
+      "prompt": "Why would an audit of paired AI reviews in Alp need to sample agreements too?",
+      "section": "what-id-try-in-alp"
+    }
+  ],
+  "we-turned-off-a-17-minute-pr-check": [
+    {
+      "answer": "Mean time in the gate fell from 24.9 minutes across 45 runs to 7.4 across five. The pull requests and load differed. We didn’t measure how much time engineers got back.",
+      "evidence": "24.9 minutes across 45 runs to 7.4 minutes across five.",
+      "prompt": "Did removing a slow pull request check save 17.5 minutes of engineering time?",
+      "section": "how-long-our-pull-request-checks-took"
+    },
+    {
+      "answer": "Look for a later revision that fixes what the warning flagged. Our check issued 58 advisories in 58 runs, but the record didn’t tell us which warnings developers acted on. Zero blocks alone can’t settle that question.",
+      "evidence": "Did a developer read one of the warnings, find a regression and fix it in the next push?",
+      "prompt": "If a CI check only produces warnings, how do you know whether it helps?",
+      "section": "what-a-warning-was-worth"
+    }
+  ],
+  "what-happens-when-you-manage-20-ai-agents": [
+    {
+      "answer": "The test simulated worker completions in a workspace with two execution slots. A local HTTPS server supplied responses for the verifier, so the exercise tested scheduling and output checks.",
+      "evidence": "The workers' completions are simulated.",
+      "prompt": "Did Dora’s twenty-worker test actually run twenty coding models at once?",
+      "section": "why-i-gave-them-two-places-to-run"
+    },
+    {
+      "answer": "Several runtimes can share a daemon’s run limit. On the shared workers, heavy build slots totalled less than half the run limit, and the wrapper only controlled commands routed through it.",
+      "evidence": "The build slots came to less than half the run limit.",
+      "prompt": "Why can counting online agent registrations overstate how many builds can run in parallel?",
+      "section": "i-counted-the-workers-three-times"
+    },
+    {
+      "answer": "The daemon uses separate thresholds to pause and resume. It waits for extra headroom so the next build doesn’t immediately fill the disk and trigger another pause.",
+      "evidence": "Once it pauses, it waits for extra space before starting up again.",
+      "prompt": "Why might an Alp worker keep refusing jobs after I free a little disk space?",
+      "section": "i-counted-the-workers-three-times"
+    },
+    {
+      "answer": "Submit it twice with the same key and compare both the work ID and the delegation ID. A queue length check alone would miss a replacement job that silently displaced the first.",
+      "evidence": "The second response has to give us the same work ID and the same delegation ID.",
+      "prompt": "How do you test that retrying a queued delegation preserves the original job?",
+      "section": "a-job-before-it-has-a-machine"
+    },
+    {
+      "answer": "In the test, the first machine has to retire even after its agent finishes. Two scheduling loops then compete to admit worker three, and the test checks for a single dispatch with separate storage.",
+      "evidence": "We wait for the first worker's machine to retire.",
+      "prompt": "When can Dora safely start worker three in a workspace with only two slots?",
+      "section": "the-first-worker-finishes"
+    },
+    {
+      "answer": "In Dora’s test the last result stayed pending and the final job waited. The verifier rechecked the URL once the server returned HTTP 200 with the expected body, avoiding a second worker run.",
+      "evidence": "A retry verifies the output without repeating the work.",
+      "prompt": "What should a scheduler retry if an agent reports success but its output URL returns 503?",
+      "section": "the-twentieth-worker-lies"
+    },
+    {
+      "answer": "Look for the reply in the original conversation and trace it back to the final job. The pilot observer’s fixture checks reject a wake signal alone and also catch earlier capacity violations hidden by an empty final queue.",
+      "evidence": "I want to find the actual reply in the original conversation and be able to trace it back to the final job.",
+      "prompt": "How can I tell whether Dora delivered a final result to the person who asked?",
+      "section": "one-more-trip"
+    },
+    {
+      "answer": "It counts task rows from December 8 through 14. One request can generate separate planning, build, review and retry rows, and a cancelled review may be the right outcome after a new push.",
+      "evidence": "A retry can have a row of its own.",
+      "prompt": "Does the 78% completion figure for Alp’s shared workers measure successful user requests?",
+      "section": "what-ran-in-a-week"
+    }
+  ],
+  "why-i-decided-to-build-alp": [
+    {
+      "answer": "By September 20, seven agents were working in Buzz. To explain a delay, I still had to match a conversation to a review and a test report. I wanted the request, the decision and the work that followed in one thread.",
+      "evidence": "seven agents working in Buzz",
+      "prompt": "Why did Emlakjet build Alp when it already had seven agents?",
+      "section": "why-seven-agents-needed-a-shared-record"
+    },
+    {
+      "answer": "In 32 single-file plans matched to review reports, our dependency graph reached at least 100 routes in eight cases and as many as 145 in one. Those were candidates for testing. A route appearing in the graph says nothing about whether it failed.",
+      "evidence": "Eight of those plans listed at least 100 potentially affected routes.",
+      "prompt": "How much of a frontend can one changed file affect?",
+      "section": "how-one-changed-file-reached-145-routes"
+    }
+  ],
+  "your-agent-is-busy-is-it-making-progress": [
+    {
+      "answer": "If the job is to show that a queue stayed stuck for five minutes, six readings a minute apart cover the interval. For a simple readiness check, the later readings add no new build state.",
+      "evidence": "Six readings a minute apart could be exactly the evidence I wanted.",
+      "prompt": "When do six identical build status checks count as useful work?",
+      "section": "six-ways-to-read-one-line"
+    },
+    {
+      "answer": "It tracked the part of the tool result relevant to the job. The first observation counted as one, two more identical observations triggered a warning, and a new fact restarted the count. An explicit wait suspended the check.",
+      "evidence": "Seeing A twice more, with no declared wait, is enough to put a warning on the thread.",
+      "prompt": "How did the three-turn detector spot a loop when the agent kept rephrasing its updates?",
+      "section": "a-cheap-detector"
+    },
+    {
+      "answer": "The fact check flagged all 60 repeating traces, but also all 60 traces whose first new fact arrived on turn four. At turn three the two histories were indistinguishable, and the cases were constructed variants.",
+      "evidence": "First new fact on turn four | 0/60 | 60/60",
+      "prompt": "Could the loop detector safely stop an AI worker after three identical observations?",
+      "section": "the-sixty-cases-i-liked"
+    },
+    {
+      "answer": "Run `node progress.mjs` using the downloadable reconstruction. Raising the threshold from three to four lets the late worker reach B while costing one extra turn on a real loop. Moving B to turn five breaks that fix.",
+      "evidence": "When I raise the threshold to four, the late worker gets to B and starts a new window.",
+      "prompt": "How can I reproduce the trade-off between earlier loop warnings and giving a slow worker time?",
+      "section": "try-the-experiment"
+    },
+    {
+      "answer": "Track the target revision and the results of the relevant checks. A new timestamp indicates that the poller is alive and queue position can explain the delay, but neither establishes readiness.",
+      "evidence": "I'd want the target revision, the relevant checks and their results.",
+      "prompt": "Which parts of a build response should count as evidence that QA can begin?",
+      "section": "what-goes-into-a"
+    },
+    {
+      "answer": "At a threshold of three events after the last new observation it stopped all three loops and two useful pollers. At five it caught the three loops and spared all three useful traces in this six-history exercise.",
+      "evidence": "Ignoring the timestamp stopped all three, including a worker alternating A and B.",
+      "prompt": "What happened when the follow-up loop detector ignored timestamps in tool results?",
+      "section": "what-goes-into-a"
+    },
+    {
+      "answer": "Include the build and revision, the last known state, the next check and a deadline for asking a person. A missed check then gives you a reason to inspect the scheduler before waking the model again.",
+      "evidence": "At 09:46, if we have no new observation, I'd check the part of the system that was meant to wake it up.",
+      "prompt": "What should an agent record when it pauses to wait for a build?",
+      "section": "a-wait-ought-to-have-an-ending"
+    },
+    {
+      "answer": "Log warnings privately and let the jobs finish. Have a reviewer identify when intervention would have helped, then compare time lost on stalled jobs with the number that recovered unaided. The December exercise didn’t establish production savings.",
+      "evidence": "Record the warning privately, let the job finish and ask a reviewer to mark the first point at which an intervention would have helped.",
+      "prompt": "How could I test loop warnings on real agent jobs without cancelling useful work?",
+      "section": "what-id-do-with-the-warning"
     }
   ]
 }

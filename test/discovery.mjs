@@ -39,22 +39,23 @@ if(!preview){
 }
 console.log(outputDir+': '+posts.length+' Markdown articles match HTML and Atom.')
 
-const questions = load(read('questions/index.html'))
+assert(!existsSync(outputDir+'/questions/index.html'))
 const promptSet = new Set()
 const sourceQuestions=JSON.parse(readFileSync('src/_data/questions.json','utf8'))
 for(const post of posts){
   const article=load(read(post.slug+'.html'))
-  assert.deepEqual(post.questions,sourceQuestions[post.slug] ?? [])
-  for(const item of post.questions){
-    assert(!promptSet.has(item.prompt),item.prompt)
-    promptSet.add(item.prompt)
-    const section=questions('section[id="'+item.section+'"]')
-    assert.equal(section.length,1,item.prompt)
-    assert.equal(section.find('h2').text(),item.prompt)
-    assert.equal(section.find('p').text(),item.answer)
-    const url=post.url+'#'+item.section
-    assert.equal(new URL(section.find('a').attr('href'),post.url).href,url)
-    assert.equal(article('.prose h2[id="'+item.section+'"]').length,1,url)
+  const samples=sourceQuestions[post.slug] ?? []
+  const text=read(post.slug+'.md')
+  assert.deepEqual(post.questions,samples.map(({prompt,answer,section})=>({prompt,answer,section})))
+  for(const {prompt,answer,section,evidence} of samples){
+    const key=prompt.toLowerCase().replace(/[^a-z0-9]/g,'')
+    assert(!promptSet.has(key),prompt)
+    promptSet.add(key)
+    const url=post.url+'#'+section
+    assert.equal(article('.prose h2[id="'+section+'"]').length,1,url)
+    const passage=text.split('<!-- section: '+section+' -->')[1]?.split('<!-- section: ')[0]
+    assert(prompt.endsWith('?') && prompt.length<=240 && answer.length>30,prompt)
+    assert(evidence.length>=15 && passage?.includes(evidence),url+' missing evidence for '+prompt)
   }
   if(article('.model').length===0){
     assert.equal(article('script[src="/motion/article.js"]').length,0)
@@ -67,5 +68,5 @@ for(const post of posts){
   }
 }
 if(preview)for(const slug of Object.keys(sourceQuestions))assert(posts.some(post=>post.slug===slug),slug)
-assert.equal(questions('main section[id]').length,promptSet.size)
+assert(promptSet.size>=200,'At least 200 unique reader questions must have a source.')
 console.log(outputDir+': '+promptSet.size+' answers point to visible source sections.')
