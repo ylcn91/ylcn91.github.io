@@ -5,7 +5,7 @@ server.listen(0,'127.0.0.1')
 await once(server,'listening')
 try {
   const base='http://127.0.0.1:'+server.address().port
-  for(const path of ['/alp','/alp/older','/whoami']){
+  for(const path of ['/alp','/alp/older','/whoami','/questions']){
     const first=await fetch(base+path+'?preview=1',{redirect:'manual'})
     assert.equal(first.status,308)
     assert.equal(first.headers.get('location'),path+'/?preview=1')

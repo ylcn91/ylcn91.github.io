@@ -58,3 +58,9 @@ IBM Plex Sans is the locally served variable family for titles, copy, and naviga
 The build creates identical Markdown directories at `/llms.txt` and `/llms.md`, plus `/articles.json` with titles, summaries, dates and section anchors. Replace a post's `.html` extension with `.md` for a readable copy. The copy links to the canonical HTML article. These files come from the rendered posts in each build. They share the same publication filter as the feed.
 
 `npm test` checks the two outputs separately. Never upload `.cache/preview` as a Pages artifact.
+
+## Engineering questions
+
+`src/_data/questions.json` pairs a reader's question with a short answer, keyed by the article slug. The section must be an existing level-two heading ID in that article. Use a unique section ID for each entry. The server-rendered `/questions/` page links directly to the evidence. Only posts present in that build contribute answers. Include sample size, conditions and observed limits in the answer itself. Label proposals and synthetic experiments explicitly.
+
+For a manual check after publishing, ask the questions without suggesting the site. Compare the returned answer and source, including the section, with the entries in `/articles.json`. Record the product, date, citation and any missing limitation separately from search impressions. The local checks verify the available answers and links, not rankings or third-party citations.

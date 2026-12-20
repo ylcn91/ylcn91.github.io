@@ -38,3 +38,34 @@ if(!preview){
   }
 }
 console.log(outputDir+': '+posts.length+' Markdown articles match HTML and Atom.')
+
+const questions = load(read('questions/index.html'))
+const promptSet = new Set()
+const sourceQuestions=JSON.parse(readFileSync('src/_data/questions.json','utf8'))
+for(const post of posts){
+  const article=load(read(post.slug+'.html'))
+  assert.deepEqual(post.questions,sourceQuestions[post.slug] ?? [])
+  for(const item of post.questions){
+    assert(!promptSet.has(item.prompt),item.prompt)
+    promptSet.add(item.prompt)
+    const section=questions('section[id="'+item.section+'"]')
+    assert.equal(section.length,1,item.prompt)
+    assert.equal(section.find('h2').text(),item.prompt)
+    assert.equal(section.find('p').text(),item.answer)
+    const url=post.url+'#'+item.section
+    assert.equal(new URL(section.find('a').attr('href'),post.url).href,url)
+    assert.equal(article('.prose h2[id="'+item.section+'"]').length,1,url)
+  }
+  if(article('.model').length===0){
+    assert.equal(article('script[src="/motion/article.js"]').length,0)
+    for(const table of article('.prose table').toArray())assert(article(table).find('caption').text(),post.slug)
+    for(const f of article('figure.plate').toArray()){
+      const caption=article(f).find('figcaption').text()
+      assert(caption.length>30)
+      assert(read(post.slug+'.md').includes(caption))
+    }
+  }
+}
+if(preview)for(const slug of Object.keys(sourceQuestions))assert(posts.some(post=>post.slug===slug),slug)
+assert.equal(questions('main section[id]').length,promptSet.size)
+console.log(outputDir+': '+promptSet.size+' answers point to visible source sections.')

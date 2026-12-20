@@ -1,0 +1,97 @@
+{
+  "why-i-decided-to-build-alp": [
+    {
+      "prompt": "Why did Emlakjet build Alp when it already had seven agents?",
+      "answer": "By September 20, seven agents were working in Buzz. To explain a delay, I still had to match a conversation to a review and a test report. I wanted the request, the decision and the work that followed in one thread.",
+      "section": "why-seven-agents-needed-a-shared-record"
+    },
+    {
+      "prompt": "How much of a frontend can one changed file affect?",
+      "answer": "In 32 single-file plans matched to review reports, our dependency graph reached at least 100 routes in eight cases and as many as 145 in one. Those were candidates for testing. A route appearing in the graph says nothing about whether it failed.",
+      "section": "how-one-changed-file-reached-145-routes"
+    }
+  ],
+  "how-ai-changed-my-job-as-a-cto": [
+    {
+      "prompt": "How did coding agents change your day as a CTO?",
+      "answer": "I spend less time opening previews and reading individual diffs. I can now run follow-up comparisons on my own before asking an engineer to interrupt their work. I end up investigating more issues.",
+      "section": "what-i-did-with-the-time"
+    },
+    {
+      "prompt": "Who should decide whether to delay analytics tags for a faster page?",
+      "answer": "Delaying vendor tags improved our PageSpeed score by six to ten points in tests. Marketing and the tag manager owner still needed to weigh the risk to early clicks. The test measured speed, and we had no evidence that a click had actually been lost.",
+      "section": "who-uses-the-click-data"
+    }
+  ],
+  "testing-cookie-consent-across-subdomains": [
+    {
+      "prompt": "How did a QA agent approve cookie consent without testing it?",
+      "answer": "The report marked the requirement satisfied even though the agent had made no choice in the banner. The browser harness blocked the consent integration during layout checks. We added an exception and changed the validator to reject a PASS with a required check left unmeasured.",
+      "section": "why-the-automated-check-missed-it"
+    },
+    {
+      "prompt": "How can I tell if a cookie preference really carried over to another subdomain?",
+      "answer": "Choose a value that differs from the second site's default. Visit the second subdomain in the same session and in a fresh session. Only the first should show the changed value. This is a proposed control for a false pass.",
+      "section": "how-to-test-whether-a-cookie-preference-carried-over"
+    }
+  ],
+  "we-turned-off-a-17-minute-pr-check": [
+    {
+      "prompt": "Did removing a slow pull request check save 17.5 minutes of engineering time?",
+      "answer": "Mean time in the gate fell from 24.9 minutes across 45 runs to 7.4 across five. The pull requests and load differed. We didn’t measure how much time engineers got back.",
+      "section": "how-long-our-pull-request-checks-took"
+    },
+    {
+      "prompt": "If a CI check only produces warnings, how do you know whether it helps?",
+      "answer": "Look for a later revision that fixes what the warning flagged. Our check issued 58 advisories in 58 runs, but the record didn’t tell us which warnings developers acted on. Zero blocks alone can’t settle that question.",
+      "section": "what-a-warning-was-worth"
+    }
+  ],
+  "an-interview-that-starts-with-a-passing-test": [
+    {
+      "prompt": "What debugging exercise would you try in an interview where AI tools are allowed?",
+      "answer": "I’d give the candidate a fictional shortlist app and a passing test. Removing an apartment appears to work until the page reloads. The task is to reproduce the complaint and distinguish a delayed reply from a delayed write. This is an interview proposal.",
+      "section": "a-late-reply-and-a-late-write"
+    },
+    {
+      "prompt": "Why can a regression test hang after a correct fix for out-of-order writes?",
+      "answer": "The test waits for the remove before releasing a paused save. With serialized writes, the remove waits for the save. Let the ready work run, release the save and drain the queue before checking both the UI and the stored value.",
+      "section": "a-test-that-can-break-a-good-fix"
+    }
+  ],
+  "the-agent-said-done-what-did-we-verify": [
+    {
+      "prompt": "Can an agent report its work accurately and still fail verification?",
+      "answer": "Yes. In a controlled SQLite example, a report can correctly list writes to staging and demo even though the request allowed staging only. The verifier needs both the recorded effects and the permitted destinations. The experiment used generated writes.",
+      "section": "two-rows-in-sqlite"
+    }
+  ],
+  "i-gave-my-company-a-brain-then-i-tested-it": [
+    {
+      "prompt": "How do you test whether a company knowledge assistant knows when to abstain?",
+      "answer": "Keep the documents fixed and ask for details they omit. In a test set of 20 questions, ten lacked a supported answer. The system withheld an answer on only two of those ten. A related document can still lack the specific fact requested.",
+      "section": "keep-the-company-change-the-questions"
+    }
+  ],
+  "one-agent-for-the-whole-company": [
+    {
+      "prompt": "How did you change the way agents ask people for decisions?",
+      "answer": "Only three of 291 inbox items had been opened in our October snapshot. We stopped broadcasting stalled work to every administrator and assigned each waiting step to one person. The open count doesn’t tell us how many decisions happened elsewhere.",
+      "section": "the-bottleneck-moved-to-people"
+    }
+  ],
+  "too-good-to-be-true": [
+    {
+      "prompt": "How can a gallery look faster in a test while taking longer to open?",
+      "answer": "Our summary stopped the clock when a grey loading screen appeared. With third-party scripts blocked, the gallery itself took 1,070 ms to open, up from 375 ms. We reverted the change.",
+      "section": "too-good-to-be-true"
+    }
+  ],
+  "three-agents-on-one-devbox": [
+    {
+      "prompt": "What happened to the QA queue after an agent started moving tickets?",
+      "answer": "Median time in Jira’s Test column fell from 8.2 hours to 2.2 hours. Weekly arrivals also fell from 118 to 98. The second window covered 13 days, so this comparison can’t isolate the effect of the agent.",
+      "section": "what-the-board-says"
+    }
+  ]
+}

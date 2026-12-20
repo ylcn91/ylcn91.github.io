@@ -4,6 +4,6 @@ eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% for path in ["/","/archive","/whoami/","/alp/"] %}<url><loc>{{ site.url }}{{ path }}</loc></url>
+{% for path in ["/","/archive","/questions/","/whoami/","/alp/"] %}<url><loc>{{ site.url }}{{ path }}</loc></url>
 {% endfor %}{% for p in collections.writing %}<url><loc>{{ site.url }}{{ p.url }}</loc></url>
 {% endfor %}</urlset>

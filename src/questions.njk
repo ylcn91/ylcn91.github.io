@@ -1,0 +1,20 @@
+---
+layout: base.njk
+title: Engineering questions
+share: questions
+description: Short answers from Yalçın Doksanbir’s engineering work, with links to the original experiments, measurements and decisions.
+permalink: /questions/
+---
+<section class="questions">
+  <h1>Engineering questions<span>.</span></h1>
+  <p class="standfirst">Each answer links to the part of the original post where you can check the details.</p>
+  {% for post in collections.writing %}
+    {% for item in questions[post.fileSlug] %}
+    <section id="{{ item.section }}">
+      <h2>{{ item.prompt | escape }}</h2>
+      <p>{{ item.answer | escape }}</p>
+      <a href="{{ post.url }}#{{ item.section }}">{{ post.data.title | escape }} ↗</a>
+    </section>
+    {% endfor %}
+  {% endfor %}
+</section>
