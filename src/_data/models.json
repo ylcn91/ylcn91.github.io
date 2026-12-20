@@ -124,5 +124,47 @@
     "A brass alarm clock watching a pull request, with the last verified state in its window",
     "Miss a check",
     "Reset the clock"
+  ],
+  "the-agent-said-done-what-did-we-verify": [
+    "tester",
+    "A brass balance weighing a sealed report against two parcels labelled stage and demo",
+    "Check permission",
+    "Read the report"
+  ],
+  "exit-zero-evidence-missing": [
+    "inspector",
+    "Toy ducks on a carousel passing through a scanner that should catch two misplaced commas",
+    "Inject a title fault",
+    "Reset the line"
+  ],
+  "your-agent-is-busy-is-it-making-progress": [
+    "runner",
+    "A clockwork robot jogging on an endless road around a tiny globe",
+    "Add a new fact",
+    "Repeat the same fact"
+  ],
+  "two-agents-agree-both-are-wrong": [
+    "scholar",
+    "Two robot astronomers sharing a model of the sky on a pop-up star atlas",
+    "Separate the sources",
+    "Share one source"
+  ],
+  "the-test-that-won-on-thursday-lost-on-friday": [
+    "racing",
+    "A mechanical horse race comparing fixed, path and dependency checks",
+    "Change the course",
+    "Return to Thursday"
+  ],
+  "my-agent-forgot-what-it-just-read": [
+    "tape",
+    "A little robot reading a paper loop through two motorised spools",
+    "Keep short notes",
+    "Keep full records"
+  ],
+  "both-facts-were-true-never-at-the-same-time": [
+    "clocks",
+    "A pair of brass clocks marking separate observations from Git and SQLite",
+    "Read together",
+    "Read separately"
   ]
 }

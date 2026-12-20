@@ -1,3 +1,4 @@
+import {labModels} from './sabah-lab.js'
 import * as T from 'three'
 import {box,cyl,shape,group,label,display,cord,black,bone,teal,orange,batch} from './kit.js'
 import {loadObject,decal,joint} from './object.js'
@@ -234,7 +235,8 @@ function handmade(id,root){
 
 export async function exhibit(id,root,host){
  let spec
- if(alpEssays[id])spec=await alpEssays[id](root)
+ if(labModels[id])spec=await labModels[id](root)
+ else if(alpEssays[id])spec=await alpEssays[id](root)
  else if(id==='devbox')spec=await devbox(root)
  else if(id==='chat')spec=await handsets(root)
  else if(['proof','batch','test','patch'].includes(id))spec=handmade(id,root)

@@ -111,13 +111,32 @@ const illustrations = {
   'what-happens-when-you-manage-20-ai-agents':['slots','receipts'],
   'i-gave-my-company-a-brain-then-i-tested-it':['challenge','evidence'],
   'the-caption-was-right-the-voice-was-wrong':['tape','relay'],
-  'auto-mation':['volume','watch']
+  'auto-mation':['volume','watch'],
+  'the-agent-said-done-what-did-we-verify':['job-scope','approvals','attempts'],
+  'exit-zero-evidence-missing':['stages','rejection','scores'],
+  'your-agent-is-busy-is-it-making-progress':['treadmill','facts','late'],
+  'two-agents-agree-both-are-wrong':['copies','sources','trade'],
+  'the-test-that-won-on-thursday-lost-on-friday':['probe','course','detour'],
+  'my-agent-forgot-what-it-just-read':['evict','room','third'],
+  'both-facts-were-true-never-at-the-same-time':['crossing','counters','revision']
 }
 for(const [slug,names] of Object.entries(illustrations)){
   const $=page('/'+slug+'.html')
   assert.equal($('script[src="/assets/plates.js"]').length,1)
   assert.equal($('link[href="/assets/plates.css"]').length,1)
   assert.deepEqual($('.prose .plate').map((_,el)=>el.attribs['data-plate']).get(),names)
+  if(names.length===3){
+    const extra={'both-facts-were-true-never-at-the-same-time':'delivery','two-agents-agree-both-are-wrong':'retries'}[slug]
+    assert.equal($('.prose [data-lab]').length,extra?2:1)
+    if(extra)assert.equal($('.prose [data-lab]').last().attr('data-lab'),extra)
+    assert.equal($('.prose a[download][href^="/assets/lab/"]').length,1)
+    assert.equal($('.lead a.link').text().trim(),'All writing')
+    assert.equal($('.latest.next h2').text(),'Keep reading')
+    assert.equal($('.latest.next .row').length,2)
+    assert.doesNotMatch($.html(), /sabah[ -]lab/i)
+    assert.equal($('.latest.next .row[href="/'+slug+'.html"]').length,0)
+    assert.equal($('script[src="/assets/lab/bench.js"]').length,1)
+  }
   for(const name of names){
     const figure=$('#figure-'+name)
     assert.ok(figure.find('svg.engraving [data-track]').length)
@@ -165,7 +184,7 @@ const articles=front('.featured a, .latest .row').toArray().map(a=>a.attribs.hre
 assert.equal(articles.length,9)
 assert.equal(new Set(articles).size,9,'Distinct front-page stories')
 assert.equal(front('.featured img, .latest .row img').length,9)
-for(const name of ['basic','receipt','aerostat','qa','review','watch','chat','console','office','radar','enterprise','store','debt','relay','memory','microphone']){
+for(const name of ['basic','receipt','aerostat','qa','review','watch','chat','console','office','radar','enterprise','store','debt','relay','memory','microphone','tester','inspector','runner','scholar']){
   const model=readFileSync('_site/assets/objects/'+name+'.glb')
   assert.equal(model.subarray(0,4).toString(),'glTF',name)
   assert.equal(model.readUInt32LE(8),model.length,name)
