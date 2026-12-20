@@ -211,7 +211,10 @@ assert.match(read('/favicon.svg'),/<title>91\.<\/title>/)
 const articles=front('.featured a, .latest .row').toArray().map(a=>a.attribs.href)
 assert.equal(articles.length,9)
 assert.equal(new Set(articles).size,9,'Distinct front-page stories')
-assert.equal(front('.featured img, .latest .row img').length,9)
+for(const link of front('.featured a, .latest .row').toArray()){
+  const slug=link.attribs.href.slice(1,-5)
+  assert.equal(front(link).find('img').length,models[slug]?1:0,slug+' homepage artwork')
+}
 for(const name of ['basic','receipt','aerostat','qa','review','watch','chat','console','office','radar','enterprise','store','debt','relay','memory','microphone','tester','inspector','runner','scholar']){
   const model=readFileSync('_site/assets/objects/'+name+'.glb')
   assert.equal(model.subarray(0,4).toString(),'glTF',name)
@@ -219,7 +222,12 @@ for(const name of ['basic','receipt','aerostat','qa','review','watch','chat','co
   assert(model.length<2_000_000,name+' model weight')
 }
 assert.equal(page('/beliefs-with-receipts.html')('.prose h2[id]').length,16)
-assert.equal(page('/archive.html')('.row img').length,expected)
+const archive=page('/archive.html')
+for(const el of archive('.row').toArray()){
+  const slug=el.attribs.href.slice(1,-5)
+  assert.equal(archive(el).hasClass('text-only'),!models[slug],slug+' row layout')
+  assert.equal(archive(el).find('img').length,models[slug]?1:0,slug+' thumbnail')
+}
 const thoughts=page('/index.html')('.latest + #thoughts')
 assert.equal(thoughts.find('button.typewriter canvas').length,1)
 assert.equal(thoughts.find('.typewriter img[loading="lazy"]').attr('src'),'/assets/typewriter.webp')

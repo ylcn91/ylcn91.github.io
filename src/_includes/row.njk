@@ -1,5 +1,5 @@
-<a class="row" href="{{ p.url }}" data-search="{{ (p.data.title + ' ' + p.data.description + ' ' + (p.data.tags or []) | join(' ')) | escape }}">
-  {% set art = models[p.page.fileSlug] %}
+{% set art = models[p.page.fileSlug] %}
+<a class="row{% if not art %} text-only{% endif %}" href="{{ p.url }}" data-search="{{ (p.data.title + ' ' + p.data.description + ' ' + (p.data.tags or []) | join(' ')) | escape }}">
   {% if art %}<img src="/assets/thumbs/{{ art[0] }}.webp" alt="" loading="lazy" width="280" height="200">{% endif %}
   <time datetime="{{ p.date | iso }}">{{ p.date | prettyDate }}</time>
   <span>{{ p.data.title | escape }}</span>

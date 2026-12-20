@@ -9,7 +9,7 @@ The workstation is a live Three.js scene. Keep the screen, hardware and lighting
 The separate Alp landing page pairs local Newsreader with its own paintings and interface typography. The Sierra scene uses a profiled surface, an animated water and cloud shader, birds and drifting particles. Other paintings use light and atmospheric layers registered to each original composition. The Meshy balloon with the vector Alp logo moves through the valley with the reader's pointer and scroll position. The landscape plays continuously while visible without player controls. Keep artwork in the page.
 
 
-Each current essay has its own manipulable model beside its title. Use the controls to show how the idea changes. Treat the models as illustrations and keep the full argument in the article. Show the author’s name alone in the header.
+Use an interactive model only when an action helps explain the article. Text-led pieces open directly with the title, introduction and reading time. Keep measurements and their limitations in the article even when a diagram is available. Show the author’s name alone in the header.
 
 The Teams and Slack demo uses one warm charcoal surface with a stationary backdrop. Keep conversations complete on first display. Readers choose the team, platform and whether to see the sources used in the example. Use a team selector below the desktop breakpoint.
 
