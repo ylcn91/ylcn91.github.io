@@ -23,7 +23,7 @@ Here's a smaller example with invented traffic numbers. Three requests out of fi
 
 Read that to someone, take the screen away and ask them to write down what they heard.
 
-Now try "six millionths of one percent."
+Now try "sixty millionths of one percent."
 
 I prefer "three requests out of five million." It gives me a much better feel for the size of the problem. But if I specifically ask for the percentage I think I'm entitled to all the zeroes.
 
