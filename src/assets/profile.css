@@ -1,7 +1,7 @@
 .profile :is(section,[id]){scroll-margin-top:30px}
 
-.bio h1{font-weight:450;letter-spacing:-.034em;font-size:clamp(49px,5.6vw,79px);margin-bottom:24px;line-height:1.02}
-.bio p,.bio-now p{font:400 clamp(20px,1.55vw,22px)/1.5 var(--serif);text-wrap:pretty;max-width:49ch}
+.bio h1{font-weight:650;letter-spacing:-.043em;font-size:clamp(49px,5.6vw,79px);margin-bottom:24px;line-height:1.02}
+.bio p,.bio-now p{font:400 clamp(18px,1.45vw,21px)/1.6 var(--sans);text-wrap:pretty;max-width:49ch}
 .bio-now p+p{margin-top:15px}
 .bio p a,.bio-now p a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--accent)}
 

@@ -6,7 +6,7 @@
 .lab-fields select{border:1px solid #a9a48e;background:var(--paper);color:var(--ink);border-radius:3px;padding:6px}
 [data-lab] dl{display:flex;gap:14px 20px;flex-wrap:wrap;justify-content:space-between;padding-top:16px;border-top:1px solid #c9bfa8;margin:20px 0 10px}
 [data-lab] dt{font-size:14px;color:#645f50}
-[data-lab] dd{font:540 clamp(23px,2.1vw,29px)/1.2 var(--serif);margin:5px 0;color:#125046}
+[data-lab] dd{font:540 clamp(23px,2.1vw,29px)/1.2 var(--sans);margin:5px 0;color:#125046}
 [data-lab] p{font-weight:400;text-wrap:pretty}
 .prose [data-lab] ol{display:flex;gap:3px;list-style:none;padding:0;margin:14px 0 0}
 .prose [data-lab] li{background:#645f50;color:white;margin:0;flex:1;text-align:center;font:500 14px/2.5 var(--sans)}

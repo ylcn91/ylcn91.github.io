@@ -89,8 +89,8 @@ export default function(config) {
   })
   for (const p of ['CNAME','alp/index.html','alp/chat.js','alp/chat.css','alp/experiment.css','alp/experiment.js','alp/older','alp/shots','alp/logos','src/assets','src/robots.txt']) config.addPassthroughCopy(p)
   for (const [pkg,name,suffix] of [
-    ['@fontsource-variable','ibm-plex-sans','wght-normal'],
-    ['@fontsource-variable','ibm-plex-sans','wght-italic'],
+    ['@fontsource-variable','dm-sans','wght-normal'],
+    ['@fontsource-variable','dm-sans','wght-italic'],
     ['@fontsource','ibm-plex-mono','400-normal']
   ]) {
     const path = `node_modules/${pkg}/${name}`
