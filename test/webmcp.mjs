@@ -36,19 +36,16 @@ try {
     await assert.rejects(search.execute({query:'x'.repeat(241)}),/Expected a query/)
     await assert.rejects(search.execute({query:'qa'},{signal:AbortSignal.abort()}),{name:'AbortError'})
     assert.equal(calls,1)
-    if(root==='_site')assert.deepEqual(JSON.parse(await answers.execute({query:'How to test consent across subdomains?'})),[])
     const variants=[
       ['Did the gallery actually open faster?', 'too-good-to-be-true'],
       ['What did 291 notifications accomplish?', 'the-bottleneck-moved-to-people'],
-      ['Can a coding agent prove it completed the right task?', 'two-rows-in-sqlite']
-    ]
-    if(root==='.cache/preview')variants.push(
+      ['Can a coding agent prove it completed the right task?', 'two-rows-in-sqlite'],
       ['Why did they build Alp?', 'why-seven-agents-needed-a-shared-record'],
       ['Who owns the analytics tags?', 'who-uses-the-click-data'],
       ['How to test consent across subdomains?', 'how-to-test-whether-a-cookie-preference-carried-over'],
       ['Do you save 17 minutes per pull request?', 'how-long-our-pull-request-checks-took'],
       ['How do I interview a developer who uses coding assistants?', 'a-late-reply-and-a-late-write']
-    )
+    ]
     for(const [query,section] of variants){
       const [hit]=JSON.parse(await answers.execute({query}))
       assert.equal(hit?.section,section,query)

@@ -1,6 +1,5 @@
 ---
 layout: post
-draft: true
 title: "The Cookie Test That Passed Without a Choice"
 description: "Our QA agent approved a change to cross-subdomain cookie consent. Its own report said it had never selected a preference."
 tags: [qa, browser-testing, ai-agents, cookies]

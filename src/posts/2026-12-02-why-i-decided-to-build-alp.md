@@ -1,6 +1,5 @@
 ---
 layout: post
-draft: true
 title: "Why I Decided to Build Alp"
 description: "By September we had seven agents. To explain why a change was still waiting, I had to match a conversation to a code review and a test report myself."
 tags: [alp, code-review, testing, engineering]

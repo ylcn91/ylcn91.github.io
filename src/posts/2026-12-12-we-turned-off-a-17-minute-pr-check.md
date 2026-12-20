@@ -1,6 +1,5 @@
 ---
 layout: post
-draft: true
 title: "We Turned Off a 17-Minute PR Check"
 description: "The check issued 58 warnings in 58 runs. It never blocked a pull request. We knew how long it took and surprisingly little about what we got for it."
 tags: [engineering, continuous-integration, code-review, testing]

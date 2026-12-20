@@ -1,6 +1,5 @@
 ---
 layout: post
-draft: true
 title: "How AI Changed My Job as a CTO"
 description: "AI writes all my code now. I do much, much more engineering work."
 tags: [engineering-leadership, performance, ai-agents]

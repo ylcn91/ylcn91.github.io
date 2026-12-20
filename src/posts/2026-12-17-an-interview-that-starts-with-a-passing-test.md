@@ -1,6 +1,5 @@
 ---
 layout: post
-draft: true
 title: "An Interview That Starts With a Passing Test"
 description: "A debugging exercise I’d like to try in an engineering interview. The feature works, the test passes and the candidate can use an AI coding agent."
 tags: [hiring, debugging, testing, concurrency]
