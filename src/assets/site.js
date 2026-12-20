@@ -10,7 +10,7 @@ if (search) {
       if (!row.hidden) count++
     }
     document.querySelectorAll('.archive section').forEach(group => group.hidden = !group.querySelector('.row:not([hidden])'))
-    document.querySelector('#matches').textContent = !query ? '' : count ? count + (count === 1 ? ' essay' : ' essays') : 'No essays found. Try another title or topic.'
+    document.querySelector('#matches').textContent = !query ? '' : count ? count + (count === 1 ? ' post' : ' posts') : 'No posts found. Try another title or topic.'
   }
   search.oninput = filter
   filter()
