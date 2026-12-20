@@ -11,7 +11,8 @@
     "build": "node lib/clean.js && eleventy",
     "build:drafts": "BLOG_PREVIEW=1 npm run build",
     "preview:drafts": "BLOG_PREVIEW=1 node lib/preview.js",
-    "test": "npm run build && node test/publication.mjs && node test/site.mjs && node test/lab.mjs && node test/preview.mjs",
+    "test": "npm run build && node test/publication.mjs && node test/site.mjs && node test/lab.mjs && node test/preview.mjs && npm run test:discovery",
+    "test:discovery": "npm run build:drafts && node test/discovery.mjs && BLOG_PREVIEW=1 node test/discovery.mjs",
     "preview": "node lib/preview.js"
   },
   "devDependencies": {
@@ -29,6 +30,8 @@
     "markdown-it-anchor": "^10.1.0",
     "sharp": "^0.35.6",
     "sirv": "^3.0.2",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
   }
 }

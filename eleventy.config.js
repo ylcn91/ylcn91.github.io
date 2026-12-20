@@ -1,3 +1,4 @@
+import { discovery } from './lib/discovery.js'
 import { articleSchema, profileSchema } from './lib/metadata.js'
 import { outputDir, preview, publishable } from './lib/publication.js'
 import sharp from 'sharp'
@@ -115,5 +116,6 @@ export default function(config) {
   config.on('eleventy.after',compileScenes)
   config.on('eleventy.after',makeAssets)
   config.on('eleventy.after',paintings)
+  config.on('eleventy.after',discovery)
   return {dir:{input:'src',output:outputDir},markdownTemplateEngine:false,templateFormats:['md','njk']}
 }

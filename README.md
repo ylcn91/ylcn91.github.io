@@ -52,3 +52,9 @@ The [water quality notes](https://github.com/gokayfem/shader-skills/blob/main/sk
 ## Typography
 
 IBM Plex Sans is the locally served variable family for titles, copy, and navigation. IBM Plex Mono covers dates, reading times and code. The social card renderer uses the same typefaces from the installed font packages. The experimental Alp landing keeps its own design.
+
+## Machine-readable articles
+
+The build creates identical Markdown directories at `/llms.txt` and `/llms.md`, plus `/articles.json` with titles, summaries, dates and section anchors. Replace a post's `.html` extension with `.md` for a readable copy. The copy links to the canonical HTML article. These files come from the rendered posts in each build. They share the same publication filter as the feed.
+
+`npm test` checks the two outputs separately. Never upload `.cache/preview` as a Pages artifact.
