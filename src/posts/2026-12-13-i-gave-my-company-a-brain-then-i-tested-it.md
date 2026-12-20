@@ -79,7 +79,7 @@ Here's what happened when I ran the harder set again.
 | Correctly returned nothing | 2/10 | 10/10 |
 | Total passed | 12/20 | 20/20 |
 
-I like the first two rows more than the last one. We got eight more questions right without getting any better at finding documents.
+Alp’s document ranking stayed the same on this set. The expected source came first seven times out of ten in both runs. What changed was when Ask withheld an answer. We got eight more questions right without getting any better at finding documents.
 
 The easy fifty still pass. I haven't established that we fixed the eight misses in the separate exercise. And we knew the twenty questions while we were writing the rules. I can think of a cheap way to make the WebP example harder. Put "80% of our users are on slow networks" in the same paragraph. Now there's a percentage.
 

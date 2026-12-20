@@ -157,9 +157,11 @@ The marketing example is worse. Even if we'd both pulled fresh data from indepen
 
 ## What I'd try in Alp
 
-Give two reviewers the same job. Ask each to record the source it used, the revision or time window and the particular observation that settled the question. On the way back, group the answers by the earliest common input we can identify.
+An audit of paired AI reviews in Alp needs a sample of agreements. If we only investigate disagreements, a mistake both reviewers accept has no chance of turning up.
 
-For the first round I'd leave the release process alone. I'd pick some decisions where the reviewers agreed and some where they didn't. Have somebody check both groups against evidence the reviewers didn't see. If I only inspect disagreements, I will never find the fifty mistakes in the first table that sailed through with two votes.
+Here’s how I’d run it. Give two reviewers the same job. Ask each to record the source it used, the revision or time window and the particular observation that settled the question. On the way back, group the answers by the earliest common input we can identify.
+
+For the first round I'd leave the release process alone. I'd pick some decisions where the reviewers agreed and some where they didn't. Have somebody check both groups against evidence the reviewers didn't see. In the first simulation, fifty mistakes got through with two votes.
 
 I'd also time the reviews. I have a very decent way of counting tool calls and a remarkably poor idea of what it costs somebody to set aside the thing they're doing and answer one more question.
 

@@ -120,7 +120,7 @@ I could make the counter look bad again by changing which connection the writer 
 
 ## The first miss fits in three letters
 
-A, B, A.
+Two matching file hashes tell me the contents were the same when I read them. They can’t tell me whether a setting stayed unchanged throughout a test. The shortest counterexample is A, B, A.
 
 I read A in the morning. Somebody changes it to B, uses it, then puts A back. I come back in the afternoon and read A again.
 

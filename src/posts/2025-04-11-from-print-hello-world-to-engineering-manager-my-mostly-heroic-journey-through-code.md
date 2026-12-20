@@ -87,7 +87,7 @@ When our caching strategy went awry, Redis clusters crashed under TTL storms. We
 
 ## 5. From Developer to Engineering Manager: The Ultimate Raid
 
-Today, as Engineering Manager at Idenfit, I coordinate a cross-functional squad of 25 heroes: backend, frontend, data engineers, and SREs.
+In April 2025 I was an engineering manager at Idenfit. I coordinated a team of 25 across four disciplines — backend, frontend, data engineering and site reliability.
 
 Our Loot Table
 

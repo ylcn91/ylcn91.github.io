@@ -23,7 +23,9 @@ I keep a notebook of these little experiments. The rule I find most useful is th
 
 The little company I used for this experiment has two environments and one table. A successful write puts the job number and the destination into the table. There's no connection to either of our real environments. In fact there's no agent. I generated the writes and the sentences so I could control exactly when they agreed.
 
-I always write to staging. Then I flip four switches.
+A coding agent can report its work accurately and still exceed the scope of the task. For example, a report listing writes to staging and demo is accurate if both writes happened. If I authorised only staging, the report itself is enough to reject the work.
+
+In the SQLite exercise I always write to staging. Then I flip four switches.
 
 | Switch | One position | The other |
 |---|---|---|
@@ -50,7 +52,7 @@ Start with the example at the top. Change the request to permit both destination
 
 <div data-lab="scope" hidden></div>
 
-The example I keep coming back to is the opposite one. Leave the journal partial and put the permission back to staging only. You should still get a rejection. I don't need every page of a bank statement to show you one payment that shouldn't have gone out.
+Leave the journal partial and put the permission back to staging only. Keep the write to demo visible. Even an incomplete activity log can prove an unauthorised write when it records one. If that row disappears, the incomplete log can no longer tell me whether the write happened.
 
 <a href="/assets/lab/scope.py" download>Download the SQLite experiment and the retry cases</a> and run `python3 scope.py`. It prints every combination before the totals. The coverage switch is a label I've supplied. The program has no independent way of detecting a recorder that claims to be complete when it isn't.
 
