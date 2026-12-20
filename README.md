@@ -80,3 +80,12 @@ The blog registers three read-only tools when a supported WebMCP interface is pr
 For a browser check, serve the site on localhost and use a WebMCP-capable browser with the [Chrome testing feature](https://developer.chrome.com/docs/ai/webmcp) enabled. See [Chrome's imperative API](https://developer.chrome.com/docs/ai/webmcp/imperative-api) and the [community draft](https://github.com/webmachinelearning/webmcp) for the two registration formats. Browsers without either can follow the normal HTML and Markdown links. No origin trial token is included.
 
 Try asking an agent on the site “Did the gallery actually open faster?” It should identify the placeholder, give both times under the same conditions, and link to the original section. For the QA queue example, the answer should distinguish median time in Test from engineering hours saved.
+
+### Measuring retrieval
+
+Run `npm run test:aeo` after a production build, or run `npm test` for the full suite. Inspect `.cache/aeo-results.json` for each question’s first result, expected URL fragment and rank. The local regression suite uses the following distinct checks.
+
+- The sample prompt finds the matching editorial answer through WebMCP. The referenced Markdown section contains the stored evidence excerpt.
+- A separate BM25 check indexes only the article text, title and headings from the production Markdown. It never indexes the question bank or the editorial answers. It ranks passages for each prompt, collapses duplicate hits by article and by section, and requires 200 different queries to find their expected section in the first three results.
+
+These are authored examples, not live query logs. The same questions can guide edits and test regressions. A top-three hit locates a relevant passage but does not measure an external engine's ranking, comprehension or citations. Keep new questions distinct, check the answer against the section, and avoid treating repeated paraphrases as extra coverage.

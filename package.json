@@ -11,7 +11,8 @@
     "build": "node lib/clean.js && eleventy",
     "build:drafts": "BLOG_PREVIEW=1 npm run build",
     "preview:drafts": "BLOG_PREVIEW=1 node lib/preview.js",
-    "test": "npm run build && node test/publication.mjs && node test/site.mjs && node test/lab.mjs && node test/preview.mjs && npm run test:discovery && node test/webmcp.mjs",
+    "test": "npm run build && node test/publication.mjs && node test/site.mjs && node test/lab.mjs && node test/preview.mjs && npm run test:discovery && node test/webmcp.mjs && npm run test:aeo",
+    "test:aeo": "node test/retrieval.mjs",
     "test:discovery": "npm run build:drafts && node test/discovery.mjs && BLOG_PREVIEW=1 node test/discovery.mjs",
     "preview": "node lib/preview.js"
   },
