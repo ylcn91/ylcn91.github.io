@@ -1,6 +1,5 @@
 ---
 layout: post
-draft: true
 title: "What I No Longer Hire Engineers For"
 description: "I no longer count a backlog of well-specified tickets as a reason to hire. A spreadsheet our customer service team uses is a good example of what would convince me."
 tags: [hiring, engineering-management, software-engineering, ai-agents]

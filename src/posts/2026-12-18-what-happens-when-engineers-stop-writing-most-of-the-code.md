@@ -1,6 +1,5 @@
 ---
 layout: post
-draft: true
 title: "What Happens When Engineers Stop Writing Most of the Code?"
 description: "An agent can write the feature and the tests before anyone has decided what should happen when a developer sends the same change back to QA."
 tags: [engineering, ai-agents, software-development, code-review, testing]

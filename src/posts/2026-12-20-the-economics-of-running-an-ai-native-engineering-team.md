@@ -1,6 +1,5 @@
 ---
 layout: post
-draft: true
 title: "The Economics of Running an AI-Native Engineering Team"
 description: "We pay for subscriptions. We also price individual runs. I use those two numbers to make different decisions about my team."
 tags: [engineering-management, ai-agents, cost, alp]
